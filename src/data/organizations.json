@@ -23384,17 +23384,9 @@
       }
     ],
     "repository": {
-      "repositories": [
-        {
-          "label": "Classical Language Toolkit source repository",
-          "url": "https://github.com/cltk/cltk",
-          "host": "GitHub",
-          "verified": true,
-          "lastChecked": "2026-11-17"
-        }
-      ],
-      "organizationProfile": "https://github.com/cltk",
-      "source": "manual"
+      "repositories": [],
+      "organizationProfile": "https://www.google.com/search?q=Classical%20Language%20Toolkit%20source%20code%20repository",
+      "source": "search"
     }
   },
   {
@@ -27094,17 +27086,9 @@
       }
     ],
     "repository": {
-      "repositories": [
-        {
-          "label": "coreboot Gerrit repository",
-          "url": "https://review.coreboot.org/coreboot",
-          "host": "Self-hosted Git",
-          "verified": true,
-          "lastChecked": "2026-11-19"
-        }
-      ],
-      "organizationProfile": "https://review.coreboot.org/coreboot",
-      "source": "manual"
+      "repositories": [],
+      "organizationProfile": "https://www.google.com/search?q=coreboot%20source%20code%20repository",
+      "source": "search"
     }
   },
   {
@@ -30001,59 +29985,9 @@
       }
     ],
     "repository": {
-      "repositories": [
-        {
-          "label": "DBpedia repositories",
-          "url": "https://github.com/dbpedia",
-          "host": "GitHub",
-          "verified": true,
-          "lastChecked": "2026-11-14"
-        },
-        {
-          "label": "DBpedia Extraction Framework",
-          "url": "https://github.com/dbpedia/extraction-framework",
-          "host": "GitHub",
-          "verified": true,
-          "lastChecked": "2026-11-14"
-        },
-        {
-          "label": "DBpedia Databus",
-          "url": "https://github.com/dbpedia/databus",
-          "host": "GitHub",
-          "verified": true,
-          "lastChecked": "2026-11-14"
-        },
-        {
-          "label": "DBpedia Neural Extraction Framework",
-          "url": "https://github.com/dbpedia/neural-extraction-framework",
-          "host": "GitHub",
-          "verified": true,
-          "lastChecked": "2026-11-14"
-        },
-        {
-          "label": "DBpedia tools",
-          "url": "https://github.com/dbpedia/dbpedia",
-          "host": "GitHub",
-          "verified": true,
-          "lastChecked": "2026-11-14"
-        },
-        {
-          "label": "DBpedia Links",
-          "url": "https://github.com/dbpedia/links",
-          "host": "GitHub",
-          "verified": true,
-          "lastChecked": "2026-11-14"
-        },
-        {
-          "label": "DBpedia Temporal Knowledge Graph",
-          "url": "https://github.com/dbpedia/dbpedia-temporal",
-          "host": "GitHub",
-          "verified": true,
-          "lastChecked": "2026-11-14"
-        }
-      ],
-      "organizationProfile": "https://github.com/dbpedia",
-      "source": "manual"
+      "repositories": [],
+      "organizationProfile": "https://www.google.com/search?q=DBpedia%20source%20code%20repository",
+      "source": "search"
     }
   },
   {
@@ -30989,17 +30923,9 @@
       }
     ],
     "repository": {
-      "repositories": [
-        {
-          "label": "Debian repositories",
-          "url": "https://salsa.debian.org/debian",
-          "host": "GitLab",
-          "verified": true,
-          "lastChecked": "2026-11-14"
-        }
-      ],
-      "organizationProfile": "https://salsa.debian.org/debian",
-      "source": "manual"
+      "repositories": [],
+      "organizationProfile": "https://www.google.com/search?q=Debian%20source%20code%20repository",
+      "source": "search"
     }
   },
   {
@@ -32416,24 +32342,9 @@
       }
     ],
     "repository": {
-      "repositories": [
-        {
-          "label": "Discourse",
-          "url": "https://github.com/discourse/discourse",
-          "host": "GitHub",
-          "verified": true,
-          "lastChecked": "2026-11-13"
-        },
-        {
-          "label": "GitHub organization",
-          "url": "https://github.com/discourse",
-          "host": "GitHub",
-          "verified": true,
-          "lastChecked": "2026-11-13"
-        }
-      ],
-      "organizationProfile": "https://github.com/discourse",
-      "source": "manual"
+      "repositories": [],
+      "organizationProfile": "https://www.google.com/search?q=Discourse%20source%20code%20repository",
+      "source": "search"
     }
   },
   {
@@ -32504,17 +32415,9 @@
       }
     ],
     "repository": {
-      "repositories": [
-        {
-          "label": "DUNE official repositories",
-          "url": "https://gitlab.dune-project.org/core",
-          "host": "GitLab",
-          "verified": true,
-          "lastChecked": "2026-11-19"
-        }
-      ],
-      "organizationProfile": "https://gitlab.dune-project.org/core",
-      "source": "manual"
+      "repositories": [],
+      "organizationProfile": "https://www.google.com/search?q=Distributed%20and%20Unified%20Numerics%20Environment%20(DUNE)%20source%20code%20repository",
+      "source": "search"
     }
   },
   {
@@ -33613,17 +33516,9 @@
       }
     ],
     "repository": {
-      "repositories": [
-        {
-          "label": "Official repositories",
-          "url": "https://git.drupalcode.org/project",
-          "host": "Self-hosted Git",
-          "verified": true,
-          "lastChecked": "2026-11-14"
-        }
-      ],
-      "organizationProfile": "https://git.drupalcode.org/project",
-      "source": "manual"
+      "repositories": [],
+      "organizationProfile": "https://www.google.com/search?q=Drupal%20Association%20source%20code%20repository",
+      "source": "search"
     }
   },
   {
@@ -35986,31 +35881,9 @@
       }
     ],
     "repository": {
-      "repositories": [
-        {
-          "label": "Fedora dist-git (src.fedoraproject.org)",
-          "url": "https://src.fedoraproject.org/",
-          "host": "Self-hosted Git",
-          "verified": true,
-          "lastChecked": "2026-11-14"
-        },
-        {
-          "label": "Fedora Infrastructure on GitHub",
-          "url": "https://github.com/fedora-infra",
-          "host": "GitHub",
-          "verified": true,
-          "lastChecked": "2026-11-14"
-        },
-        {
-          "label": "Fedora on GitLab",
-          "url": "https://gitlab.com/fedora",
-          "host": "GitLab",
-          "verified": true,
-          "lastChecked": "2026-11-14"
-        }
-      ],
-      "organizationProfile": "https://src.fedoraproject.org/",
-      "source": "manual"
+      "repositories": [],
+      "organizationProfile": "https://www.google.com/search?q=Fedora%20Project%20source%20code%20repository",
+      "source": "search"
     }
   },
   {
@@ -36662,24 +36535,9 @@
       }
     ],
     "repository": {
-      "repositories": [
-        {
-          "label": "Official repositories",
-          "url": "https://git.ffmpeg.org/ffmpeg.git",
-          "host": "Self-hosted Git",
-          "verified": true,
-          "lastChecked": "2026-11-13"
-        },
-        {
-          "label": "GitHub organization",
-          "url": "https://github.com/FFmpeg",
-          "host": "GitHub",
-          "verified": true,
-          "lastChecked": "2026-11-13"
-        }
-      ],
-      "organizationProfile": "https://git.ffmpeg.org/",
-      "source": "manual"
+      "repositories": [],
+      "organizationProfile": "https://www.google.com/search?q=FFmpeg%20source%20code%20repository",
+      "source": "search"
     }
   },
   {
@@ -37532,24 +37390,9 @@
       }
     ],
     "repository": {
-      "repositories": [
-        {
-          "label": "Official repositories",
-          "url": "https://git.fosdem.org/FOSDEM",
-          "host": "Self-hosted Git",
-          "verified": true,
-          "lastChecked": "2026-11-13"
-        },
-        {
-          "label": "GitHub organization",
-          "url": "https://github.com/FOSDEM",
-          "host": "GitHub",
-          "verified": true,
-          "lastChecked": "2026-11-13"
-        }
-      ],
-      "organizationProfile": "https://git.fosdem.org/FOSDEM",
-      "source": "manual"
+      "repositories": [],
+      "organizationProfile": "https://www.google.com/search?q=FOSDEM%20source%20code%20repository",
+      "source": "search"
     }
   },
   {
@@ -40816,17 +40659,9 @@
       }
     ],
     "repository": {
-      "repositories": [
-        {
-          "label": "FOSSi Foundation repositories",
-          "url": "https://github.com/fossi-foundation",
-          "host": "GitHub",
-          "verified": true,
-          "lastChecked": "2026-11-17"
-        }
-      ],
-      "organizationProfile": "https://github.com/fossi-foundation",
-      "source": "manual"
+      "repositories": [],
+      "organizationProfile": "https://www.google.com/search?q=Free%20and%20Open%20Source%20Silicon%20Foundation%20source%20code%20repository",
+      "source": "search"
     }
   },
   {
@@ -42278,17 +42113,9 @@
       }
     ],
     "repository": {
-      "repositories": [
-        {
-          "label": "Official repositories",
-          "url": "https://github.com/freifunk",
-          "host": "GitHub",
-          "verified": true,
-          "lastChecked": "2026-11-11"
-        }
-      ],
-      "organizationProfile": "https://github.com/freifunk",
-      "source": "manual"
+      "repositories": [],
+      "organizationProfile": "https://www.google.com/search?q=freifunk%20source%20code%20repository",
+      "source": "search"
     }
   },
   {
@@ -42596,17 +42423,9 @@
       }
     ],
     "repository": {
-      "repositories": [
-        {
-          "label": "Gambit source repository",
-          "url": "https://github.com/gambitproject/gambit",
-          "host": "GitHub",
-          "verified": true,
-          "lastChecked": "2026-11-14"
-        }
-      ],
-      "organizationProfile": "https://github.com/gambitproject",
-      "source": "manual"
+      "repositories": [],
+      "organizationProfile": "https://www.google.com/search?q=Gambit%3A%20The%20package%20for%20computation%20in%20game%20theory%20source%20code%20repository",
+      "source": "search"
     }
   },
   {
@@ -42664,17 +42483,9 @@
       }
     ],
     "repository": {
-      "repositories": [
-        {
-          "label": "Ganeti source repository",
-          "url": "https://github.com/ganeti/ganeti",
-          "host": "GitHub",
-          "verified": true,
-          "lastChecked": "2026-11-14"
-        }
-      ],
-      "organizationProfile": "https://github.com/ganeti",
-      "source": "manual"
+      "repositories": [],
+      "organizationProfile": "https://www.google.com/search?q=Ganeti%20source%20code%20repository",
+      "source": "search"
     }
   },
   {
@@ -43111,17 +42922,9 @@
       }
     ],
     "repository": {
-      "repositories": [
-        {
-          "label": "Official repositories",
-          "url": "https://github.com/Ensembl",
-          "host": "GitHub",
-          "verified": true,
-          "lastChecked": "2026-11-11"
-        }
-      ],
-      "organizationProfile": "https://github.com/Ensembl",
-      "source": "manual"
+      "repositories": [],
+      "organizationProfile": "https://www.google.com/search?q=Genes%2C%20Genomes%20and%20Variation%20source%20code%20repository",
+      "source": "search"
     }
   },
   {
@@ -43940,24 +43743,9 @@
       }
     ],
     "repository": {
-      "repositories": [
-        {
-          "label": "Official GitHub organization",
-          "url": "https://github.com/gentoo",
-          "host": "GitHub",
-          "verified": true,
-          "lastChecked": "2026-11-11"
-        },
-        {
-          "label": "Official Codeberg organization",
-          "url": "https://codeberg.org/gentoo",
-          "host": "Codeberg",
-          "verified": true,
-          "lastChecked": "2026-11-11"
-        }
-      ],
-      "organizationProfile": "https://github.com/gentoo",
-      "source": "manual"
+      "repositories": [],
+      "organizationProfile": "https://www.google.com/search?q=Gentoo%20Foundation%20source%20code%20repository",
+      "source": "search"
     }
   },
   {
@@ -45968,17 +45756,9 @@
       }
     ],
     "repository": {
-      "repositories": [
-        {
-          "label": "Official repositories",
-          "url": "https://github.com/ga4gh",
-          "host": "GitHub",
-          "verified": true,
-          "lastChecked": "2026-11-11"
-        }
-      ],
-      "organizationProfile": "https://github.com/ga4gh",
-      "source": "manual"
+      "repositories": [],
+      "organizationProfile": "https://www.google.com/search?q=Global%20Alliance%20for%20Genomics%20and%20Health%20source%20code%20repository",
+      "source": "search"
     }
   },
   {
@@ -47309,24 +47089,9 @@
       }
     ],
     "repository": {
-      "repositories": [
-        {
-          "label": "GNOME repositories",
-          "url": "https://gitlab.gnome.org/GNOME",
-          "host": "Self-hosted Git",
-          "verified": true,
-          "lastChecked": "2026-11-15"
-        },
-        {
-          "label": "GitHub read-only mirror",
-          "url": "https://github.com/GNOME",
-          "host": "GitHub",
-          "verified": true,
-          "lastChecked": "2026-11-15"
-        }
-      ],
-      "organizationProfile": "https://gitlab.gnome.org/GNOME",
-      "source": "manual"
+      "repositories": [],
+      "organizationProfile": "https://www.google.com/search?q=GNOME%20Foundation%20source%20code%20repository",
+      "source": "search"
     }
   },
   {
@@ -47753,17 +47518,9 @@
       }
     ],
     "repository": {
-      "repositories": [
-        {
-          "label": "GNSS-SDR source repository",
-          "url": "https://github.com/gnss-sdr/gnss-sdr",
-          "host": "GitHub",
-          "verified": true,
-          "lastChecked": "2026-11-14"
-        }
-      ],
-      "organizationProfile": "https://github.com/gnss-sdr",
-      "source": "manual"
+      "repositories": [],
+      "organizationProfile": "https://www.google.com/search?q=GNSS-SDR%20source%20code%20repository",
+      "source": "search"
     }
   },
   {
@@ -103321,17 +103078,9 @@
       }
     ],
     "repository": {
-      "repositories": [
-        {
-          "label": "OpenMS Inc",
-          "url": "https://github.com/OpenMS/OpenMS",
-          "host": "GitHub",
-          "verified": true,
-          "lastChecked": "2026-11-13"
-        }
-      ],
-      "organizationProfile": "https://github.com/OpenMS",
-      "source": "manual"
+      "repositories": [],
+      "organizationProfile": "https://www.google.com/search?q=OpenMS%20Inc%20source%20code%20repository",
+      "source": "search"
     }
   },
   {
@@ -104111,11 +103860,11 @@
     "repository": {
       "repositories": [
         {
-          "label": "OpenStreetMap repositories",
-          "url": "https://github.com/openstreetmap",
+          "label": "OpenStreetMap website",
+          "url": "https://github.com/openstreetmap/openstreetmap-website",
           "host": "GitHub",
           "verified": true,
-          "lastChecked": "2026-11-14"
+          "lastChecked": "2026-11-05"
         }
       ],
       "organizationProfile": "https://github.com/openstreetmap",
@@ -115252,24 +115001,9 @@
       }
     ],
     "repository": {
-      "repositories": [
-        {
-          "label": "preCICE repositories",
-          "url": "https://github.com/precice",
-          "host": "GitHub",
-          "verified": true,
-          "lastChecked": "2026-11-18"
-        },
-        {
-          "label": "preCICE library repository",
-          "url": "https://github.com/precice/precice",
-          "host": "GitHub",
-          "verified": true,
-          "lastChecked": "2026-11-18"
-        }
-      ],
-      "organizationProfile": "https://github.com/precice",
-      "source": "manual"
+      "repositories": [],
+      "organizationProfile": "https://www.google.com/search?q=preCICE%20source%20code%20repository",
+      "source": "search"
     }
   },
   {
@@ -120694,11 +120428,11 @@
     "repository": {
       "repositories": [
         {
-          "label": "Python repositories",
-          "url": "https://github.com/python",
+          "label": "CPython",
+          "url": "https://github.com/python/cpython",
           "host": "GitHub",
           "verified": true,
-          "lastChecked": "2026-11-14"
+          "lastChecked": "2026-11-05"
         }
       ],
       "organizationProfile": "https://github.com/python",
@@ -124781,17 +124515,9 @@
       }
     ],
     "repository": {
-      "repositories": [
-        {
-          "label": "ReactOS source repository",
-          "url": "https://github.com/reactos/reactos",
-          "host": "GitHub",
-          "verified": true,
-          "lastChecked": "2026-11-19"
-        }
-      ],
-      "organizationProfile": "https://github.com/reactos",
-      "source": "manual"
+      "repositories": [],
+      "organizationProfile": "https://www.google.com/search?q=ReactOS%20Foundation%20source%20code%20repository",
+      "source": "search"
     }
   },
   {
@@ -132357,17 +132083,9 @@
       }
     ],
     "repository": {
-      "repositories": [
-        {
-          "label": "Scilab source repository",
-          "url": "https://gitlab.com/scilab/scilab",
-          "host": "GitLab",
-          "verified": true,
-          "lastChecked": "2026-11-20"
-        }
-      ],
-      "organizationProfile": "https://gitlab.com/scilab",
-      "source": "manual"
+      "repositories": [],
+      "organizationProfile": "https://www.google.com/search?q=Scilab%20source%20code%20repository",
+      "source": "search"
     }
   },
   {
@@ -134525,17 +134243,9 @@
       }
     ],
     "repository": {
-      "repositories": [
-        {
-          "label": "ScummVM source repository",
-          "url": "https://github.com/scummvm/scummvm",
-          "host": "GitHub",
-          "verified": true,
-          "lastChecked": "2026-11-20"
-        }
-      ],
-      "organizationProfile": "https://github.com/scummvm",
-      "source": "manual"
+      "repositories": [],
+      "organizationProfile": "https://www.google.com/search?q=ScummVM%20source%20code%20repository",
+      "source": "search"
     }
   },
   {
@@ -148228,17 +147938,9 @@
       }
     ],
     "repository": {
-      "repositories": [
-        {
-          "label": "Official repositories",
-          "url": "https://github.com/freebsd",
-          "host": "GitHub",
-          "verified": true,
-          "lastChecked": "2026-11-12"
-        }
-      ],
-      "organizationProfile": "https://github.com/freebsd",
-      "source": "manual"
+      "repositories": [],
+      "organizationProfile": "https://www.google.com/search?q=The%20FreeBSD%20Project%20source%20code%20repository",
+      "source": "search"
     }
   },
   {
@@ -162944,11 +162646,11 @@
     "repository": {
       "repositories": [
         {
-          "label": "VideoLAN repositories",
-          "url": "https://code.videolan.org/videolan",
+          "label": "VLC media player",
+          "url": "https://code.videolan.org/videolan/vlc",
           "host": "Self-hosted Git",
           "verified": true,
-          "lastChecked": "2026-11-14"
+          "lastChecked": "2026-11-05"
         }
       ],
       "organizationProfile": "https://code.videolan.org/videolan",
