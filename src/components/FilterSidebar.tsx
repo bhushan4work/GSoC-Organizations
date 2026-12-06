@@ -20,8 +20,6 @@ type Props = {
   onClose?: () => void;
 };
 
-const DEFAULT_OPTIONS_DISPLAYED = 6;
-
 function toggle<T>(values: T[], value: T): T[] {
   return values.includes(value)
     ? values.filter((item) => item !== value)
@@ -43,27 +41,13 @@ function FilterGroup({
   onReset: () => void;
   sortBy?: OptionSort;
 }) {
-  const [expanded, setExpanded] = useState(false);
   const [query, setQuery] = useState('');
   const headingId = `filter-${title.replaceAll(' ', '-').toLowerCase()}`;
 
-  const normalizedQuery = query.trim().toLocaleLowerCase();
   const matchingOptions = useMemo(
     () => filterAndSortOptions(options, query, sortBy),
     [options, query, sortBy],
   );
-  const collapsedLimit = Math.max(DEFAULT_OPTIONS_DISPLAYED, values.length);
-  const collapsedOptions = matchingOptions.slice(0, collapsedLimit);
-  const selectedCollapsedOptions = matchingOptions.filter(
-    (option) =>
-      values.includes(option.value) &&
-      !collapsedOptions.some((visible) => visible.value === option.value),
-  );
-  const shownOptions =
-    expanded || normalizedQuery
-      ? matchingOptions
-      : [...collapsedOptions, ...selectedCollapsedOptions];
-  const canExpand = !normalizedQuery && matchingOptions.length > collapsedLimit;
 
   return (
     <section className="filter-group" aria-labelledby={headingId}>
@@ -81,7 +65,7 @@ function FilterGroup({
         )}
       </div>
 
-      {options.length > DEFAULT_OPTIONS_DISPLAYED && (
+      {options.length > 0 && (
         <label className="filter-option-search">
           <span className="sr-only">Search {title.toLowerCase()}</span>
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -97,7 +81,7 @@ function FilterGroup({
       )}
 
       <div className="filter-options">
-        {shownOptions.map((option) => (
+        {matchingOptions.map((option) => (
           <label className="check-row" key={option.value}>
             <input
               type="checkbox"
@@ -109,22 +93,10 @@ function FilterGroup({
             <small>{option.count.toLocaleString()}</small>
           </label>
         ))}
-        {!shownOptions.length && (
+        {!matchingOptions.length && (
           <p className="filter-no-results">No matching options</p>
         )}
       </div>
-
-      {(canExpand || expanded) && !normalizedQuery && (
-        <button
-          className="show-options-button"
-          type="button"
-          onClick={() => setExpanded((value) => !value)}
-        >
-          {expanded
-            ? 'Show fewer'
-            : `View all ${options.length.toLocaleString()}`}
-        </button>
-      )}
     </section>
   );
 }
@@ -197,11 +169,11 @@ export default function FilterSidebar({
         <label className="check-row">
           <input
             type="checkbox"
-            aria-label={`New to GSoC in ${options.latestYear}`}
+            aria-label={`Names first seen in ${options.latestYear}`}
             checked={state.firstTime}
             onChange={() => onChange({ ...state, firstTime: !state.firstTime })}
           />
-          <span>New to GSoC in {options.latestYear}</span>
+          <span>Names first seen in {options.latestYear}</span>
           <small>{options.firstTimeCount.toLocaleString()}</small>
         </label>
       </section>

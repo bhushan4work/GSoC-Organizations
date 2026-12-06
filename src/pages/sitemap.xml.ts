@@ -1,30 +1,18 @@
 import type { APIRoute } from 'astro';
-import organizationsData from '../data/organizations.json';
+import data from '../data/organizations.json';
+import publication from '../../data/official/publication.json';
 import {
-  buildFirstTimeHub,
-  buildTaxonomyHubs,
   buildYearHubs,
+  buildTaxonomyHubs,
+  buildFirstTimeHub,
 } from '../lib/hubs';
+import { ORGANIZATIONS_PER_BATCH } from '../lib/directory-pagination';
 import type { Organization } from '../types';
-
+import { archiveModifiedDate } from '../lib/seo';
 export const prerender = true;
-
-const escapeXml = (value: string) =>
-  value
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&apos;');
-
 export const GET: APIRoute = ({ site }) => {
-  const baseUrl = site ?? new URL('https://gsocorganizations.xyz');
-  const organizations = organizationsData as Organization[];
-  const yearHubs = buildYearHubs(organizations);
-  const technologyHubs = buildTaxonomyHubs(organizations, 'technology');
-  const topicHubs = buildTaxonomyHubs(organizations, 'topic');
-  const categoryHubs = buildTaxonomyHubs(organizations, 'category');
-  const firstTimeHub = buildFirstTimeHub(organizations);
+  const organizations = data as Organization[];
+  const modifiedDate = archiveModifiedDate(publication.publishedAt);
   const paths = [
     '/',
     '/about/',
@@ -32,26 +20,37 @@ export const GET: APIRoute = ({ site }) => {
     '/technologies/',
     '/topics/',
     '/categories/',
-    `/new-in-${firstTimeHub.year}/`,
-    ...yearHubs.map((hub) => `/year/${hub.year}/`),
-    ...technologyHubs.map((hub) => `/technology/${hub.slug}/`),
-    ...topicHubs.map((hub) => `/topic/${hub.slug}/`),
-    ...categoryHubs.map((hub) => `/category/${hub.slug}/`),
-    ...organizations.map((organization) => `/org/${organization.slug}/`),
-  ];
-  const urls = paths
-    .map(
-      (path) =>
-        `  <url><loc>${escapeXml(new URL(path, baseUrl).href)}</loc></url>`,
-    )
-    .join('\n');
-
-  return new Response(
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
-    {
-      headers: {
-        'Content-Type': 'application/xml; charset=utf-8',
+    ...organizations.map((org) => `/org/${org.slug}/`),
+    ...buildYearHubs(organizations).map((hub) => `/year/${hub.year}/`),
+    ...(['technology', 'topic', 'category'] as const).flatMap((kind) =>
+      buildTaxonomyHubs(organizations, kind).map(
+        (hub) => `/${kind}/${hub.slug}/`,
+      ),
+    ),
+    `/new-in-${buildFirstTimeHub(organizations).year}/`,
+    ...Array.from(
+      {
+        length: Math.max(
+          0,
+          Math.ceil(organizations.length / ORGANIZATIONS_PER_BATCH) - 1,
+        ),
       },
-    },
+      (_, index) => `/organizations/page/${index + 2}/`,
+    ),
+  ];
+  const escape = (value: string) =>
+    value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const entries = [...new Set(paths)].map((path) => {
+    // Profile links have separate manual curation dates that the archive
+    // publication cannot describe. Do not invent lastmod values for them.
+    const lastmod =
+      path === '/about/' || path.startsWith('/org/')
+        ? ''
+        : `<lastmod>${modifiedDate}</lastmod>`;
+    return `<url><loc>${escape(new URL(path, site ?? 'https://gsocorganizations.xyz').href)}</loc>${lastmod}</url>`;
+  });
+  return new Response(
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${entries.join('')}</urlset>\n`,
+    { headers: { 'Content-Type': 'application/xml; charset=utf-8' } },
   );
 };

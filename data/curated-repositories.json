@@ -1,4 +1,656 @@
 {
+  "GNU Octave": {
+    "repositories": [
+      {
+        "label": "Official GitHub repositories",
+        "url": "https://github.com/gnu-octave",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-04"
+      }
+    ],
+    "organizationProfile": "https://github.com/gnu-octave",
+    "source": "manual"
+  },
+  "Classical Language Toolkit": {
+    "repositories": [
+      {
+        "label": "Classical Language Toolkit source repository",
+        "url": "https://github.com/cltk/cltk",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-17"
+      }
+    ],
+    "organizationProfile": "https://github.com/cltk",
+    "source": "manual"
+  },
+  "FOSDEM": {
+    "repositories": [
+      {
+        "label": "Official repositories",
+        "url": "https://git.fosdem.org/FOSDEM",
+        "host": "Self-hosted Git",
+        "verified": true,
+        "lastChecked": "2026-11-13"
+      },
+      {
+        "label": "GitHub organization",
+        "url": "https://github.com/FOSDEM",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-13"
+      }
+    ],
+    "organizationProfile": "https://git.fosdem.org/FOSDEM",
+    "source": "manual"
+  },
+  "freifunk": {
+    "repositories": [
+      {
+        "label": "Official repositories",
+        "url": "https://github.com/freifunk",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-11"
+      }
+    ],
+    "organizationProfile": "https://github.com/freifunk",
+    "source": "manual"
+  },
+  "The FreeBSD Project": {
+    "repositories": [
+      {
+        "label": "Official repositories",
+        "url": "https://github.com/freebsd",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-12"
+      }
+    ],
+    "organizationProfile": "https://github.com/freebsd",
+    "source": "manual"
+  },
+  "Debian": {
+    "repositories": [
+      {
+        "label": "Debian repositories",
+        "url": "https://salsa.debian.org/debian",
+        "host": "GitLab",
+        "verified": true,
+        "lastChecked": "2026-11-14"
+      }
+    ],
+    "organizationProfile": "https://salsa.debian.org/debian",
+    "source": "manual"
+  },
+  "Gambit: The package for computation in game theory": {
+    "repositories": [
+      {
+        "label": "Gambit source repository",
+        "url": "https://github.com/gambitproject/gambit",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-14"
+      }
+    ],
+    "organizationProfile": "https://github.com/gambitproject",
+    "source": "manual"
+  },
+  "Ganeti": {
+    "repositories": [
+      {
+        "label": "Ganeti source repository",
+        "url": "https://github.com/ganeti/ganeti",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-14"
+      }
+    ],
+    "organizationProfile": "https://github.com/ganeti",
+    "source": "manual"
+  },
+  "Global Alliance for Genomics and Health": {
+    "repositories": [
+      {
+        "label": "Official repositories",
+        "url": "https://github.com/ga4gh",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-11"
+      }
+    ],
+    "organizationProfile": "https://github.com/ga4gh",
+    "source": "manual"
+  },
+  "GNSS-SDR": {
+    "repositories": [
+      {
+        "label": "GNSS-SDR source repository",
+        "url": "https://github.com/gnss-sdr/gnss-sdr",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-14"
+      }
+    ],
+    "organizationProfile": "https://github.com/gnss-sdr",
+    "source": "manual"
+  },
+  "GNU Mailman Project": {
+    "repositories": [
+      {
+        "label": "Official repositories",
+        "url": "https://gitlab.com/mailman",
+        "host": "GitLab",
+        "verified": true,
+        "lastChecked": "2026-11-22"
+      },
+      {
+        "label": "Mailman Core repository",
+        "url": "https://gitlab.com/mailman/mailman",
+        "host": "GitLab",
+        "verified": true,
+        "lastChecked": "2026-11-22"
+      },
+      {
+        "label": "Postorius repository",
+        "url": "https://gitlab.com/mailman/postorius",
+        "host": "GitLab",
+        "verified": true,
+        "lastChecked": "2026-11-22"
+      },
+      {
+        "label": "HyperKitty repository",
+        "url": "https://gitlab.com/mailman/hyperkitty",
+        "host": "GitLab",
+        "verified": true,
+        "lastChecked": "2026-11-22"
+      }
+    ],
+    "organizationProfile": "https://gitlab.com/mailman",
+    "source": "manual"
+  },
+  "ScummVM": {
+    "repositories": [
+      {
+        "label": "ScummVM source repository",
+        "url": "https://github.com/scummvm/scummvm",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-20"
+      }
+    ],
+    "organizationProfile": "https://github.com/scummvm",
+    "source": "manual"
+  },
+  "ReactOS Foundation": {
+    "repositories": [
+      {
+        "label": "ReactOS source repository",
+        "url": "https://github.com/reactos/reactos",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-19"
+      }
+    ],
+    "organizationProfile": "https://github.com/reactos",
+    "source": "manual"
+  },
+  "Scilab": {
+    "repositories": [
+      {
+        "label": "Scilab source repository",
+        "url": "https://gitlab.com/scilab/scilab",
+        "host": "GitLab",
+        "verified": true,
+        "lastChecked": "2026-11-20"
+      }
+    ],
+    "organizationProfile": "https://gitlab.com/scilab",
+    "source": "manual"
+  },
+  "The Julia Language": {
+    "repositories": [
+      {
+        "label": "Official repositories",
+        "url": "https://github.com/JuliaLang",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-27"
+      },
+      {
+        "label": "Julia source repository",
+        "url": "https://github.com/JuliaLang/julia",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-27"
+      }
+    ],
+    "organizationProfile": "https://github.com/JuliaLang",
+    "source": "manual"
+  },
+  "Ruby on Rails": {
+    "repositories": [
+      {
+        "label": "Rails source repository",
+        "url": "https://github.com/rails/rails",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-24"
+      }
+    ],
+    "organizationProfile": "https://github.com/rails",
+    "source": "manual"
+  },
+  "Genes, Genomes and Variation": {
+    "repositories": [
+      {
+        "label": "Official repositories",
+        "url": "https://github.com/Ensembl",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-11"
+      }
+    ],
+    "organizationProfile": "https://github.com/Ensembl",
+    "source": "manual"
+  },
+  "Gentoo Foundation": {
+    "repositories": [
+      {
+        "label": "Official GitHub organization",
+        "url": "https://github.com/gentoo",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-11"
+      },
+      {
+        "label": "Official Codeberg organization",
+        "url": "https://codeberg.org/gentoo",
+        "host": "Codeberg",
+        "verified": true,
+        "lastChecked": "2026-11-11"
+      }
+    ],
+    "organizationProfile": "https://github.com/gentoo",
+    "source": "manual"
+  },
+  "AboutCode": {
+    "repositories": [
+      {
+        "label": "AboutCode repositories",
+        "url": "https://github.com/aboutcode-org",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-10"
+      }
+    ],
+    "organizationProfile": "https://github.com/aboutcode-org",
+    "source": "manual"
+  },
+  "Ceph Foundation": {
+    "repositories": [
+      {
+        "label": "Ceph repositories",
+        "url": "https://github.com/ceph",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-10"
+      }
+    ],
+    "organizationProfile": "https://github.com/ceph",
+    "source": "manual"
+  },
+  "DBpedia": {
+    "repositories": [
+      {
+        "label": "DBpedia repositories",
+        "url": "https://github.com/dbpedia",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-14"
+      },
+      {
+        "label": "DBpedia Extraction Framework",
+        "url": "https://github.com/dbpedia/extraction-framework",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-14"
+      },
+      {
+        "label": "DBpedia Databus",
+        "url": "https://github.com/dbpedia/databus",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-14"
+      },
+      {
+        "label": "DBpedia Neural Extraction Framework",
+        "url": "https://github.com/dbpedia/neural-extraction-framework",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-14"
+      },
+      {
+        "label": "DBpedia tools",
+        "url": "https://github.com/dbpedia/dbpedia",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-14"
+      },
+      {
+        "label": "DBpedia Links",
+        "url": "https://github.com/dbpedia/links",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-14"
+      },
+      {
+        "label": "DBpedia Temporal Knowledge Graph",
+        "url": "https://github.com/dbpedia/dbpedia-temporal",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-14"
+      }
+    ],
+    "organizationProfile": "https://github.com/dbpedia",
+    "source": "manual"
+  },
+  "Fedora Project": {
+    "repositories": [
+      {
+        "label": "Fedora dist-git (src.fedoraproject.org)",
+        "url": "https://src.fedoraproject.org/",
+        "host": "Self-hosted Git",
+        "verified": true,
+        "lastChecked": "2026-11-14"
+      },
+      {
+        "label": "Fedora Infrastructure on GitHub",
+        "url": "https://github.com/fedora-infra",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-14"
+      },
+      {
+        "label": "Fedora on GitLab",
+        "url": "https://gitlab.com/fedora",
+        "host": "GitLab",
+        "verified": true,
+        "lastChecked": "2026-11-14"
+      }
+    ],
+    "organizationProfile": "https://src.fedoraproject.org/",
+    "source": "manual"
+  },
+  "52°North Spatial Information Research GmbH": {
+    "repositories": [
+      {
+        "label": "52°North repositories",
+        "url": "https://github.com/52North",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-10"
+      }
+    ],
+    "organizationProfile": "https://github.com/52North",
+    "source": "manual"
+  },
+  "Academy Software Foundation": {
+    "repositories": [
+      {
+        "label": "Academy Software Foundation repositories",
+        "url": "https://github.com/AcademySoftwareFoundation",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-10"
+      }
+    ],
+    "organizationProfile": "https://github.com/AcademySoftwareFoundation",
+    "source": "manual"
+  },
+  "Drupal Association": {
+    "repositories": [
+      {
+        "label": "Official repositories",
+        "url": "https://git.drupalcode.org/project",
+        "host": "Self-hosted Git",
+        "verified": true,
+        "lastChecked": "2026-11-14"
+      }
+    ],
+    "organizationProfile": "https://git.drupalcode.org/project",
+    "source": "manual"
+  },
+  "3DTK": {
+    "repositories": [
+      {
+        "label": "3DTK source repository",
+        "url": "https://github.com/JMUWRobotics/3DTK",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-10"
+      }
+    ],
+    "organizationProfile": "https://github.com/JMUWRobotics/3DTK",
+    "source": "manual"
+  },
+  "Metasploit": {
+    "repositories": [
+      {
+        "label": "Metasploit Framework",
+        "url": "https://github.com/rapid7/metasploit-framework",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-05"
+      }
+    ],
+    "organizationProfile": "https://github.com/rapid7",
+    "source": "manual"
+  },
+  "Jenkins": {
+    "repositories": [
+      {
+        "label": "Jenkins core",
+        "url": "https://github.com/jenkinsci/jenkins",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-05"
+      }
+    ],
+    "organizationProfile": "https://github.com/jenkinsci",
+    "source": "manual"
+  },
+  "Godot Engine": {
+    "repositories": [
+      {
+        "label": "Godot Engine",
+        "url": "https://github.com/godotengine/godot",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-05"
+      }
+    ],
+    "organizationProfile": "https://github.com/godotengine",
+    "source": "manual"
+  },
+  "OpenStreetMap": {
+    "repositories": [
+      {
+        "label": "OpenStreetMap repositories",
+        "url": "https://github.com/openstreetmap",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-14"
+      }
+    ],
+    "organizationProfile": "https://github.com/openstreetmap",
+    "source": "manual"
+  },
+  "Blender Foundation": {
+    "repositories": [
+      {
+        "label": "Blender",
+        "url": "https://projects.blender.org/blender/blender",
+        "host": "Self-hosted Git",
+        "verified": true,
+        "lastChecked": "2026-11-05"
+      }
+    ],
+    "organizationProfile": "https://projects.blender.org/blender",
+    "source": "manual"
+  },
+  "FFmpeg": {
+    "repositories": [
+      {
+        "label": "Official repositories",
+        "url": "https://git.ffmpeg.org/ffmpeg.git",
+        "host": "Self-hosted Git",
+        "verified": true,
+        "lastChecked": "2026-11-13"
+      },
+      {
+        "label": "GitHub organization",
+        "url": "https://github.com/FFmpeg",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-13"
+      }
+    ],
+    "organizationProfile": "https://git.ffmpeg.org/",
+    "source": "manual"
+  },
+  "KDE Community": {
+    "repositories": [
+      {
+        "label": "KDE Invent repositories",
+        "url": "https://invent.kde.org/",
+        "host": "Self-hosted Git",
+        "verified": true,
+        "lastChecked": "2026-11-05"
+      }
+    ],
+    "organizationProfile": "https://invent.kde.org/",
+    "source": "manual"
+  },
+  "Python Software Foundation": {
+    "repositories": [
+      {
+        "label": "Python repositories",
+        "url": "https://github.com/python",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-14"
+      }
+    ],
+    "organizationProfile": "https://github.com/python",
+    "source": "manual"
+  },
+  "CERN-HSF": {
+    "repositories": [
+      {
+        "label": "HEP Software Foundation repositories",
+        "url": "https://github.com/HSF",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-05"
+      }
+    ],
+    "organizationProfile": "https://github.com/HSF",
+    "source": "manual"
+  },
+  "VideoLAN": {
+    "repositories": [
+      {
+        "label": "VideoLAN repositories",
+        "url": "https://code.videolan.org/videolan",
+        "host": "Self-hosted Git",
+        "verified": true,
+        "lastChecked": "2026-11-14"
+      }
+    ],
+    "organizationProfile": "https://code.videolan.org/videolan",
+    "source": "manual"
+  },
+  "Git": {
+    "repositories": [
+      {
+        "label": "Git",
+        "url": "https://git.kernel.org/pub/scm/git/git.git",
+        "host": "Self-hosted Git",
+        "verified": true,
+        "lastChecked": "2026-11-05"
+      }
+    ],
+    "organizationProfile": "https://git.kernel.org/pub/scm/git/",
+    "source": "manual"
+  },
+  "OpenMS Inc": {
+    "repositories": [
+      {
+        "label": "OpenMS Inc",
+        "url": "https://github.com/OpenMS/OpenMS",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-13"
+      }
+    ],
+    "organizationProfile": "https://github.com/OpenMS",
+    "source": "manual"
+  },
+  "Discourse": {
+    "repositories": [
+      {
+        "label": "Discourse",
+        "url": "https://github.com/discourse/discourse",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-13"
+      },
+      {
+        "label": "GitHub organization",
+        "url": "https://github.com/discourse",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-13"
+      }
+    ],
+    "organizationProfile": "https://github.com/discourse",
+    "source": "manual"
+  },
+  "GNOME Foundation": {
+    "repositories": [
+      {
+        "label": "GNOME repositories",
+        "url": "https://gitlab.gnome.org/GNOME",
+        "host": "Self-hosted Git",
+        "verified": true,
+        "lastChecked": "2026-11-15"
+      },
+      {
+        "label": "GitHub read-only mirror",
+        "url": "https://github.com/GNOME",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-15"
+      }
+    ],
+    "organizationProfile": "https://gitlab.gnome.org/GNOME",
+    "source": "manual"
+  },
+  "Free and Open Source Silicon Foundation": {
+    "repositories": [
+      {
+        "label": "FOSSi Foundation repositories",
+        "url": "https://github.com/fossi-foundation",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-17"
+      }
+    ],
+    "organizationProfile": "https://github.com/fossi-foundation",
+    "source": "manual"
+  },
   "coreboot": {
     "repositories": [
       {
@@ -10,6 +662,52 @@
       }
     ],
     "organizationProfile": "https://review.coreboot.org/coreboot",
+    "source": "manual"
+  },
+  "preCICE": {
+    "repositories": [
+      {
+        "label": "preCICE repositories",
+        "url": "https://github.com/precice",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-18"
+      },
+      {
+        "label": "preCICE library repository",
+        "url": "https://github.com/precice/precice",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-18"
+      }
+    ],
+    "organizationProfile": "https://github.com/precice",
+    "source": "manual"
+  },
+  "Distributed and Unified Numerics Environment (DUNE)": {
+    "repositories": [
+      {
+        "label": "DUNE official repositories",
+        "url": "https://gitlab.dune-project.org/core",
+        "host": "GitLab",
+        "verified": true,
+        "lastChecked": "2026-11-19"
+      }
+    ],
+    "organizationProfile": "https://gitlab.dune-project.org/core",
+    "source": "manual"
+  },
+  "Zulip": {
+    "repositories": [
+      {
+        "label": "Zulip source repository",
+        "url": "https://github.com/zulip/zulip",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-27"
+      }
+    ],
+    "organizationProfile": "https://github.com/zulip",
     "source": "manual"
   }
 }

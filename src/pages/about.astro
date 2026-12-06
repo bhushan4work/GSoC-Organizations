@@ -1,79 +1,89 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import organizationsData from '../data/organizations.json';
-
-const latestYear = Math.max(
-  ...organizationsData.flatMap((organization) => organization.years),
-);
 ---
 
 <BaseLayout
   title="About the data | GSoC Organizations"
-  description="How GSoC Organizations sources, normalizes, and verifies organization data and repository links."
+  description="Sources, limitations, and historical acknowledgment for the independently collected Google Summer of Code directory."
   pageType="AboutPage"
 >
   <main class="prose-page">
     <div class="page-intro">
-      <span class="eyebrow">Transparent by design</span>
-      <h1>About the data</h1>
+      <a href="/">GSoC Organizations</a>
+      <h1>Data sources and acknowledgment</h1>
       <p>
-        GSoC Organizations reorganizes public Google Summer of Code archive data
-        for research. It does not rank organizations or predict acceptance.
+        The directory now uses records collected directly from Google’s public
+        GSoC archive. The previous imported dataset remains withdrawn.
       </p>
     </div>
     <div class="prose-grid">
       <article class="detail-card prose-card">
-        <h2>What is included</h2>
+        <h2>Previously reused material</h2>
         <p>
-          The local dataset covers annual archive records through {latestYear},
-          with organization metadata, participation years, and historical
-          projects. Tags are normalized only for obvious spelling,
-          capitalization, and whitespace equivalents.
+          Earlier versions used annual GSoC archive snapshots,
+          organization-rename mappings, and technology/topic normalization rules
+          from <a href="https://github.com/nishantwrp/gsoc-organizations"
+            >Nishant Mittal’s gsoc-organizations repository</a
+          >, the project behind <a href="https://gsocorganizations.dev/"
+            >gsocorganizations.dev</a
+          >. The project was also used as a reference for the directory’s layout
+          and behavior.
         </p>
         <p>
-          Project-level technology tags are inferred by matching an
-          organization’s declared technologies against project text. They are
-          labeled as inferred and should be used as discovery hints, not
-          authoritative classifications.
-        </p>
-      </article>
-      <article class="detail-card prose-card">
-        <h2>Repository link states</h2>
-        <ul>
-          <li>
-            <strong>Verified</strong> links were manually checked against an official
-            organization-controlled source.
-          </li>
-          <li>
-            <strong>Inferred</strong> links are derived from official ideas, contribution,
-            or organization URLs.
-          </li>
-          <li>
-            <strong>Find repositories</strong> is a clearly labeled search fallback
-            when no direct source can be established.
-          </li>
-        </ul>
-      </article>
-      <article class="detail-card prose-card">
-        <h2>Privacy and independence</h2>
-        <p>
-          Bookmarks and notes stay in browser storage. The site has no account
-          system, advertising, analytics, or runtime GitHub API calls.
-        </p>
-        <p>
-          This independent community project is not affiliated with or endorsed
-          by Google. Google Summer of Code is a Google program.
+          The earlier research notes and code comments mentioned that project
+          but did not clearly disclose the extent of reuse. We apologize for the
+          incomplete acknowledgment.
         </p>
       </article>
       <article class="detail-card prose-card">
-        <h2>Methodology</h2>
+        <h2>What has been withdrawn</h2>
         <p>
-          See the repository documentation for the complete <a
-            href="https://github.com/rohanmalhotracodes/GSoC-Organizations"
-            target="_blank"
-            rel="noreferrer">research record ↗</a
-          >, data-refresh steps, validation checks, and repository-review
-          workflow.
+          The imported snapshots, generated organization/project records, rename
+          and normalization tables, and the associated data-compilation code
+          have been removed from this version. Organization images and
+          screenshots of the withdrawn directory have also been removed.
+        </p>
+        <p>
+          We retain independently curated repository destinations separately so
+          contributors’ verified link research is not lost. These independently
+          curated links are attached to matching exact-name records in the
+          replacement directory.
+        </p>
+      </article>
+      <article class="detail-card prose-card">
+        <h2>Historical contributor records</h2>
+        <p>
+          Two contributor names and project links were incorrectly changed in
+          the previous imported data. Those records should have been preserved.
+          The affected dataset is no longer served. Future imports must preserve
+          contributor information as reported by the authoritative source.
+        </p>
+      </article>
+      <article class="detail-card prose-card">
+        <h2>Current data sourcing and limitations</h2>
+        <p>
+          The replacement dataset is collected independently from <a
+            href="https://summerofcode.withgoogle.com/"
+            >Google’s official GSoC website</a
+          >. Each participation and project has a source URL, retrieval
+          timestamp, and response checksum in the published archive. Different
+          historical names remain separate pending identity review; the total
+          counts name groups, not verified unique communities. Google’s public
+          project lists and separate headline totals sometimes differ. We
+          publish the listed records without inventing missing projects.
+        </p>
+        <p>
+          <a
+            href="https://github.com/rohanmalhotracodes/GSoC-Organizations/blob/main/docs/data-discrepancies.md"
+            >Manual review checklist and count discrepancies</a
+          > · <a
+            href="https://github.com/rohanmalhotracodes/GSoC-Organizations/blob/main/docs/official-data-import.md"
+            >Importer methodology and source endpoints</a
+          >
+        </p>
+        <p>
+          Historical commits are preserved. Removing material from the current
+          version does not erase or change what earlier versions contained.
         </p>
       </article>
     </div>

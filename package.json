@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
     "prepare:data": "node scripts/prepare-data.mjs",
-    "refresh:code-links": "node scripts/refresh-project-code-urls.mjs",
+    "import:official": "node scripts/import-official.mjs",
+    "verify:official": "node scripts/verify-official.mjs",
     "cache:logos": "npm run prepare:data && node scripts/cache-logo-assets.mjs && npm run prepare:data",
     "build": "npm run prepare:data && ASTRO_TELEMETRY_DISABLED=1 astro build",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
@@ -15,8 +16,12 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "validate": "node scripts/validate-data.mjs && node scripts/validate-repository-links.mjs",
-    "deploy:pages": "npm run build && wrangler pages deploy dist --project-name gsoc-organizations --branch main"
+    "validate": "npm run prepare:data && node scripts/validate-data.mjs && node scripts/validate-repository-links.mjs",
+    "deploy:pages": "npm run build && wrangler pages deploy dist --project-name gsoc-organizations --branch main",
+    "predev": "npm run prepare:data",
+    "publish:official": "node scripts/publish-official.mjs",
+    "pretest": "npm run prepare:data",
+    "pretest:e2e": "npm run prepare:data"
   },
   "dependencies": {
     "@astrojs/react": "^4.4.2",
@@ -29,6 +34,7 @@
     "@types/node": "^24.10.0",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.2",
+    "parse5": "7.3.0",
     "prettier": "^3.6.2",
     "prettier-plugin-astro": "^0.14.1",
     "typescript": "^5.9.3",

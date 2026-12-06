@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import organizationsData from '../../src/data/organizations.json';
 import {
   buildTaxonomyHubs,
   buildYearHubs,
@@ -8,7 +7,32 @@ import {
 } from '../../src/lib/hubs';
 import type { Organization } from '../../src/types';
 
-const organizations = organizationsData as Organization[];
+// Synthetic fixtures keep these tests independent of any external archive.
+const organizations: Organization[] = ['Alpha', 'Beta', 'Gamma'].map(
+  (name) => ({
+    name,
+    slug: name.toLowerCase(),
+    logo: '',
+    description: 'Synthetic test organization',
+    website: 'https://example.com/' + name.toLowerCase(),
+    category: 'Education',
+    ideasUrl: '',
+    contributionGuide: '',
+    communityLinks: [],
+    technologies: ['C++', 'TypeScript'],
+    topics: ['Testing'],
+    years: [2026, 2025],
+    latestYear: 2026,
+    totalProjects: 2,
+    participationCount: 2,
+    participations: [2026, 2025].map((year) => ({
+      year,
+      projectCount: 1,
+      projects: [],
+    })),
+    repository: { repositories: [], source: 'search' },
+  }),
+);
 
 describe('hub generation', () => {
   it('normalizes punctuation-heavy technology names into stable slugs', () => {
@@ -19,30 +43,28 @@ describe('hub generation', () => {
     expect(hubSlug('Node.js')).toBe('node-js');
   });
 
-  it('merges label variants and excludes thin taxonomy pages', () => {
-    const technologyHubs = buildTaxonomyHubs(organizations, 'technology');
-    const topicHubs = buildTaxonomyHubs(organizations, 'topic');
-
-    expect(new Set(technologyHubs.map((hub) => hub.slug)).size).toBe(
-      technologyHubs.length,
-    );
-    expect(new Set(topicHubs.map((hub) => hub.slug)).size).toBe(
-      topicHubs.length,
-    );
+  it('excludes taxonomy pages that do not meet the configured threshold', () => {
+    const hubs = buildTaxonomyHubs(organizations, 'technology');
+    expect(hubs.find((hub) => hub.slug === 'cpp')?.label).toBe('C++');
     expect(
-      [...technologyHubs, ...topicHubs].every(
+      hubs.every(
         (hub) => hub.organizationCount >= TAXONOMY_HUB_MIN_ORGANIZATIONS,
       ),
     ).toBe(true);
-    expect(technologyHubs.find((hub) => hub.slug === 'cpp')?.label).toBe('C++');
+    expect(buildTaxonomyHubs(organizations.slice(0, 1), 'technology')).toEqual(
+      [],
+    );
   });
 
-  it('builds one year hub per archived program year', () => {
-    const yearHubs = buildYearHubs(organizations);
+  it('builds year totals from the supplied fixture rather than a published snapshot', () => {
+    const hubs = buildYearHubs(organizations);
+    expect(hubs.map((hub) => hub.year)).toEqual([2026, 2025]);
+    expect(hubs[0].organizationCount).toBe(3);
+    expect(hubs[0].projectCount).toBe(3);
+  });
 
-    expect(yearHubs.map((hub) => hub.year)).toEqual([
-      2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016,
-    ]);
-    expect(yearHubs[0].organizationCount).toBe(183);
+  it('does not generate archive hubs when the dataset is absent', () => {
+    expect(buildYearHubs([])).toEqual([]);
+    expect(buildTaxonomyHubs([], 'technology')).toEqual([]);
   });
 });

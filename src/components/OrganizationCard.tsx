@@ -99,7 +99,16 @@ export default function OrganizationCard({
         </button>
       </div>
       <div className="org-card-body">
-        <span className="category-label">{organization.category}</span>
+        <div className="tag-row">
+          {(organization.categories?.length
+            ? organization.categories
+            : [organization.category]
+          ).map((category) => (
+            <span className="category-label" key={category}>
+              {category}
+            </span>
+          ))}
+        </div>
         <h2>
           <a href={profileUrl} target="_blank" rel="noreferrer">
             {organization.name}

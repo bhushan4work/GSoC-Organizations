@@ -3,6 +3,13 @@
 Thank you for helping improve GSoC Organizations. Contributions from first-time
 and experienced open-source contributors are welcome.
 
+The directory uses an independently collected Google archive. See
+[the importer guide](./docs/official-data-import.md) and
+[the withdrawal record](./docs/data-withdrawal.md). Do not restore the old
+snapshots, rename mappings, or normalization tables from repository history.
+Verified repository-link research can be retained in the curated file described
+below; it will not appear in a live directory until independent data is ready.
+
 ## Start here
 
 1. Read this guide before opening a pull request.
@@ -85,11 +92,13 @@ complete verification rules.
 
 ### 3. Add the verified source record
 
-Add the organization's exact name and verified destination to the
-`manualRepositories` object in
-[`scripts/prepare-data.mjs`](./scripts/prepare-data.mjs). Do not edit
-`api/repository-links.json` or `src/data/organizations.json` by itself; both
-are generated and will be overwritten by the next build.
+Add the organization's exact name and verified destination to
+[`data/curated-repositories.json`](./data/curated-repositories.json). During the
+build, `api/repository-links.json` and `src/data/organizations.json` are generated
+from the published source and curated records. Do not edit generated files.
+Older issue descriptions may still name the retired compiler or generated API
+file; the file to edit is now `data/curated-repositories.json`. Issue numbers and
+claim assignments remain unchanged.
 
 ```json
 "Organization Name": {
@@ -111,11 +120,17 @@ Supported host values are `GitHub`, `GitLab`, `Codeberg`, `SourceHut`, and
 `Self-hosted Git`. Use the actual UTC review date for `lastChecked`. Umbrella
 organizations may require multiple repository entries.
 
-Regenerate the derived files after editing the source record:
+Validate the curated record after editing it:
 
 ```sh
-npm run prepare:data
+npm run validate
 ```
+
+For a missing project code-submission link, add a record to
+`data/project-corrections.json`, keyed by `year/projectId`, containing `codeUrl`,
+`evidenceUrl`, and `lastChecked` (YYYY-MM-DD). See
+[the manual review checklist](./docs/data-discrepancies.md). Source archive files
+are importer output; keep corrections separate so refreshes preserve them.
 
 ### 4. Validate the change
 

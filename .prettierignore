@@ -3,3 +3,5 @@ dist
 data/raw
 src/data/organizations.json
 api/repository-links.json
+.cache
+data/official

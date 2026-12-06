@@ -1,0 +1,58 @@
+[
+  {
+    "from": "/org/apertus-association/",
+    "to": "/org/apertus-association-7aa098b7b0/",
+    "organizationName": "Apertus Association",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2022/organizations/apertus-association/",
+    "lastChecked": "2026-12-05"
+  },
+  {
+    "from": "/org/center-for-research-in-open-source-software-cross/",
+    "to": "/org/center-for-research-in-open-source-software-cross-at-uc-santa-cruz/",
+    "organizationName": "Center for Research In Open Source Software (CROSS) at UC Santa Cruz",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2018/organizations/6272574585569280/",
+    "lastChecked": "2026-12-05"
+  },
+  {
+    "from": "/org/joomla/",
+    "to": "/org/joomla-7ec7137644/",
+    "organizationName": "Joomla!",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2026/organizations/joomla/",
+    "lastChecked": "2026-12-05"
+  },
+  {
+    "from": "/org/metabrainz-foundation-inc/",
+    "to": "/org/metabrainz-foundation-inc-89025f997f/",
+    "organizationName": "MetaBrainz Foundation Inc",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2026/organizations/metabrainz-foundation-inc/",
+    "lastChecked": "2026-12-05"
+  },
+  {
+    "from": "/org/orange-data-mining-fruitful-and-fun/",
+    "to": "/org/orange-data-mining-fruitful-fun/",
+    "organizationName": "Orange – Data Mining Fruitful & Fun",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2016/organizations/6400146589876224/",
+    "lastChecked": "2026-12-05"
+  },
+  {
+    "from": "/org/osgeo-open-source-geospatial-foundation/",
+    "to": "/org/osgeo-open-source-geospatial-foundation-cf32d44349/",
+    "organizationName": "OSGeo (Open Source Geospatial Foundation)",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2026/organizations/osgeo-open-source-geospatial-foundation/",
+    "lastChecked": "2026-12-05"
+  },
+  {
+    "from": "/org/stony-brook-university-biomedical-informatics/",
+    "to": "/org/stony-brook-university-biomedical-informatics-5d4f3a45c1/",
+    "organizationName": "Stony Brook University Biomedical Informatics",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2018/organizations/6275038890164224/",
+    "lastChecked": "2026-12-05"
+  },
+  {
+    "from": "/org/tardis-sn/",
+    "to": "/org/tardis-sn-c0f531d6e6/",
+    "organizationName": "TARDIS SN",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2021/organizations/4742904236474368/",
+    "lastChecked": "2026-12-05"
+  }
+]

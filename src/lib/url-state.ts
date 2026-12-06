@@ -15,47 +15,18 @@ export function parseFilterState(search: string): FilterState {
   const params = new URLSearchParams(
     search.startsWith('?') ? search.slice(1) : search,
   );
-  let legacy: Record<string, unknown> = {};
-  const legacyValue = params.get('filters');
-  if (legacyValue) {
-    try {
-      const parsed = JSON.parse(legacyValue);
-      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed))
-        legacy = parsed;
-    } catch {
-      // Malformed or outdated links are intentionally ignored.
-    }
-  }
-
-  const legacyList = (key: string) =>
-    Array.isArray(legacy[key])
-      ? (legacy[key] as unknown[]).filter(
-          (item): item is string => typeof item === 'string',
-        )
-      : [];
-  const years = [...list(params, 'year'), ...legacyList('years')]
+  const years = list(params, 'year')
     .map(Number)
     .filter((year) => Number.isInteger(year) && year >= 2005 && year <= 2100);
   const sortValue = params.get('sort');
 
   return {
-    query:
-      params.get('q')?.slice(0, 200) ||
-      (typeof legacy.query === 'string' ? legacy.query.slice(0, 200) : ''),
-    firstTime:
-      params.get('firstTime') === '1' ||
-      legacyList('shortcuts').includes('First-time organizations'),
+    query: params.get('q')?.slice(0, 200) || '',
+    firstTime: params.get('firstTime') === '1',
     years: [...new Set(years)],
-    categories: [
-      ...new Set([...list(params, 'category'), ...legacyList('categories')]),
-    ],
-    technologies: [
-      ...new Set([
-        ...list(params, 'technology'),
-        ...legacyList('technologies'),
-      ]),
-    ],
-    topics: [...new Set([...list(params, 'topic'), ...legacyList('topics')])],
+    categories: [...new Set(list(params, 'category'))],
+    technologies: [...new Set(list(params, 'technology'))],
+    topics: [...new Set(list(params, 'topic'))],
     sort:
       sortValue && validSorts.has(sortValue as SortKey)
         ? (sortValue as SortKey)

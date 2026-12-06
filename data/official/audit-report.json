@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-03T18:56:10.600Z",
+  "candidateSha256": "89feb2b416c1d7d507fb9fd9cdd8b99599f79e62756342b2feb33bfb2b8fcfdd",
+  "sourceResponsesVerified": 23,
+  "organizationGroups": 645,
+  "annualOrganizationRecordsVerified": 2135,
+  "projectRecordsVerified": 12047,
+  "contributorNamesAndCodeLinksMatchSource": true,
+  "allSourceRecordsAccountedFor": true,
+  "candidateChecksumVerified": true,
+  "liveSpotChecks": [
+    {
+      "year": 2016,
+      "organization": {
+        "url": "https://summerofcode.withgoogle.com/api/archive/programs/2016/organizations/5597862805110784/",
+        "retrievedAt": "2026-12-03T18:55:55.745Z",
+        "sha256": "c936fb41fd0fee04e7e8eff75d08aaa8457825ceaa42741afa79a0de40596513",
+        "bytes": 68602,
+        "etag": null,
+        "lastModified": null
+      },
+      "project": {
+        "url": "https://summerofcode.withgoogle.com/api/archive/projects/4514654873190400/",
+        "retrievedAt": "2026-12-03T18:55:56.283Z",
+        "sha256": "3c81bc0d91843d9de906bb14d245d6590dc9708d04d85d8e8a0db0b8a2699ff3",
+        "bytes": 1857,
+        "etag": null,
+        "lastModified": null
+      },
+      "organizationProjectCount": 49,
+      "projectIdsMatchAnnualList": true,
+      "projectTitleContributorAndCodeMatch": true
+    },
+    {
+      "year": 2017,
+      "organization": {
+        "url": "https://summerofcode.withgoogle.com/api/archive/programs/2017/organizations/5936828200779776/",
+        "retrievedAt": "2026-12-03T18:55:56.948Z",
+        "sha256": "77611c3849810cfc33fcd00affd0edb72f3b9a6ad065383fe90560cd2e0f0f8d",
+        "bytes": 69881,
+        "etag": null,
+        "lastModified": null
+      },
+      "project": {
+        "url": "https://summerofcode.withgoogle.com/api/archive/projects/4556591202304000/",
+        "retrievedAt": "2026-12-03T18:55:57.475Z",
+        "sha256": "d483e9036de552abb9ca9cd7ee9eff41e86bd062ba1d57f073338cb3eb33a0d9",
+        "bytes": 1169,
+        "etag": null,
+        "lastModified": null
+      },
+      "organizationProjectCount": 51,
+      "projectIdsMatchAnnualList": true,
+      "projectTitleContributorAndCodeMatch": true
+    },
+    {
+      "year": 2018,
+      "organization": {
+        "url": "https://summerofcode.withgoogle.com/api/archive/programs/2018/organizations/6485922656813056/",
+        "retrievedAt": "2026-12-03T18:55:58.135Z",
+        "sha256": "2835b9132e9f7b1d0620142c0ee47986f508dc57d583e21879bbb4c07984eac4",
+        "bytes": 58904,
+        "etag": null,
+        "lastModified": null
+      },
+      "project": {
+        "url": "https://summerofcode.withgoogle.com/api/archive/projects/4589298720440320/",
+        "retrievedAt": "2026-12-03T18:55:58.784Z",
+        "sha256": "b5e8d9d5b4c205ee6227eda85e1bf459a0db53029d87e8dd71d9f8b4f8fec19c",
+        "bytes": 1267,
+        "etag": null,
+        "lastModified": null
+      },
+      "organizationProjectCount": 40,
+      "projectIdsMatchAnnualList": true,
+      "projectTitleContributorAndCodeMatch": true
+    },
+    {
+      "year": 2019,
+      "organization": {
+        "url": "https://summerofcode.withgoogle.com/api/archive/programs/2019/organizations/4923862075047936/",
+        "retrievedAt": "2026-12-03T18:55:59.552Z",
+        "sha256": "de995eb3ddb5b5b8470fce4098d993609c4c41c67d38f3971bee067fa4c3e98a",
+        "bytes": 44057,
+        "etag": null,
+        "lastModified": null
+      },
+      "project": {
+        "url": "https://summerofcode.withgoogle.com/api/archive/projects/4649840292659200/",
+        "retrievedAt": "2026-12-03T18:56:00.195Z",
+        "sha256": "c5dd1bd0cf306bf0048af2b3dcb5a2a5232d289aecd230f6bec856b9d087bc7a",
+        "bytes": 1092,
+        "etag": null,
+        "lastModified": null
+      },
+      "organizationProjectCount": 30,
+      "projectIdsMatchAnnualList": true,
+      "projectTitleContributorAndCodeMatch": true
+    },
+    {
+      "year": 2020,
+      "organization": {
+        "url": "https://summerofcode.withgoogle.com/api/archive/programs/2020/organizations/5668658770083840/",
+        "retrievedAt": "2026-12-03T18:56:00.749Z",
+        "sha256": "a017e736263d5771f7f20ceb5d3888ce74d9561c9f79af7eed32d445b59afad7",
+        "bytes": 49576,
+        "etag": null,
+        "lastModified": null
+      },
+      "project": {
+        "url": "https://summerofcode.withgoogle.com/api/archive/projects/4662564862033920/",
+        "retrievedAt": "2026-12-03T18:56:01.304Z",
+        "sha256": "e69c9b124e0488d277311ddf4858096c6407d89dccf84fb2f542a208757e879b",
+        "bytes": 1287,
+        "etag": null,
+        "lastModified": null
+      },
+      "organizationProjectCount": 34,
+      "projectIdsMatchAnnualList": true,
+      "projectTitleContributorAndCodeMatch": true
+    },
+    {
+      "year": 2021,
+      "organization": {
+        "url": "https://summerofcode.withgoogle.com/api/archive/programs/2021/organizations/6176584620310528/",
+        "retrievedAt": "2026-12-03T18:56:01.856Z",
+        "sha256": "5f1b3be0630b2edf0cd69da6a8c20d042b3d48851391e9a0bbcc302ee95b0d67",
+        "bytes": 63334,
+        "etag": null,
+        "lastModified": null
+      },
+      "project": {
+        "url": "https://summerofcode.withgoogle.com/api/archive/projects/4721538720333824/",
+        "retrievedAt": "2026-12-03T18:56:02.538Z",
+        "sha256": "7d5c3e3bbc630e58911fa2ae10ed9c24550c835bfb0e4db513eca071df40de9a",
+        "bytes": 1255,
+        "etag": null,
+        "lastModified": null
+      },
+      "organizationProjectCount": 45,
+      "projectIdsMatchAnnualList": true,
+      "projectTitleContributorAndCodeMatch": true
+    },
+    {
+      "year": 2022,
+      "organization": {
+        "url": "https://summerofcode.withgoogle.com/api/archive/programs/2022/organizations/numfocus/",
+        "retrievedAt": "2026-12-03T18:56:03.170Z",
+        "sha256": "466944cfe4b939896510543ee51ec381043649024115a0e8c4ed70c4cc7cc365",
+        "bytes": 57892,
+        "etag": null,
+        "lastModified": null
+      },
+      "project": {
+        "url": "https://summerofcode.withgoogle.com/api/archive/projects/1wz8q5wi/",
+        "retrievedAt": "2026-12-03T18:56:03.727Z",
+        "sha256": "0f5b14750d8758273f4586f9121a9f2d7faa747691643d01235afd921a4591d1",
+        "bytes": 1065,
+        "etag": null,
+        "lastModified": null
+      },
+      "organizationProjectCount": 37,
+      "projectIdsMatchAnnualList": true,
+      "projectTitleContributorAndCodeMatch": true
+    },
+    {
+      "year": 2023,
+      "organization": {
+        "url": "https://summerofcode.withgoogle.com/api/archive/programs/2023/organizations/apache-software-foundation/",
+        "retrievedAt": "2026-12-03T18:56:04.303Z",
+        "sha256": "88c691d0a5aabe44ba1b9c63d2bde7c34da9bdc87a671380b0380e66f95199c5",
+        "bytes": 38491,
+        "etag": null,
+        "lastModified": null
+      },
+      "project": {
+        "url": "https://summerofcode.withgoogle.com/api/archive/projects/00W2TfS9/",
+        "retrievedAt": "2026-12-03T18:56:04.834Z",
+        "sha256": "5350efa54972783db34959f5812faa271f1b45a3cf3c5d07830ea395902693f8",
+        "bytes": 1113,
+        "etag": null,
+        "lastModified": null
+      },
+      "organizationProjectCount": 25,
+      "projectIdsMatchAnnualList": true,
+      "projectTitleContributorAndCodeMatch": true
+    },
+    {
+      "year": 2024,
+      "organization": {
+        "url": "https://summerofcode.withgoogle.com/api/archive/programs/2024/organizations/numfocus/",
+        "retrievedAt": "2026-12-03T18:56:05.420Z",
+        "sha256": "fa2c99bb8ac86361defbd26432515cfd53b6817e3052e833d650cf8ac2cb3bbb",
+        "bytes": 58866,
+        "etag": null,
+        "lastModified": null
+      },
+      "project": {
+        "url": "https://summerofcode.withgoogle.com/api/archive/projects/2nrxEFTg/",
+        "retrievedAt": "2026-12-03T18:56:06.118Z",
+        "sha256": "41ccf9ce4152276a3740fa75f93ddb9c54db460d54fa935483b810a6bad4718b",
+        "bytes": 1577,
+        "etag": null,
+        "lastModified": null
+      },
+      "organizationProjectCount": 35,
+      "projectIdsMatchAnnualList": true,
+      "projectTitleContributorAndCodeMatch": true
+    },
+    {
+      "year": 2025,
+      "organization": {
+        "url": "https://summerofcode.withgoogle.com/api/archive/programs/2025/organizations/google-deepmind-sq/",
+        "retrievedAt": "2026-12-03T18:56:07.579Z",
+        "sha256": "273990626555453bc22969bc2b42e1ab04336a1bdb539b16f9d7b2aae75bf6a4",
+        "bytes": 70270,
+        "etag": null,
+        "lastModified": null
+      },
+      "project": {
+        "url": "https://summerofcode.withgoogle.com/api/archive/projects/1E6DMVwi/",
+        "retrievedAt": "2026-12-03T18:56:08.250Z",
+        "sha256": "e9c1c8a22751497ecc8fffb93fd8c3769d6f61da85981cc1aea282e4d6b0fcbf",
+        "bytes": 2108,
+        "etag": null,
+        "lastModified": null
+      },
+      "organizationProjectCount": 38,
+      "projectIdsMatchAnnualList": true,
+      "projectTitleContributorAndCodeMatch": true
+    },
+    {
+      "year": 2026,
+      "organization": {
+        "url": "https://summerofcode.withgoogle.com/api/archive/programs/2026/organizations/apache-software-foundation/",
+        "retrievedAt": "2026-12-03T18:56:09.724Z",
+        "sha256": "845bc214b85062aa0bfbc787ef9e7826ad5d416aa9e93ce1087c533b89566636",
+        "bytes": 64887,
+        "etag": null,
+        "lastModified": null
+      },
+      "project": {
+        "url": "https://summerofcode.withgoogle.com/api/archive/projects/02MDYu4k/",
+        "retrievedAt": "2026-12-03T18:56:10.396Z",
+        "sha256": "3c0c9b1cdbebe2dc79daa22c4b853d67c2cee9bb1857d75492f08dd5e9006772",
+        "bytes": 2676,
+        "etag": null,
+        "lastModified": null
+      },
+      "organizationProjectCount": 34,
+      "projectIdsMatchAnnualList": true,
+      "projectTitleContributorAndCodeMatch": true
+    }
+  ],
+  "networkRequests": 22
+}

@@ -1,0 +1,1276 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03T18:41:25.800Z",
+  "status": "review-required",
+  "source": "https://summerofcode.withgoogle.com/api/archive/programs/",
+  "years": [
+    {
+      "year": 2016,
+      "reportedOrganizations": 178,
+      "publicOrganizations": 178,
+      "reportedCompletedProjects": 1032,
+      "publicProjectRecords": 1032,
+      "organizationCountDifference": 0,
+      "projectCountDifference": 0,
+      "orphanProjects": [],
+      "nameDisagreements": [],
+      "statuses": {
+        "not-reported": 1032
+      },
+      "missingProjectFields": {
+        "contributor": 0,
+        "codeUrl": 0,
+        "description": 0,
+        "technologyTags": 1032,
+        "topicTags": 1032,
+        "status": 1032
+      },
+      "missingOrganizationFields": {
+        "website": 0,
+        "logo": 0,
+        "description": 0,
+        "technologies": 0,
+        "topics": 0,
+        "categories": 0
+      },
+      "zeroProjectOrganizations": [
+        {
+          "sourceId": "5081151127420928",
+          "name": "JSK Robotics Laboratory"
+        },
+        {
+          "sourceId": "5191954035900416",
+          "name": "Peragro"
+        },
+        {
+          "sourceId": "4955274762780672",
+          "name": "XWiki"
+        }
+      ]
+    },
+    {
+      "year": 2017,
+      "reportedOrganizations": 201,
+      "publicOrganizations": 201,
+      "reportedCompletedProjects": 1127,
+      "publicProjectRecords": 1127,
+      "organizationCountDifference": 0,
+      "projectCountDifference": 0,
+      "orphanProjects": [],
+      "nameDisagreements": [],
+      "statuses": {
+        "not-reported": 1127
+      },
+      "missingProjectFields": {
+        "contributor": 0,
+        "codeUrl": 0,
+        "description": 0,
+        "technologyTags": 1127,
+        "topicTags": 1127,
+        "status": 1127
+      },
+      "missingOrganizationFields": {
+        "website": 0,
+        "logo": 0,
+        "description": 0,
+        "technologies": 0,
+        "topics": 0,
+        "categories": 0
+      },
+      "zeroProjectOrganizations": [
+        {
+          "sourceId": "5765787168014336",
+          "name": "Bazel"
+        },
+        {
+          "sourceId": "5054104644616192",
+          "name": "Clojure"
+        },
+        {
+          "sourceId": "4608650232463360",
+          "name": "Django Software Foundation"
+        },
+        {
+          "sourceId": "4914104280023040",
+          "name": "GENIVI Development Platform"
+        },
+        {
+          "sourceId": "6221940343701504",
+          "name": "illumos.org"
+        },
+        {
+          "sourceId": "5417956825628672",
+          "name": "The Wine Project"
+        }
+      ]
+    },
+    {
+      "year": 2018,
+      "reportedOrganizations": 206,
+      "publicOrganizations": 212,
+      "reportedCompletedProjects": 1072,
+      "publicProjectRecords": 1071,
+      "organizationCountDifference": 6,
+      "projectCountDifference": -1,
+      "orphanProjects": [],
+      "nameDisagreements": [],
+      "statuses": {
+        "not-reported": 1071
+      },
+      "missingProjectFields": {
+        "contributor": 0,
+        "codeUrl": 0,
+        "description": 0,
+        "technologyTags": 1071,
+        "topicTags": 1071,
+        "status": 1071
+      },
+      "missingOrganizationFields": {
+        "website": 0,
+        "logo": 0,
+        "description": 0,
+        "technologies": 0,
+        "topics": 0,
+        "categories": 0
+      },
+      "zeroProjectOrganizations": [
+        {
+          "sourceId": "5080222944722944",
+          "name": "Django Software Foundation"
+        },
+        {
+          "sourceId": "6036062346412032",
+          "name": "Inkscape"
+        },
+        {
+          "sourceId": "5904449381859328",
+          "name": "Moodle"
+        },
+        {
+          "sourceId": "4806851430449152",
+          "name": "Open States"
+        },
+        {
+          "sourceId": "4660316541550592",
+          "name": "OpenSIPS"
+        },
+        {
+          "sourceId": "6376279188176896",
+          "name": "OW2"
+        },
+        {
+          "sourceId": "5729327995944960",
+          "name": "Rspamd"
+        },
+        {
+          "sourceId": "5146674678726656",
+          "name": "Swift"
+        },
+        {
+          "sourceId": "4867664006610944",
+          "name": "The MacPorts Project"
+        },
+        {
+          "sourceId": "5969765231230976",
+          "name": "xpra.org"
+        }
+      ]
+    },
+    {
+      "year": 2019,
+      "reportedOrganizations": 206,
+      "publicOrganizations": 206,
+      "reportedCompletedProjects": 1134,
+      "publicProjectRecords": 1134,
+      "organizationCountDifference": 0,
+      "projectCountDifference": 0,
+      "orphanProjects": [],
+      "nameDisagreements": [],
+      "statuses": {
+        "not-reported": 1134
+      },
+      "missingProjectFields": {
+        "contributor": 0,
+        "codeUrl": 0,
+        "description": 0,
+        "technologyTags": 1134,
+        "topicTags": 1134,
+        "status": 1134
+      },
+      "missingOrganizationFields": {
+        "website": 0,
+        "logo": 0,
+        "description": 0,
+        "technologies": 0,
+        "topics": 0,
+        "categories": 0
+      },
+      "zeroProjectOrganizations": [
+        {
+          "sourceId": "6521761976287232",
+          "name": "GNU Octave"
+        },
+        {
+          "sourceId": "5987024522182656",
+          "name": "JSK Robotics Laboratory / The University of Tokyo"
+        },
+        {
+          "sourceId": "4948859590017024",
+          "name": "LibreHealth"
+        },
+        {
+          "sourceId": "4848751686975488",
+          "name": "The Wine Project"
+        },
+        {
+          "sourceId": "6213357017759744",
+          "name": "TimVideos.us"
+        },
+        {
+          "sourceId": "6320987639906304",
+          "name": "xpra"
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "reportedOrganizations": 199,
+      "publicOrganizations": 199,
+      "reportedCompletedProjects": 1198,
+      "publicProjectRecords": 1107,
+      "organizationCountDifference": 0,
+      "projectCountDifference": -91,
+      "orphanProjects": [],
+      "nameDisagreements": [],
+      "statuses": {
+        "not-reported": 1107
+      },
+      "missingProjectFields": {
+        "contributor": 0,
+        "codeUrl": 1,
+        "description": 0,
+        "technologyTags": 1107,
+        "topicTags": 1107,
+        "status": 1107
+      },
+      "missingOrganizationFields": {
+        "website": 0,
+        "logo": 0,
+        "description": 0,
+        "technologies": 0,
+        "topics": 0,
+        "categories": 0
+      },
+      "zeroProjectOrganizations": [
+        {
+          "sourceId": "6028158437949440",
+          "name": "GPAC"
+        },
+        {
+          "sourceId": "6405402461208576",
+          "name": "OpenHMD"
+        },
+        {
+          "sourceId": "6331124088832000",
+          "name": "The Wine Project"
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "reportedOrganizations": 202,
+      "publicOrganizations": 202,
+      "reportedCompletedProjects": 1203,
+      "publicProjectRecords": 1204,
+      "organizationCountDifference": 0,
+      "projectCountDifference": 1,
+      "orphanProjects": [],
+      "nameDisagreements": [],
+      "statuses": {
+        "not-reported": 1204
+      },
+      "missingProjectFields": {
+        "contributor": 0,
+        "codeUrl": 1,
+        "description": 0,
+        "technologyTags": 1204,
+        "topicTags": 1204,
+        "status": 1204
+      },
+      "missingOrganizationFields": {
+        "website": 0,
+        "logo": 0,
+        "description": 0,
+        "technologies": 0,
+        "topics": 0,
+        "categories": 0
+      },
+      "zeroProjectOrganizations": [
+        {
+          "sourceId": "5211080233582592",
+          "name": "GNU Mailman Project"
+        },
+        {
+          "sourceId": "5763186065670144",
+          "name": "GRR Rapid Response"
+        },
+        {
+          "sourceId": "6194875543846912",
+          "name": "Media Cloud"
+        },
+        {
+          "sourceId": "6381326080409600",
+          "name": "Open Roberta"
+        },
+        {
+          "sourceId": "5673937584783360",
+          "name": "Samba"
+        },
+        {
+          "sourceId": "6046097876713472",
+          "name": "Synfig"
+        },
+        {
+          "sourceId": "5674199175135232",
+          "name": "The NetBSD Foundation"
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "reportedOrganizations": 202,
+      "publicOrganizations": 202,
+      "reportedCompletedProjects": 1166,
+      "publicProjectRecords": 1054,
+      "organizationCountDifference": 0,
+      "projectCountDifference": -112,
+      "orphanProjects": [],
+      "nameDisagreements": [],
+      "statuses": {
+        "passed": 1054
+      },
+      "missingProjectFields": {
+        "contributor": 0,
+        "codeUrl": 0,
+        "description": 0,
+        "technologyTags": 0,
+        "topicTags": 0,
+        "status": 0
+      },
+      "missingOrganizationFields": {
+        "website": 0,
+        "logo": 0,
+        "description": 0,
+        "technologies": 0,
+        "topics": 0,
+        "categories": 0
+      },
+      "zeroProjectOrganizations": [
+        {
+          "sourceId": "academy-software-foundation",
+          "name": "Academy Software Foundation"
+        },
+        {
+          "sourceId": "apertus-association",
+          "name": "Apertus Association"
+        },
+        {
+          "sourceId": "reactos-foundation",
+          "name": "ReactOS Foundation"
+        },
+        {
+          "sourceId": "seaql",
+          "name": "SeaQL"
+        },
+        {
+          "sourceId": "tarantool",
+          "name": "Tarantool"
+        },
+        {
+          "sourceId": "the-libreswan-project",
+          "name": "The Libreswan Project"
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "reportedOrganizations": 171,
+      "publicOrganizations": 171,
+      "reportedCompletedProjects": 959,
+      "publicProjectRecords": 904,
+      "organizationCountDifference": 0,
+      "projectCountDifference": -55,
+      "orphanProjects": [],
+      "nameDisagreements": [],
+      "statuses": {
+        "passed": 904
+      },
+      "missingProjectFields": {
+        "contributor": 0,
+        "codeUrl": 0,
+        "description": 0,
+        "technologyTags": 0,
+        "topicTags": 0,
+        "status": 0
+      },
+      "missingOrganizationFields": {
+        "website": 0,
+        "logo": 0,
+        "description": 0,
+        "technologies": 0,
+        "topics": 0,
+        "categories": 0
+      },
+      "zeroProjectOrganizations": [
+        {
+          "sourceId": "libvirt",
+          "name": "libvirt"
+        },
+        {
+          "sourceId": "mixxx",
+          "name": "Mixxx"
+        },
+        {
+          "sourceId": "strace",
+          "name": "strace"
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "reportedOrganizations": 195,
+      "publicOrganizations": 195,
+      "reportedCompletedProjects": 1189,
+      "publicProjectRecords": 1127,
+      "organizationCountDifference": 0,
+      "projectCountDifference": -62,
+      "orphanProjects": [],
+      "nameDisagreements": [],
+      "statuses": {
+        "passed": 1127
+      },
+      "missingProjectFields": {
+        "contributor": 0,
+        "codeUrl": 0,
+        "description": 0,
+        "technologyTags": 0,
+        "topicTags": 0,
+        "status": 0
+      },
+      "missingOrganizationFields": {
+        "website": 0,
+        "logo": 0,
+        "description": 0,
+        "technologies": 0,
+        "topics": 0,
+        "categories": 0
+      },
+      "zeroProjectOrganizations": [
+        {
+          "sourceId": "freetype",
+          "name": "FreeType"
+        },
+        {
+          "sourceId": "postman",
+          "name": "Postman"
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "reportedOrganizations": 185,
+      "publicOrganizations": 185,
+      "reportedCompletedProjects": 1261,
+      "publicProjectRecords": 1191,
+      "organizationCountDifference": 0,
+      "projectCountDifference": -70,
+      "orphanProjects": [],
+      "nameDisagreements": [],
+      "statuses": {
+        "passed": 1191
+      },
+      "missingProjectFields": {
+        "contributor": 0,
+        "codeUrl": 1,
+        "description": 0,
+        "technologyTags": 0,
+        "topicTags": 0,
+        "status": 0
+      },
+      "missingOrganizationFields": {
+        "website": 0,
+        "logo": 0,
+        "description": 0,
+        "technologies": 0,
+        "topics": 0,
+        "categories": 0
+      },
+      "zeroProjectOrganizations": [
+        {
+          "sourceId": "aflplusplus",
+          "name": "AFLplusplus"
+        },
+        {
+          "sourceId": "kubevirt",
+          "name": "KubeVirt"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "reportedOrganizations": 184,
+      "publicOrganizations": 184,
+      "reportedCompletedProjects": 1127,
+      "publicProjectRecords": 1096,
+      "organizationCountDifference": 0,
+      "projectCountDifference": -31,
+      "orphanProjects": [],
+      "nameDisagreements": [],
+      "statuses": {
+        "passed": 1096
+      },
+      "missingProjectFields": {
+        "contributor": 0,
+        "codeUrl": 0,
+        "description": 0,
+        "technologyTags": 0,
+        "topicTags": 0,
+        "status": 0
+      },
+      "missingOrganizationFields": {
+        "website": 0,
+        "logo": 0,
+        "description": 0,
+        "technologies": 0,
+        "topics": 0,
+        "categories": 0
+      },
+      "zeroProjectOrganizations": [
+        {
+          "sourceId": "aflplusplus",
+          "name": "AFLplusplus"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "organizations": 645,
+    "participations": 2135,
+    "projects": 12047,
+    "reportedCompletedProjects": 12468,
+    "missingContributors": 0,
+    "missingCodeLinks": 3,
+    "missingDescriptions": 0
+  },
+  "identityReview": {
+    "policy": "Only exact organization names after Unicode, whitespace, and case normalization are grouped. No rename aliases or website-based automatic merges.",
+    "possibleRenamesOrSharedWebsites": [
+      {
+        "website": "52north.org/",
+        "names": [
+          "52° North GmbH",
+          "52° North Initiative for Geospatial Open Source Software GmbH",
+          "52°North GmbH",
+          "52°North Initiative for Geospatial Open Source Software GmbH",
+          "52°North Spatial Information Research GmbH"
+        ]
+      },
+      {
+        "website": "aboutcode.org/",
+        "names": [
+          "AboutCode",
+          "AboutCode.org"
+        ]
+      },
+      {
+        "website": "aswf.io/",
+        "names": [
+          "Academy Software Foundation",
+          "Academy Software Foundation (ASWF)"
+        ]
+      },
+      {
+        "website": "aflplus.plus/",
+        "names": [
+          "afl++",
+          "AFLplusplus"
+        ]
+      },
+      {
+        "website": "aossie.org/",
+        "names": [
+          "AOSSIE",
+          "AOSSIE - Australian Open Source Software Innovation and Education"
+        ]
+      },
+      {
+        "website": "apache.org/",
+        "names": [
+          "Apache Software Foundation",
+          "The Apache Software Foundation"
+        ]
+      },
+      {
+        "website": "apertus.org/",
+        "names": [
+          "Apertus Association",
+          "apertus° Association"
+        ]
+      },
+      {
+        "website": "appleseedhq.net/",
+        "names": [
+          "appleseed",
+          "appleseedhq"
+        ]
+      },
+      {
+        "website": "ardupilot.org/",
+        "names": [
+          "ArduPilot",
+          "Ardupilot.org"
+        ]
+      },
+      {
+        "website": "beagleboard.org/",
+        "names": [
+          "BeagleBoard.org",
+          "BeagleBoard.org Foundation"
+        ]
+      },
+      {
+        "website": "cyber.harvard.edu/",
+        "names": [
+          "Berkman Klein Center for Internet & Society at Harvard University",
+          "Berkman Klein Center for Internet and Society",
+          "Berkman Klein Center for Internet and Society at Harvard University"
+        ]
+      },
+      {
+        "website": "boost.org/",
+        "names": [
+          "Boost C++",
+          "Boost C++ Libraries"
+        ]
+      },
+      {
+        "website": "computationalgenomics.ca/",
+        "names": [
+          "Canadian Center for Computational Genomics",
+          "Canadian Centre for Computational Genomics",
+          "Canadian Centre for Computational Genomics (C3G) - Montreal node"
+        ]
+      },
+      {
+        "website": "catrobat.org/",
+        "names": [
+          "Catrobat",
+          "International Catrobat Association"
+        ]
+      },
+      {
+        "website": "cross.ucsc.edu/",
+        "names": [
+          "Center for Research In Open Source Software (CROSS) at UC Santa Cruz",
+          "Center for Research in Open Source Software at UC Santa Cruz",
+          "Center for Research in Open Source Software, UC Santa Cruz"
+        ]
+      },
+      {
+        "website": "cgal.org/",
+        "names": [
+          "CGAL Project",
+          "The CGAL Project"
+        ]
+      },
+      {
+        "website": "chaoss.community/",
+        "names": [
+          "CHAOSS",
+          "CHAOSS Project",
+          "CHAOSS: Community Health Analytics Open Source Software"
+        ]
+      },
+      {
+        "website": "boston.gov/departments/innovation-and-technology",
+        "names": [
+          "City of Boston",
+          "Mayor's Office of New Urban Mechanics"
+        ]
+      },
+      {
+        "website": "civicrm.org/",
+        "names": [
+          "CiviCRM",
+          "CiviCRM LLC"
+        ]
+      },
+      {
+        "website": "cncf.io/",
+        "names": [
+          "Cloud Native Computing Foundation (CNCF)",
+          "CNCF"
+        ]
+      },
+      {
+        "website": "criu.org/",
+        "names": [
+          "CRIU",
+          "CRIU (Checkpoint/Restore in User-space)"
+        ]
+      },
+      {
+        "website": "dlang.org/",
+        "names": [
+          "D Foundation",
+          "D Language Foundation",
+          "D Programming Language"
+        ]
+      },
+      {
+        "website": "dbpedia.org/",
+        "names": [
+          "DBpedia",
+          "dbpediaspotlight"
+        ]
+      },
+      {
+        "website": "debian.org/",
+        "names": [
+          "Debian",
+          "Debian Project"
+        ]
+      },
+      {
+        "website": "med.emory.edu/departments/biomedical-informatics",
+        "names": [
+          "Department of Biomedical Informatics (BMI), Emory University School of Medicine",
+          "Department of Biomedical Informatics, Emory University"
+        ]
+      },
+      {
+        "website": "digitalimpactalliance.org/",
+        "names": [
+          "Digital Impact Alliance",
+          "Digital Impact Alliance (DIAL) at UN Foundation"
+        ]
+      },
+      {
+        "website": "drupal.org/",
+        "names": [
+          "Drupal",
+          "Drupal Association"
+        ]
+      },
+      {
+        "website": "esipfed.org/",
+        "names": [
+          "Earth Science Information Partners",
+          "Earth Science Information Partners (ESIP)"
+        ]
+      },
+      {
+        "website": "eclipse.org/",
+        "names": [
+          "Eclipse Foundation",
+          "The Eclipse Foundation"
+        ]
+      },
+      {
+        "website": "vertx.io/",
+        "names": [
+          "Eclipse Vert.x",
+          "Vert.x"
+        ]
+      },
+      {
+        "website": "fosdem.org/",
+        "names": [
+          "FOSDEM",
+          "FOSDEM VZW"
+        ]
+      },
+      {
+        "website": "fossology.org/",
+        "names": [
+          "FOSSology",
+          "FOSSology Project"
+        ]
+      },
+      {
+        "website": "ufjf.br/framenetbr-eng",
+        "names": [
+          "FrameNet Brasil (UFJF)",
+          "FrameNet Brasil at the Federal University of Juiz de Fora"
+        ]
+      },
+      {
+        "website": "freebsd.org/",
+        "names": [
+          "FreeBSD",
+          "FreeBSD Project",
+          "The FreeBSD Project"
+        ]
+      },
+      {
+        "website": "freetype.org/",
+        "names": [
+          "FreeType",
+          "The FreeType Project"
+        ]
+      },
+      {
+        "website": "gambit-project.org/",
+        "names": [
+          "Gambit - Software Tools for Game Theory",
+          "Gambit: The package for computation in game theory"
+        ]
+      },
+      {
+        "website": "gcos.ai/",
+        "names": [
+          "German Center for Open Source AI",
+          "sktime"
+        ]
+      },
+      {
+        "website": "gfoss.eu/",
+        "names": [
+          "GFOSS - Open Technologies Alliance",
+          "GFOSS - Open Technology Alliance",
+          "Open Technologies Aliance - GFOSS",
+          "Open Technologies Alliance - GFOSS"
+        ]
+      },
+      {
+        "website": "gnome.org/",
+        "names": [
+          "GNOME",
+          "GNOME Foundation"
+        ]
+      },
+      {
+        "website": "gcc.gnu.org/",
+        "names": [
+          "GNU Compiler Collection",
+          "GNU Compiler Collection (GCC)"
+        ]
+      },
+      {
+        "website": "gnu.org/",
+        "names": [
+          "GNU Project",
+          "The GNU Project"
+        ]
+      },
+      {
+        "website": "hydraecosystem.org/",
+        "names": [
+          "Hydra Ecosystem",
+          "Python HYDRA"
+        ]
+      },
+      {
+        "website": "incf.org/",
+        "names": [
+          "INCF",
+          "International Neuroinformatics Coordinating Facility"
+        ]
+      },
+      {
+        "website": "ioos.noaa.gov/",
+        "names": [
+          "Integrated Ocean Observing System (IOOS)",
+          "IOOS"
+        ]
+      },
+      {
+        "website": "jabref.org/",
+        "names": [
+          "JabRef",
+          "JabRef e.V."
+        ]
+      },
+      {
+        "website": "github.com/javapathfinder/jpf-core/wiki",
+        "names": [
+          "Java PathFinder",
+          "The JPF team"
+        ]
+      },
+      {
+        "website": "jderobot.github.io/",
+        "names": [
+          "JdeRobot",
+          "JdeRobot - Universidad Rey Juan Carlos"
+        ]
+      },
+      {
+        "website": "jenkins.io/",
+        "names": [
+          "Jenkins",
+          "Jenkins project"
+        ]
+      },
+      {
+        "website": "joomla.org/",
+        "names": [
+          "Joomla",
+          "Joomla!"
+        ]
+      },
+      {
+        "website": "jsk.t.u-tokyo.ac.jp/",
+        "names": [
+          "JSK Robotics Laboratory",
+          "JSK Robotics Laboratory / The University of Tokyo"
+        ]
+      },
+      {
+        "website": "kde.org/",
+        "names": [
+          "KDE",
+          "KDE Community"
+        ]
+      },
+      {
+        "website": "kodi.tv/",
+        "names": [
+          "Kodi",
+          "Kodi Foundation",
+          "XBMC Foundation"
+        ]
+      },
+      {
+        "website": "kolibrios.org/",
+        "names": [
+          "KolibriOS",
+          "KolibriOS Project Team"
+        ]
+      },
+      {
+        "website": "llvm.org/",
+        "names": [
+          "LLVM Compiler Infrastructure",
+          "The LLVM Compiler Infrastructure"
+        ]
+      },
+      {
+        "website": "ml4sci.org/",
+        "names": [
+          "Machine Learning for Science (ML4SCI)",
+          "Machine Learning for Science (ML4SCI) Umbrella Organization"
+        ]
+      },
+      {
+        "website": "macports.org/",
+        "names": [
+          "MacPorts",
+          "The MacPorts Project"
+        ]
+      },
+      {
+        "website": "mariadb.org/",
+        "names": [
+          "MariaDB",
+          "MariaDB Foundation"
+        ]
+      },
+      {
+        "website": "matrix.org/",
+        "names": [
+          "Matrix",
+          "Matrix.org"
+        ]
+      },
+      {
+        "website": "mbdyn.org/",
+        "names": [
+          "MBDyn",
+          "MBDyn - Multibody Dynamics",
+          "MBDyn, Department of Aerospace Science and Technology at Politecnico di Milano"
+        ]
+      },
+      {
+        "website": "metabrainz.org/",
+        "names": [
+          "MetaBrainz Foundation",
+          "MetaBrainz Foundation Inc",
+          "MetaBrainz Foundation Inc."
+        ]
+      },
+      {
+        "website": "mifos.org/",
+        "names": [
+          "Mifos Initiative",
+          "The Mifos Initiative"
+        ]
+      },
+      {
+        "website": "appinventor.mit.edu/",
+        "names": [
+          "MIT App Inventor",
+          "MIT Media Lab"
+        ]
+      },
+      {
+        "website": "mixxx.org/",
+        "names": [
+          "Mixxx",
+          "Mixxx DJ Software"
+        ]
+      },
+      {
+        "website": "mlpack.org/",
+        "names": [
+          "mlpack",
+          "mlpack: a scalable C++ machine learning library"
+        ]
+      },
+      {
+        "website": "terasology.org/",
+        "names": [
+          "MovingBlocks",
+          "The Terasology Foundation"
+        ]
+      },
+      {
+        "website": "omegaup.org/",
+        "names": [
+          "omegaUp",
+          "omegaUp.com"
+        ]
+      },
+      {
+        "website": "openastronomy.org/",
+        "names": [
+          "Open Astronomy",
+          "OpenAstronomy"
+        ]
+      },
+      {
+        "website": "open-bio.org/",
+        "names": [
+          "Open Bioinformatics Foundation",
+          "Open Bioinformatics Foundation (OBF)"
+        ]
+      },
+      {
+        "website": "openrobotics.org/",
+        "names": [
+          "Open Robotics",
+          "Open Source Robotics Foundation"
+        ]
+      },
+      {
+        "website": "osgeo.org/",
+        "names": [
+          "OSGeo",
+          "OSGeo (Open Source Geospatial Foundation)",
+          "OSGeo - Open Source Geospatial Foundation",
+          "OSGeo - The Open Source Geospatial Foundation"
+        ]
+      },
+      {
+        "website": "plone.org/",
+        "names": [
+          "Plone",
+          "Plone Foundation"
+        ]
+      },
+      {
+        "website": "processingfoundation.org/",
+        "names": [
+          "Processing Foundation",
+          "The Processing Foundation"
+        ]
+      },
+      {
+        "website": "r-project.org/",
+        "names": [
+          "R project for statistical computing",
+          "The R Project for Statistical Computing"
+        ]
+      },
+      {
+        "website": "radare.org/",
+        "names": [
+          "Radare",
+          "radare2"
+        ]
+      },
+      {
+        "website": "reactos.org/",
+        "names": [
+          "ReactOS",
+          "ReactOS Foundation"
+        ]
+      },
+      {
+        "website": "sagemath.org/",
+        "names": [
+          "Sage Mathematical Software System",
+          "SageMath"
+        ]
+      },
+      {
+        "website": "scala-lang.org/",
+        "names": [
+          "Scala",
+          "Scala Center"
+        ]
+      },
+      {
+        "website": "scilab.org/",
+        "names": [
+          "Scilab",
+          "Scilab Enterprises"
+        ]
+      },
+      {
+        "website": "scorelab.org/",
+        "names": [
+          "SCoRe Lab",
+          "SCoRe Lab (Sustainable Computing Research Lab)",
+          "Sustainable Computing Research Group ( SCoRe )",
+          "Sustainable Computing Research Group (SCoRe)"
+        ]
+      },
+      {
+        "website": "shogun.ml/",
+        "names": [
+          "Shogun",
+          "shogun.ml"
+        ]
+      },
+      {
+        "website": "spdx.org/",
+        "names": [
+          "Software Product Data Exchange (SPDX)",
+          "SPDX (Software Product Data Exchange)"
+        ]
+      },
+      {
+        "website": "stellar-group.org/",
+        "names": [
+          "Ste||ar group",
+          "The STE||AR Group"
+        ]
+      },
+      {
+        "website": "bmi.stonybrookmedicine.edu/",
+        "names": [
+          "Stony Brook University Biomedical Informatics",
+          "Stony Brook University, Biomedical Informatics"
+        ]
+      },
+      {
+        "website": "tardis-sn.github.io/tardis",
+        "names": [
+          "TARDIS SN",
+          "TARDIS-SN"
+        ]
+      },
+      {
+        "website": "syslog-ng.org/",
+        "names": [
+          "The syslog-ng project",
+          "The syslog-ng project."
+        ]
+      },
+      {
+        "website": "torproject.org/",
+        "names": [
+          "The Tor Project",
+          "Tor"
+        ]
+      },
+      {
+        "website": "vega.github.io/",
+        "names": [
+          "The Vega Project at the University of Washington",
+          "The Vega Visualization Tools by the UW Interactive Data Lab"
+        ]
+      },
+      {
+        "website": "code.timvideos.us/",
+        "names": [
+          "TimVideos",
+          "TimVideos.us"
+        ]
+      },
+      {
+        "website": "worldbrain.io/",
+        "names": [
+          "WorldBrain - Verifying the Internet with Science",
+          "WorldBrain.io - Verifying the Internet"
+        ]
+      },
+      {
+        "website": "xmpp.org/",
+        "names": [
+          "XMPP Standards Foundation",
+          "XMPP Standards Foundation (XSF)"
+        ]
+      },
+      {
+        "website": "xpra.org/",
+        "names": [
+          "xpra",
+          "xpra.org"
+        ]
+      }
+    ],
+    "manuallyCuratedRepositoryMatches": [
+      "3DTK",
+      "52°North Spatial Information Research GmbH",
+      "AboutCode",
+      "Academy Software Foundation",
+      "Blender Foundation",
+      "CERN-HSF",
+      "Ceph Foundation",
+      "Classical Language Toolkit",
+      "DBpedia",
+      "Debian",
+      "Discourse",
+      "Distributed and Unified Numerics Environment (DUNE)",
+      "Drupal Association",
+      "FFmpeg",
+      "FOSDEM",
+      "Fedora Project",
+      "Free and Open Source Silicon Foundation",
+      "GNOME Foundation",
+      "GNSS-SDR",
+      "GNU Mailman Project",
+      "Gambit: The package for computation in game theory",
+      "Ganeti",
+      "Genes, Genomes and Variation",
+      "Gentoo Foundation",
+      "Git",
+      "Global Alliance for Genomics and Health",
+      "Godot Engine",
+      "Jenkins",
+      "KDE Community",
+      "Metasploit",
+      "OpenMS Inc",
+      "OpenStreetMap",
+      "Python Software Foundation",
+      "ReactOS Foundation",
+      "Ruby on Rails",
+      "Scilab",
+      "ScummVM",
+      "The FreeBSD Project",
+      "VideoLAN",
+      "freifunk",
+      "preCICE"
+    ],
+    "unmatchedCuratedRepositoryNames": []
+  },
+  "errors": [],
+  "publicationBlockers": [
+    "Review differences between Google’s headline counts and its publicly returned project records; the reason for any gap is not established by this importer.",
+    "Review possible organization renames/shared websites and unmatched manual repository entries using primary-source evidence.",
+    "Fresh logo URLs are recorded, but image downloads and public/runtime integration are separate steps.",
+    "Do not enable the runtime directory merely because the import command completed. Review this candidate and its source provenance first."
+  ]
+}

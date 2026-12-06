@@ -1,18 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Explorer from '../components/Explorer';
-import organizationsData from '../data/organizations.json';
-import type { Organization, OrganizationSummary } from '../types';
-
-const organizations = organizationsData as Organization[];
-const summaries: OrganizationSummary[] = organizations.map(
-  ({ participations, communityLinks, ...organization }) => organization,
+import data from '../data/organizations.json';
+import type { Organization } from '../types';
+const organizations = (data as Organization[]).map(
+  ({ participations, communityLinks, sourceLogo, ...org }) => org,
 );
 ---
 
 <BaseLayout
-  description="Your browser-local list of saved Google Summer of Code organizations."
+  title="Saved organizations | GSoC Organizations"
+  description="Browse Google Summer of Code organization records, participation years, technologies, and projects collected directly from Google’s archive."
   noindex
 >
-  <Explorer organizations={summaries} shortlistOnly client:load />
+  <Explorer organizations={organizations} shortlistOnly client:load />
 </BaseLayout>

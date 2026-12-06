@@ -1,50 +1,44 @@
 ---
 import HubIndexPage from '../components/HubIndexPage.astro';
-import organizationsData from '../data/organizations.json';
-import { buildTaxonomyHubs, TAXONOMY_HUB_MIN_ORGANIZATIONS } from '../lib/hubs';
+import data from '../data/organizations.json';
+import { buildTaxonomyHubs } from '../lib/hubs';
 import type { Organization } from '../types';
-
-const organizations = organizationsData as Organization[];
-const hubs = buildTaxonomyHubs(organizations, 'technology');
-const topHub = hubs[0];
-const faqs = [
-  {
-    question: 'Which technologies are used by GSoC organizations?',
-    answer: `This index covers ${hubs.length} technologies used by at least ${TAXONOMY_HUB_MIN_ORGANIZATIONS} archived GSoC organizations, from programming languages to frameworks and developer tools.`,
-  },
-  {
-    question: 'What is the most common technology in the GSoC archive?',
-    answer: `${topHub.label} is the most frequently listed technology in this dataset, associated with ${topHub.organizationCount} organizations.`,
-  },
-  {
-    question: 'Why are very rare technologies not given a separate page?',
-    answer: `Technology hubs require at least ${TAXONOMY_HUB_MIN_ORGANIZATIONS} organizations so each page provides a useful comparison rather than a thin one-off result.`,
-  },
-  {
-    question: 'How are equivalent technology names handled?',
-    answer:
-      'Equivalent capitalization and punctuation variants are grouped under one canonical page, including special names such as C++, C#, and .NET.',
-  },
-];
+const hubs = buildTaxonomyHubs(data as Organization[], 'technology');
 ---
 
 <HubIndexPage
-  title="GSoC Organization Technologies | GSoC Organizations"
-  description={`Browse ${hubs.length} technology directories for Google Summer of Code organizations, including languages, frameworks, platforms, and development tools.`}
-  eyebrow="Technology index"
-  heading="Technologies used by GSoC organizations"
-  intro={`${hubs.length} technology directories connect languages, frameworks, platforms, and tools to the GSoC organizations that use them.`}
+  title="GSoC Technologies | GSoC Organizations"
+  description="Browse Google Summer of Code organizations by technology, using labels from Google’s public archive."
+  eyebrow="Browse organizations"
+  heading="GSoC technologies"
+  intro={`Explore ${hubs.length} technologies from the latest exact-name organization records in Google’s archive. Historical names remain separate pending identity review.`}
   hubs={hubs.map((hub) => ({
     label: hub.label,
     href: `/technology/${hub.slug}/`,
     count: hub.organizationCount,
-    detail: `${hub.totalProjects.toLocaleString()} project records`,
+    detail: 'organization name records',
   }))}
   hubLabel="Technologies"
-  faqs={faqs}
+  faqs={[
+    {
+      question: 'Where do these labels come from?',
+      answer:
+        'Technology, topic, and category labels come from Google’s organization records. Only whitespace and case variants are combined.',
+    },
+    {
+      question: 'Which labels have their own page?',
+      answer:
+        'Technology and topic pages require at least three organization name records. Every category has its own page.',
+    },
+    {
+      question: 'Are these verified unique organizations?',
+      answer:
+        'Different historical names are kept separate until their identities can be verified. A shared website does not automatically merge names.',
+    },
+  ]}
   relatedLinks={[
-    { label: 'Topics', href: '/topics/' },
-    { label: 'Categories', href: '/categories/' },
     { label: 'Program years', href: '/years/' },
+    { label: 'All organizations', href: '/' },
+    { label: 'About the data', href: '/about/' },
   ]}
 />

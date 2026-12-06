@@ -36,6 +36,9 @@ export type Organization = {
   description: string;
   website: string;
   category: string;
+  categories?: string[];
+  sourceLogo?: string;
+  sourceUrl?: string;
   ideasUrl: string;
   contributionGuide: string;
   communityLinks: { label: string; url: string }[];

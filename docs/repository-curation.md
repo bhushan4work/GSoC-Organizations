@@ -4,10 +4,11 @@ Every organization must end in one of three states: manually verified repository
 
 ## Schema
 
-Manually verified records live in the `manualRepositories` object in
-`scripts/prepare-data.mjs`, keyed by the exact organization name. The build
-uses these records to generate `api/repository-links.json` and the repository
-data embedded in `src/data/organizations.json`:
+The archive directory is withdrawn. Manually verified repository destinations
+are retained in `data/curated-repositories.json`, keyed by the organization name
+used for the contribution. They are not currently combined with an archive or
+published as organization profiles. A future independent importer must review
+identity matching before attaching these records to its own dataset.
 
 ```json
 {
@@ -29,9 +30,10 @@ data embedded in `src/data/organizations.json`:
 
 Supported host labels are `GitHub`, `GitLab`, `Codeberg`, `SourceHut`, and `Self-hosted Git`.
 
-Never edit either generated JSON file by itself. Run `npm run prepare:data`
-after changing `manualRepositories` and commit the source plus both generated
-files.
+Edit the curated JSON file and run `npm run validate`. The runtime placeholders
+`api/repository-links.json` and `src/data/organizations.json` must remain empty
+until an independent data source is ready. Do not recover the withdrawn
+snapshots or mapping tables from Git history.
 
 ## Primary destination
 
@@ -49,7 +51,7 @@ The organization profile page uses `repositories[0]` for its visible
 
 ## Manual review procedure
 
-1. Start with the organization’s official GSoC ideas URL, contribution guide, and website from the latest archive record.
+1. Start with an official GSoC page, contribution guide, or organization-controlled website. Record the exact evidence URL in the PR; do not use withdrawn archive copies as evidence.
 2. Follow only organization-controlled navigation to a source-code host. Do not treat a generic web search result or an unrelated contributor fork as authoritative.
 3. Confirm that the repository owner, project name, and linked website agree with the organization identity.
 4. Apply the primary-destination rules above. For umbrella organizations, use
@@ -64,7 +66,8 @@ The organization profile page uses `repositories[0]` for its visible
 
 ## Inferred links
 
-The data compiler derives a candidate when an official archive URL already points to a recognizable source host. Derived records must keep:
+The previous compiler has been removed. Any future independently implemented
+derivation must keep candidates distinct from manually verified destinations:
 
 ```json
 {

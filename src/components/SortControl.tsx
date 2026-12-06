@@ -3,7 +3,7 @@ import type { SortKey } from '../types';
 
 const SORT_OPTIONS: { value: SortKey; label: string }[] = [
   { value: 'recent', label: 'Most recently participating' },
-  { value: 'projects', label: 'Most completed projects' },
+  { value: 'projects', label: 'Most archived projects' },
   { value: 'years', label: 'Most years participating' },
   { value: 'name', label: 'Name A–Z' },
 ];

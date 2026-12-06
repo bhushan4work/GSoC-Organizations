@@ -1,5 +1,10 @@
 # Maintainer automation
 
+The organization archive is currently withdrawn. Deployment publishes the
+unavailable page, the acknowledgment, and empty runtime data placeholders.
+It does not rebuild the removed archive. Curated repository destinations are
+validated separately in `data/curated-repositories.json`.
+
 ## Pull-request auto-merge
 
 The `Prepare pull request for review` workflow checks CI, the CLA, and the

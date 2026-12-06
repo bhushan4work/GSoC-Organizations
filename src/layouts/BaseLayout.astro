@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { DIRECTORY_AVAILABLE } from '../lib/site-status.js';
 
 interface Props {
   title?: string;
@@ -25,11 +26,13 @@ const siteUrl = new URL('/', Astro.site ?? 'https://gsocorganizations.xyz');
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl);
 const socialImageUrl = new URL(image, siteUrl);
 const isHomePage = canonicalUrl.pathname === '/';
+const isDirectoryPage =
+  isHomePage || /^\/organizations\/page\/\d+\/$/.test(canonicalUrl.pathname);
 const additionalStructuredData = Array.isArray(structuredData)
   ? structuredData
   : [structuredData];
 const webPageData: Record<string, unknown> = {
-  '@type': isHomePage ? 'CollectionPage' : pageType,
+  '@type': isHomePage && DIRECTORY_AVAILABLE ? 'CollectionPage' : pageType,
   '@id': `${canonicalUrl.href}#webpage`,
   url: canonicalUrl.href,
   name: title,
@@ -136,7 +139,7 @@ const jsonLd = {
       document.documentElement.classList.add('js');
     </script>
   </head>
-  <body class:list={{ 'directory-page': isHomePage }}>
+  <body class:list={{ 'directory-page': isDirectoryPage }}>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="site-loading" role="status" aria-live="polite">
       <div class="site-loading-mark" aria-hidden="true">
@@ -171,20 +174,28 @@ const jsonLd = {
             <span>GSoC Organizations</span>
           </a>
           <p>
-            A comprehensive directory of Google Summer of Code organizations
-            across every archived program year, helping aspiring open-source
-            contributors discover projects, explore participation history, and
-            find opportunities to contribute.
+            {
+              DIRECTORY_AVAILABLE
+                ? 'Explore Google Summer of Code organizations and their projects.'
+                : 'The directory is temporarily unavailable while imported data and curation rules are removed.'
+            }
           </p>
         </div>
         <div class="footer-link-grid">
-          <nav class="footer-column" aria-labelledby="footer-explore-heading">
-            <h2 id="footer-explore-heading">Explore</h2>
-            <a href="/years/">Program years</a>
-            <a href="/technologies/">Technologies</a>
-            <a href="/topics/">Topics</a>
-            <a href="/categories/">Categories</a>
-          </nav>
+          {
+            DIRECTORY_AVAILABLE && (
+              <nav
+                class="footer-column"
+                aria-labelledby="footer-explore-heading"
+              >
+                <h2 id="footer-explore-heading">Explore</h2>
+                <a href="/years/">Program years</a>
+                <a href="/technologies/">Technologies</a>
+                <a href="/topics/">Topics</a>
+                <a href="/categories/">Categories</a>
+              </nav>
+            )
+          }
           <nav class="footer-column" aria-labelledby="footer-project-heading">
             <h2 id="footer-project-heading">Project</h2>
             <a href="/about/">About the data</a>
@@ -292,9 +303,11 @@ const jsonLd = {
           showNavigationLoading(label);
         };
 
-        const isExplorerPage =
-          window.location.pathname === '/' ||
-          window.location.pathname === '/shortlist/';
+        const isExplorerPage = Boolean(
+          document.querySelector(
+            'astro-island[component-export="default"][component-url*="Explorer"]',
+          ),
+        );
         readinessTimer = window.setTimeout(markReady, 8000);
 
         if (isExplorerPage) {
@@ -334,6 +347,15 @@ const jsonLd = {
               !link ||
               link.target === '_blank' ||
               link.hasAttribute('download')
+            ) {
+              return;
+            }
+
+            if (
+              link.hasAttribute('data-load-more') &&
+              document.querySelector(
+                '[data-testid="explorer"][data-ready="true"]',
+              )
             ) {
               return;
             }

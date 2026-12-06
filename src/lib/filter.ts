@@ -90,7 +90,10 @@ function termSearchScore(
     ? 4
     : Number.POSITIVE_INFINITY;
   const taxonomyScore = Math.min(
-    fieldScore(organization.category, term, 10),
+    ...(organization.categories?.length
+      ? organization.categories
+      : [organization.category]
+    ).map((value) => fieldScore(value, term, 10)),
     ...organization.technologies.map((value) => fieldScore(value, term, 10)),
     ...organization.topics.map((value) => fieldScore(value, term, 10)),
   );
@@ -163,7 +166,12 @@ export function filterOrganizations(
       return false;
     if (
       state.categories.length &&
-      !state.categories.includes(organization.category)
+      !state.categories.some((category) =>
+        (organization.categories?.length
+          ? organization.categories
+          : [organization.category]
+        ).includes(category),
+      )
     )
       return false;
     if (

@@ -38,13 +38,18 @@ Do not use a guessed repository, an unrelated contributor fork, or a generic sea
 
 ## 4. Make one focused change
 
-Open `scripts/prepare-data.mjs`, find the `manualRepositories` object, and add the verified destination under the **exact** organization name shown in your issue. Then regenerate the derived data files:
+Open `data/curated-repositories.json` and add the verified destination under the
+organization name shown in your issue. The directory is currently withdrawn;
+this file preserves verified link research without publishing archive records.
+Validate your entry:
 
 ```sh
-npm run prepare:data
+npm run validate
 ```
 
-This updates `api/repository-links.json` and `src/data/organizations.json`. Do not edit either generated JSON file by itself because the next build will overwrite it.
+Leave `api/repository-links.json` and `src/data/organizations.json` empty while
+the directory is withdrawn. Do not restore the old imported snapshots or alias
+tables from repository history.
 
 Use the supported host value, a real `lastChecked` UTC date, and `verified: true` **only after verification**. Do not create duplicate entries or reformat unrelated records.
 
@@ -63,7 +68,7 @@ Open the new URL in a browser to confirm it reaches the intended organization. I
 ## 6. Commit and push your work
 
 ```sh
-git add scripts/prepare-data.mjs api/repository-links.json src/data/organizations.json
+git add data/curated-repositories.json
 git commit -m "data: verify repository link for organization"
 git push -u origin add-repository-link
 ```

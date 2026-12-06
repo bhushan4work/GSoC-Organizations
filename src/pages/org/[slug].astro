@@ -5,6 +5,7 @@ import GitHubStarButton from '../../components/GitHubStarButton';
 import ParticipationChart from '../../components/ParticipationChart.astro';
 import organizationsData from '../../data/organizations.json';
 import { buildTaxonomyHubs, hubSlug } from '../../lib/hubs';
+import { organizationMetaDescription } from '../../lib/seo';
 import type { Organization } from '../../types';
 
 const organizations = organizationsData as Organization[];
@@ -74,7 +75,7 @@ const organizationStructuredData = [
 
 <BaseLayout
   title={organization.name}
-  description={`${organization.description} Explore ${organization.totalProjects} historical GSoC projects across ${organization.participationCount} program years.`}
+  description={organizationMetaDescription(organization)}
   pageAboutId={organizationEntityId}
   structuredData={organizationStructuredData}
 >
@@ -146,13 +147,28 @@ const organizationStructuredData = [
         <span>{initials}</span>
       </div>
       <div class="organization-heading">
-        <a
-          class="category-label"
-          href={`/category/${hubSlug(organization.category)}/`}
-          >{organization.category}</a
-        >
+        <div class="tag-row">
+          {
+            (organization.categories?.length
+              ? organization.categories
+              : [organization.category]
+            ).map((category) => (
+              <a
+                class="category-label"
+                href={`/category/${hubSlug(category)}/`}
+              >
+                {category}
+              </a>
+            ))
+          }
+        </div>
         <h1>{organization.name}</h1>
         <p>{organization.description}</p>
+        <p class="source-note">
+          <a href={organization.sourceUrl} target="_blank" rel="noreferrer"
+            >Source: Google’s GSoC archive</a
+          >. Historical names remain separate pending review.
+        </p>
         <div class="hero-taxonomy">
           <div class="taxonomy-group">
             <span class="taxonomy-label">Technologies</span>
@@ -232,7 +248,7 @@ const organizationStructuredData = [
                 target="_blank"
                 rel="noreferrer"
               >
-                Find repository
+                Repository
               </a>
             ) : null
           }
@@ -248,9 +264,7 @@ const organizationStructuredData = [
         >
           <div class="section-heading">
             <div>
-              <h2 id="participation-heading">
-                Completed projects across years
-              </h2>
+              <h2 id="participation-heading">Archived projects across years</h2>
             </div>
             <span>{organization.participationCount} program years</span>
           </div>
@@ -369,9 +383,9 @@ const organizationStructuredData = [
                       </div>
                     ) : (
                       <p class="empty-inline">
-                        This organization participated in GSoC in{' '}
-                        {participation.year}, but the official archive reports
-                        no completed projects for that year.
+                        This organization is listed for {participation.year},
+                        but no public project records are available for this
+                        participation.
                       </p>
                     )}
                   </section>
