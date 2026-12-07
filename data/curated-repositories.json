@@ -1536,6 +1536,32 @@
     "organizationProfile": "https://github.com/mzmine",
     "source": "manual"
   },
+  "Open Technologies Alliance - GFOSS": {
+    "repositories": [
+      {
+        "label": "Official repositories",
+        "url": "https://github.com/eellak",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-07"
+      }
+    ],
+    "organizationProfile": "https://github.com/eellak",
+    "source": "manual"
+  },
+  "AOSSIE - The Australian National University's Open-Source Software Innovation and Education": {
+    "repositories": [
+      {
+        "label": "Official repositories",
+        "url": "https://github.com/AOSSIE-Org",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-07"
+      }
+    ],
+    "organizationProfile": "https://github.com/AOSSIE-Org",
+    "source": "manual"
+  },
   "coreboot": {
     "repositories": [
       {
