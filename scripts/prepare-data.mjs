@@ -25,6 +25,8 @@ const organizations = buildRuntime(
   curated,
   read('data/logo-assets.json'),
   read('data/project-corrections.json'),
+  read('data/organization-identities.json'),
+  read('data/contribution-guides.json'),
 );
 if (
   organizations.reduce((sum, org) => sum + org.totalProjects, 0) !==
@@ -64,6 +66,14 @@ fs.writeFileSync(
 fs.writeFileSync(
   'src/data/published-routes.json',
   JSON.stringify({
+    // Version the projection schema and every input to invalidate cached lists.
+    directoryDataUrl: `/data/organizations-${hash('directory-v1\n' + JSON.stringify(organizations)).slice(0, 16)}.json`,
+    profileAliases: Object.fromEntries(
+      read('data/profile-redirects.json').map(({ from, to }) => [
+        from.slice(5, -1),
+        to.slice(5, -1),
+      ]),
+    ),
     profiles: organizations.map((organization) => `/org/${organization.slug}/`),
     logos: organizations
       .map((organization) => organization.logo)
@@ -75,5 +85,5 @@ fs.writeFileSync(
   JSON.stringify(curated, null, 2) + '\n',
 );
 console.log(
-  `Prepared ${organizations.length} organization name groups and ${publication.projectRecords} official project records.`,
+  `Prepared ${organizations.length} profiles from ${publication.organizationNameGroups} source name groups and ${publication.projectRecords} official project records.`,
 );

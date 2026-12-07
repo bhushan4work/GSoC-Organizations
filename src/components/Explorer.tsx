@@ -6,7 +6,12 @@ import {
   sortOrganizations,
 } from '../lib/filter';
 import { parseFilterState, serializeFilterState } from '../lib/url-state';
-import type { FilterState, OrganizationSummary } from '../types';
+import type {
+  DirectoryFilterOptions,
+  FilterState,
+  OrganizationSummary,
+} from '../types';
+import { loadDirectory } from '../lib/directory-data';
 import {
   directoryPageUrl,
   ORGANIZATIONS_PER_BATCH,
@@ -19,32 +24,46 @@ import SortControl from './SortControl';
 
 const BOOKMARKS_KEY = 'gsoc-explorer-bookmarks-v1';
 
-function counts(values: string[][]) {
-  const result = new Map<string, number>();
-  for (const items of values)
-    for (const item of items) result.set(item, (result.get(item) || 0) + 1);
-  return [...result.entries()]
-    .map(([value, count]) => ({ value, count }))
-    .sort((a, b) => b.count - a.count || a.value.localeCompare(b.value));
-}
-
 export default function Explorer({
-  organizations,
+  initialOrganizations,
+  options,
+  totalCount,
+  dataUrl,
+  profileAliases = {},
   shortlistOnly = false,
   initialPage = 1,
 }: {
-  organizations: OrganizationSummary[];
+  initialOrganizations: OrganizationSummary[];
+  options: DirectoryFilterOptions;
+  totalCount: number;
+  dataUrl: string;
+  profileAliases?: Record<string, string>;
   shortlistOnly?: boolean;
   initialPage?: number;
 }) {
   const [state, setState] = useState<FilterState>(defaultFilters);
   const [bookmarks, setBookmarks] = useState<string[]>([]);
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [ready, setReady] = useState(false);
+  const [initialized, setInitialized] = useState(false);
+  const [organizations, setOrganizations] = useState<
+    OrganizationSummary[] | null
+  >(null);
+  const [loadError, setLoadError] = useState(false);
+  const [retry, setRetry] = useState(0);
   const [visibleLimit, setVisibleLimit] = useState(ORGANIZATIONS_PER_BATCH);
   const resultsColumnRef = useRef<HTMLElement>(null);
   const sidebarFilterChangeRef = useRef(false);
   const sidebarTopBeforeChangeRef = useRef<number | null>(null);
+  const filterCount = activeFilterCount(state);
+  const needsFullDirectory =
+    shortlistOnly ||
+    filterCount > 0 ||
+    state.sort !== 'recent' ||
+    visibleLimit > ORGANIZATIONS_PER_BATCH;
+  const loading =
+    initialized && needsFullDirectory && !organizations && !loadError;
+  const ready =
+    initialized && (!needsFullDirectory || organizations !== null || loadError);
 
   useEffect(() => {
     const syncStateFromUrl = () =>
@@ -53,18 +72,42 @@ export default function Explorer({
     try {
       const stored = JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || '[]');
       if (Array.isArray(stored))
-        setBookmarks(
-          stored.filter((value): value is string => typeof value === 'string'),
-        );
+        setBookmarks([
+          ...new Set(
+            stored
+              .filter((value): value is string => typeof value === 'string')
+              .map((slug) => profileAliases[slug] ?? slug),
+          ),
+        ]);
     } catch {
       localStorage.removeItem(BOOKMARKS_KEY);
     }
     window.addEventListener('popstate', syncStateFromUrl);
-    setReady(true);
+    setInitialized(true);
+    return () => window.removeEventListener('popstate', syncStateFromUrl);
+  }, [profileAliases]);
+
+  useEffect(() => {
+    if (!initialized || !needsFullDirectory || organizations) return;
+    let cancelled = false;
+    setLoadError(false);
+    loadDirectory(dataUrl)
+      .then((data) => {
+        if (!cancelled) setOrganizations(data);
+      })
+      .catch(() => {
+        if (!cancelled) setLoadError(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [initialized, needsFullDirectory, organizations, dataUrl, retry]);
+
+  useEffect(() => {
+    if (!ready) return;
     document.documentElement.classList.add('page-ready');
     window.dispatchEvent(new CustomEvent('gsoc:explorer-ready'));
-    return () => window.removeEventListener('popstate', syncStateFromUrl);
-  }, []);
+  }, [ready]);
 
   useEffect(() => {
     if (!ready) return;
@@ -76,47 +119,17 @@ export default function Explorer({
     setVisibleLimit(ORGANIZATIONS_PER_BATCH);
   }, [state, shortlistOnly]);
 
-  const options = useMemo(() => {
-    const yearCounts = new Map<number, number>();
-    for (const organization of organizations) {
-      for (const year of organization.years)
-        yearCounts.set(year, (yearCounts.get(year) || 0) + 1);
-    }
-    const latestYear = Math.max(...yearCounts.keys());
-    return {
-      latestYear,
-      firstTimeCount: organizations.filter(
-        (organization) =>
-          organization.participationCount === 1 &&
-          organization.latestYear === latestYear,
-      ).length,
-      years: [...yearCounts.entries()]
-        .map(([value, count]) => ({ value, count }))
-        .sort((a, b) => b.value - a.value),
-      categories: counts(
-        organizations.map((organization) =>
-          organization.categories?.length
-            ? organization.categories
-            : [organization.category],
-        ),
-      ),
-      technologies: counts(
-        organizations.map((organization) => organization.technologies),
-      ),
-      topics: counts(organizations.map((organization) => organization.topics)),
-    };
-  }, [organizations]);
-
   const results = useMemo(() => {
+    if (!organizations) return initialOrganizations;
     const filtered = filterOrganizations(organizations, state);
     const available = shortlistOnly
       ? filtered.filter((organization) => bookmarks.includes(organization.slug))
       : filtered;
     return sortOrganizations(available, state.sort, state.query);
-  }, [organizations, bookmarks, shortlistOnly, state]);
+  }, [organizations, initialOrganizations, bookmarks, shortlistOnly, state]);
 
   useLayoutEffect(() => {
-    if (!sidebarFilterChangeRef.current) return;
+    if (loading || !sidebarFilterChangeRef.current) return;
     sidebarFilterChangeRef.current = false;
     const previousScrollBehavior =
       document.documentElement.style.scrollBehavior;
@@ -143,7 +156,7 @@ export default function Explorer({
 
     sidebarTopBeforeChangeRef.current = null;
     document.documentElement.style.scrollBehavior = previousScrollBehavior;
-  }, [results]);
+  }, [results, loading]);
 
   function updateSidebarFilters(next: FilterState) {
     sidebarFilterChangeRef.current = true;
@@ -162,14 +175,21 @@ export default function Explorer({
     localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(next));
   }
 
-  const filterCount = activeFilterCount(state);
   const isDirectoryPage =
     !shortlistOnly && filterCount === 0 && state.sort === 'recent';
   const pageStart = isDirectoryPage
     ? (initialPage - 1) * ORGANIZATIONS_PER_BATCH
     : 0;
-  const visibleEnd = Math.min(pageStart + visibleLimit, results.length);
-  const hasMore = visibleEnd < results.length;
+  const resultCount = organizations
+    ? results.length
+    : shortlistOnly
+      ? 0
+      : totalCount;
+  const visibleEnd = Math.min(pageStart + visibleLimit, resultCount);
+  const visibleOrganizations = organizations
+    ? results.slice(pageStart, visibleEnd)
+    : initialOrganizations;
+  const hasMore = visibleEnd < resultCount;
   const nextPage = Math.floor(visibleEnd / ORGANIZATIONS_PER_BATCH) + 1;
 
   return (
@@ -227,6 +247,10 @@ export default function Explorer({
           <GitHubStarButton />
         </header>
       </div>
+      <nav className="directory-discovery" aria-label="Browse GSoC archives">
+        <a href="/year/2026/">GSoC 2026 organizations</a>
+        <a href="/years/">All program years</a>
+      </nav>
       <div className="explorer-layout">
         <aside className="desktop-filters" aria-label="Organization filters">
           <FilterSidebar
@@ -257,11 +281,16 @@ export default function Explorer({
           </div>
         )}
 
-        <main ref={resultsColumnRef} className="results-column" id="results">
+        <main
+          ref={resultsColumnRef}
+          className="results-column"
+          id="results"
+          aria-busy={loading}
+        >
           <div className="results-toolbar">
             <div>
-              <strong>{results.length.toLocaleString()}</strong>{' '}
-              {results.length === 1
+              <strong>{resultCount.toLocaleString()}</strong>{' '}
+              {resultCount === 1
                 ? 'organization name record'
                 : 'organization name records'}
             </div>
@@ -269,6 +298,7 @@ export default function Explorer({
               <a
                 className="button secondary-button saved-organizations-link"
                 href={shortlistOnly ? '/' : '/shortlist/'}
+                data-organization-view={shortlistOnly ? 'all' : 'saved'}
               >
                 {shortlistOnly ? (
                   <svg
@@ -311,45 +341,34 @@ export default function Explorer({
 
           <ContributionAnnouncement compact />
 
-          {!shortlistOnly && (
-            <section
-              className="directory-introduction"
-              aria-label="About the GSoC organization directory"
-            >
-              <p>
-                Browse <strong>{organizations.length}</strong> Google Summer of
-                Code (GSoC) organization name records from{' '}
-                {options.years.at(-1)?.value}–{options.latestYear}, collected
-                directly from Google’s archive. Historical names remain separate
-                pending identity review.{' '}
-                <a href="/about/">Sources and data limitations</a>.
-              </p>
-              <nav aria-label="Browse the directory by subject">
-                <a href={`/year/${options.latestYear}/`}>
-                  {options.latestYear} organizations
-                </a>
-                <a href="/years/">Years</a>
-                <a href="/technologies/">Technologies</a>
-                <a href="/topics/">Topics</a>
-                <a href="/categories/">Categories</a>
-              </nav>
-            </section>
-          )}
-
-          {results.length ? (
+          {loadError && needsFullDirectory ? (
+            <div className="empty-state" role="alert">
+              <h2>Couldn't load organizations</h2>
+              <p>Check your connection and try again.</p>
+              <button
+                className="button secondary-button"
+                type="button"
+                onClick={() => setRetry((value) => value + 1)}
+              >
+                Try again
+              </button>
+            </div>
+          ) : loading ? (
+            <p className="directory-loading" role="status">
+              Loading organizations…
+            </p>
+          ) : visibleOrganizations.length ? (
             <>
               <div className="organization-grid">
-                {results
-                  .slice(pageStart, visibleEnd)
-                  .map((organization, index) => (
-                    <OrganizationCard
-                      key={organization.slug}
-                      organization={organization}
-                      bookmarked={bookmarks.includes(organization.slug)}
-                      priority={index < 8}
-                      onBookmark={toggleBookmark}
-                    />
-                  ))}
+                {visibleOrganizations.map((organization, index) => (
+                  <OrganizationCard
+                    key={organization.slug}
+                    organization={organization}
+                    bookmarked={bookmarks.includes(organization.slug)}
+                    priority={index < 8}
+                    onBookmark={toggleBookmark}
+                  />
+                ))}
               </div>
               {(hasMore || pageStart > 0) && (
                 <div className="load-more-row">
@@ -402,7 +421,7 @@ export default function Explorer({
                   <span>
                     Showing {pageStart > 0 && `${pageStart + 1}–`}
                     {visibleEnd.toLocaleString()} of{' '}
-                    {results.length.toLocaleString()}
+                    {resultCount.toLocaleString()}
                   </span>
                 </div>
               )}

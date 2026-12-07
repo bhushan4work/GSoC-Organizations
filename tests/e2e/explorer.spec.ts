@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page, type Route } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import type { Organization } from '../../src/types';
 const organizations: Organization[] = JSON.parse(
@@ -17,22 +17,13 @@ async function filters(page: Page, isMobile: boolean) {
   return page.locator(isMobile ? '.filter-drawer' : '.desktop-filters');
 }
 
-test('publishes primary-source disclosure and canonical discovery metadata', async ({
-  page,
-  request,
-}) => {
+test('publishes canonical discovery metadata', async ({ page, request }) => {
   await page.goto('/?q=python');
   await ready(page);
   await expect(page).toHaveTitle('GSoC Organizations');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
     'https://gsocorganizations.xyz/',
-  );
-  await expect(page.locator('.directory-introduction')).toContainText(
-    `${organizations.length}`,
-  );
-  await expect(page.locator('.directory-introduction')).toContainText(
-    'Historical names remain separate',
   );
   const graph = JSON.parse(
     (await page.locator('script[type="application/ld+json"]').textContent())!,
@@ -92,6 +83,65 @@ test('loads 48 cards and then 48 more without navigation', async ({ page }) => {
   await expect(
     page.getByText(`Showing 96 of ${organizations.length}`),
   ).toBeVisible();
+});
+
+test('updates GitHub stars without changing server markup before hydration', async ({
+  page,
+}) => {
+  const hydrationErrors: string[] = [];
+  page.on('console', (message) => {
+    if (/hydration|hydrated/i.test(message.text()))
+      hydrationErrors.push(message.text());
+  });
+  page.on('pageerror', (error) => {
+    if (/hydration|hydrated/i.test(error.message))
+      hydrationErrors.push(error.message);
+  });
+  await page.route(
+    'https://api.github.com/repos/rohanmalhotracodes/GSoC-Organizations',
+    (route) => route.fulfill({ json: { stargazers_count: 57 } }),
+  );
+
+  let releaseHydration = () => {};
+  const hydrationGate = new Promise<void>((resolve) => {
+    releaseHydration = resolve;
+  });
+  const holdExplorer = async (route: Route) => {
+    await hydrationGate;
+    await route.continue();
+  };
+  await page.route('**/src/components/Explorer.tsx*', holdExplorer);
+  try {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          JSON.parse(
+            localStorage.getItem('gsoc-organizations-github-stars') || 'null',
+          ),
+        ),
+      )
+      .toMatchObject({ count: 57 });
+    await expect(page.getByTestId('explorer')).toHaveAttribute(
+      'data-ready',
+      'false',
+    );
+    await expect(page.getByTestId('github-star-count')).toHaveText('6');
+    releaseHydration();
+    await ready(page);
+    await expect(page.getByTestId('github-star-count')).toHaveText('57');
+    expect(hydrationErrors).toEqual([]);
+  } finally {
+    releaseHydration();
+    await page.unrouteAll({ behavior: 'wait' });
+  }
+
+  await page.route(
+    'https://api.github.com/repos/rohanmalhotracodes/GSoC-Organizations',
+    (route) => route.fulfill({ json: { stargazers_count: 57 } }),
+  );
+  await page.goto('/org/numfocus/');
+  await expect(page.getByTestId('github-star-count')).toHaveText('57');
 });
 
 test('searches the complete directory, ranks names, and clears cleanly', async ({
@@ -176,6 +226,98 @@ test('saved organizations persist across reloads and use a separate all-organiza
   ).toBeVisible();
 });
 
+test('keeps the loading screen visible when switching saved and all organizations on slow connections', async ({
+  page,
+}) => {
+  test.setTimeout(45000);
+  await page.addInitScript((slug) => {
+    localStorage.setItem('gsoc-explorer-bookmarks-v1', JSON.stringify([slug]));
+  }, numfocus.slug);
+  await page.goto('/');
+  await ready(page);
+
+  for (const view of ['saved', 'all'] as const) {
+    const path = view === 'saved' ? '/shortlist/' : '/';
+    let releaseHydration = () => {};
+    let hydrationRequested = () => {};
+    const hydrationGate = new Promise<void>((resolve) => {
+      releaseHydration = resolve;
+    });
+    const waitingForHydration = new Promise<void>((resolve) => {
+      hydrationRequested = resolve;
+    });
+    const handler = async (route: Route) => {
+      if (route.request().url().includes('/src/components/Explorer.tsx')) {
+        hydrationRequested();
+        await hydrationGate;
+      }
+      await route.continue();
+    };
+    await page.route('**/*', handler);
+    try {
+      // Let the app's capture listener show the outgoing screen, then hold the
+      // default navigation so Playwright can inspect that document reliably.
+      await page.evaluate(() => {
+        document.addEventListener(
+          'click',
+          (event) => {
+            if (
+              event.target instanceof Element &&
+              event.target.closest('a[data-organization-view]')
+            )
+              event.preventDefault();
+          },
+          { once: true },
+        );
+      });
+      await page
+        .getByRole('link', {
+          name: view === 'saved' ? /Saved organizations/ : 'All organizations',
+        })
+        .click();
+      await expect(page.locator('.site-loading')).toBeVisible();
+      await expect(page.locator('[data-loading-message]')).toHaveText(
+        `Loading ${view} organizations…`,
+      );
+      await page.goto(path, { waitUntil: 'commit' });
+      await waitingForHydration;
+      await expect(page).toHaveURL(new RegExp(`${path}$`));
+      await expect(page.getByTestId('explorer')).toHaveAttribute(
+        'data-ready',
+        'false',
+      );
+      await expect(page.locator('.site-loading')).toBeVisible();
+      await expect(page.locator('#main-content')).toHaveAttribute(
+        'aria-busy',
+        'true',
+      );
+      if (view === 'saved') {
+        await expect(
+          page.getByRole('button', { name: 'Reload page' }),
+        ).toBeVisible({ timeout: 11000 });
+        await expect(page.locator('.site-loading')).toBeVisible();
+      }
+      releaseHydration();
+      await ready(page);
+      await expect(page.locator('.site-loading')).toBeHidden();
+      await expect(page.locator('.org-card')).toHaveCount(
+        view === 'saved' ? 1 : 48,
+      );
+      await expect(page.locator('#main-content')).not.toHaveAttribute(
+        'aria-busy',
+        'true',
+      );
+    } finally {
+      releaseHydration();
+      await page.unrouteAll({ behavior: 'wait' });
+    }
+  }
+  await page.goBack();
+  await ready(page);
+  await expect(page.locator('.site-loading')).toBeHidden();
+  await expect(page.locator('.org-card')).toHaveCount(1);
+});
+
 test('filters annual participation with source-derived counts and clears without leaving the page', async ({
   page,
   isMobile,
@@ -248,7 +390,7 @@ test('profile presents original contributors and both available project links ac
 }) => {
   await page.goto('/org/numfocus/');
   await expect(
-    page.getByRole('heading', { name: 'Archived projects across years' }),
+    page.getByRole('heading', { name: 'Projects by year' }),
   ).toBeVisible();
   for (const year of [2026, 2025]) {
     await page.getByRole('tab', { name: String(year), exact: true }).click();

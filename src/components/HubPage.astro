@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import type { Organization } from '../types';
 import DirectoryHeader from './DirectoryHeader.astro';
+import ContributionStartingPoints from './ContributionStartingPoints.astro';
 
 type Breadcrumb = { label: string; href?: string };
 type Faq = { question: string; answer: string };
@@ -20,6 +21,7 @@ interface Props {
   faqs: Faq[];
   relatedLinks: RelatedLink[];
   stats: Stat[];
+  featuredOrganizations?: Organization[];
 }
 
 const {
@@ -34,6 +36,7 @@ const {
   faqs,
   relatedLinks,
   stats,
+  featuredOrganizations = [],
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
@@ -113,6 +116,12 @@ const structuredData = [
         }
       </dl>
     </section>
+
+    {
+      featuredOrganizations.length > 0 && (
+        <ContributionStartingPoints organizations={featuredOrganizations} />
+      )
+    }
 
     <section class="hub-section" aria-labelledby="hub-list-heading">
       <div class="hub-section-heading">

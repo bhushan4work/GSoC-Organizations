@@ -1,5 +1,7 @@
 import { createHash } from 'node:crypto';
 import { identityName, sourceUrl } from './official-records.mjs';
+import { applyIdentityReviews } from './identity-reviews.mjs';
+import { applyContributionGuides } from './contribution-guides.mjs';
 
 export const hash = (value) => createHash('sha256').update(value).digest('hex');
 const baseSlug = (name) =>
@@ -48,7 +50,14 @@ function facetLabels(groups, field) {
   );
 }
 
-export function buildRuntime(groups, curated, logos, corrections = {}) {
+export function buildRuntime(
+  groups,
+  curated,
+  logos,
+  corrections = {},
+  identityReviews = [],
+  contributionGuides = {},
+) {
   const slugs = runtimeSlugs(groups);
   const known = new Set(
     groups.flatMap((g) =>
@@ -79,13 +88,14 @@ export function buildRuntime(groups, curated, logos, corrections = {}) {
       facetLabels(groups, key),
     ]),
   );
-  return groups.map((group) => {
+  const organizations = groups.map((group) => {
     const slug = slugs.get(group.identityKey);
     const logo = logos[slug];
     const participations = group.participations.map((p) => ({
       year: p.year,
       projectCount: p.projects.length,
       archiveUrl: p.provenance.pageUrl,
+      organizationName: p.name ?? group.name,
       projects: p.projects.map((project) => ({
         title: project.title,
         contributor: project.contributor,
@@ -130,4 +140,8 @@ export function buildRuntime(groups, curated, logos, corrections = {}) {
       },
     };
   });
+  return applyContributionGuides(
+    applyIdentityReviews(organizations, identityReviews),
+    contributionGuides,
+  );
 }

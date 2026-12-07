@@ -59,5 +59,5 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(
-  `Validated ${organizations.length} exact-name groups; shared websites remain separate for review.`,
+  `Validated ${organizations.length} profiles; only explicitly reviewed identities are consolidated.`,
 );

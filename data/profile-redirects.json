@@ -54,5 +54,33 @@
     "organizationName": "TARDIS SN",
     "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2021/organizations/4742904236474368/",
     "lastChecked": "2026-12-05"
+  },
+  {
+    "from": "/org/52-north-gmbh-cba9bedacd/",
+    "to": "/org/52-north-spatial-information-research-gmbh/",
+    "organizationName": "52°North Spatial Information Research GmbH",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2020/organizations/6309633414660096/",
+    "lastChecked": "2026-12-07"
+  },
+  {
+    "from": "/org/52-north-initiative-for-geospatial-open-source-software-gmbh-85449ac258/",
+    "to": "/org/52-north-spatial-information-research-gmbh/",
+    "organizationName": "52°North Spatial Information Research GmbH",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2018/organizations/5067792839606272/",
+    "lastChecked": "2026-12-07"
+  },
+  {
+    "from": "/org/52-north-gmbh-6946708b4d/",
+    "to": "/org/52-north-spatial-information-research-gmbh/",
+    "organizationName": "52°North Spatial Information Research GmbH",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2021/organizations/5129526253715456/",
+    "lastChecked": "2026-12-07"
+  },
+  {
+    "from": "/org/52-north-initiative-for-geospatial-open-source-software-gmbh-2b776fceea/",
+    "to": "/org/52-north-spatial-information-research-gmbh/",
+    "organizationName": "52°North Spatial Information Research GmbH",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2019/organizations/6331236958601216/",
+    "lastChecked": "2026-12-07"
   }
 ]

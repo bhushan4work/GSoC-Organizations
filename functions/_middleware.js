@@ -77,6 +77,8 @@ export async function onRequest(context) {
   }
 
   if (
+    (url.pathname.startsWith('/data/organizations-') &&
+      url.pathname !== publishedRoutes.directoryDataUrl) ||
     (url.pathname.startsWith('/org/') && !PROFILE_PATHS.has(profilePath)) ||
     (url.pathname.startsWith('/organization-logos/') &&
       !LOGO_PATHS.has(url.pathname))

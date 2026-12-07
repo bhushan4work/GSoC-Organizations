@@ -55,7 +55,7 @@ Use the supported host value, a real `lastChecked` UTC date, and `verified: true
 
 ## 5. Run the project checks
 
-Install [Node.js 20.11 or newer](https://nodejs.org/) if needed. From the repository directory, run:
+Install [Node.js 22.23.4 or newer](https://nodejs.org/) if needed; Node.js 24 LTS is recommended. From the repository directory, run:
 
 ```sh
 npm ci

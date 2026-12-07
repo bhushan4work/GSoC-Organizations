@@ -63,6 +63,40 @@ trusted `workflow_run`. The trusted workflow re-fetches the pull request,
 review, reviewer permission, and reviewed commit before it receives scoped
 merge permission.
 
+## CLA checks and recovery
+
+The `CLA` workflow reads PR metadata and agreement comments, records acceptance
+on the `cla-signatures` branch, and reports `CLA / signed` on the latest PR
+commit. Only the PR author's complete acceptance statement is valid; whitespace
+around it is ignored. Edited acceptance comments are supported. Signing once
+refreshes the author's other open PRs. Concurrent signatures retry conflicting
+file writes rather than cancelling another contributor's pending workflow.
+
+GitHub began blocking `pull_request_target` by default on December 2, 2026.
+This workflow needs authenticated writes for fork PRs, so it requires an
+explicit Actions event policy. The scoped policy in
+[`.github/cla-actions-policy.json`](../.github/cla-actions-policy.json) permits
+only this workflow's three declared events. It does not enable that event for
+other workflows. The workflow checks out its own trusted workflow commit and
+never builds, installs dependencies from, or executes a contributor's branch.
+
+An administrator can create the policy once with:
+
+```sh
+gh api --method POST repos/rohanmalhotracodes/GSoC-Organizations/actions/policies \
+  --input .github/cla-actions-policy.json
+```
+
+If a CLA check was skipped or blocked, run **Actions → CLA → Run workflow** on
+`main`. Enter a PR number, or leave it blank to recheck all open PRs. The bot
+reads original author comments to recover missed acceptances. It never signs
+on anyone's behalf or treats a maintainer's agreement comment as the author's
+consent. Contributors without an acceptance still receive a failing CLA status
+and signing instructions. Failed signature-file reads or writes fail the job.
+
+See GitHub's [event policy documentation](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target)
+for the default restriction and the risks of running untrusted fork code.
+
 ## Weekly production deployment
 
 The Cloudflare Pages project is a Direct Upload project and has no Git provider,

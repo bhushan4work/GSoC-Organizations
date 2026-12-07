@@ -120,4 +120,67 @@ describe('runtime archive integration', () => {
     );
     expect(record.logo).toBe('');
   });
+
+  it('joins only reviewed identities without changing source records or unrelated slugs', () => {
+    const old = group('Old name');
+    old.participations[0].year = 2020;
+    const current = group('Current name');
+    const original = structuredClone([old, current, group('Other')]);
+    const review = {
+      canonicalName: 'Current name',
+      members: ['Old name', 'Current name'],
+      evidenceUrls: ['https://example.org/rename'],
+      reason: 'Official rename announcement',
+      lastChecked: '2026-12-07',
+    };
+    const records = buildRuntime(original, {}, {}, {}, [review]);
+    const merged = records.find((record) => record.name === 'Current name')!;
+    expect(records).toHaveLength(2);
+    expect(merged.years).toEqual([2026, 2020]);
+    expect(merged.totalProjects).toBe(2);
+    expect(merged.participations.map((p) => p.organizationName)).toEqual([
+      'Current name',
+      'Old name',
+    ]);
+    expect(merged.participations[1].projects[0].contributor).toBe(
+      'Original name',
+    );
+    expect(records.find((record) => record.name === 'Other')?.slug).toBe(
+      buildRuntime([group('Other')], {}, {})[0].slug,
+    );
+    expect(original).toEqual([old, current, group('Other')]);
+    expect(() =>
+      buildRuntime(original, {}, {}, {}, [
+        { ...review, members: ['Missing', 'Current name'] },
+      ]),
+    ).toThrow('Invalid identity review');
+    expect(() =>
+      buildRuntime([group('Old name'), current], {}, {}, {}, [review]),
+    ).toThrow('overlapping years');
+    expect(() => buildRuntime(original, {}, {}, {}, [review, review])).toThrow(
+      'Invalid identity review',
+    );
+  });
+
+  it('adds reviewed contribution guides and rejects unknown names or unsafe links', () => {
+    const guide = {
+      url: 'https://example.org/contributing',
+      evidenceUrl: 'https://example.org/',
+      startingPoint: 'Build the project and reproduce an issue.',
+      lastChecked: '2026-12-07',
+    };
+    const source = group('A');
+    const [record] = buildRuntime([source], {}, {}, {}, [], { A: guide });
+    expect(record.contributionGuide).toBe(guide.url);
+    expect(record.contributionHint).toBe(guide.startingPoint);
+    expect(source).not.toHaveProperty('contributionGuide');
+    expect(() =>
+      buildRuntime([source], {}, {}, {}, [], { Missing: guide }),
+    ).toThrow('Invalid contribution guide');
+    expect(() =>
+      buildRuntime([source], {}, {}, {}, [], {
+        A: { ...guide, url: 'javascript:alert(1)' },
+      }),
+    ).toThrow('Invalid contribution guide');
+  });
 });

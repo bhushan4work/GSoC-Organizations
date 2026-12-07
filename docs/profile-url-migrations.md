@@ -4,18 +4,40 @@ The independent archive publication keeps historical organization names separate
 Punctuation collisions can therefore give a profile a different URL from the
 address previously used on this website.
 
-[`data/profile-redirects.json`](../data/profile-redirects.json) preserves eight
-former website addresses with permanent HTTP redirects. Each destination was
-checked directly against Google's public organization API on December 5, 2026.
+[`data/profile-redirects.json`](../data/profile-redirects.json) preserves reviewed
+former website addresses with permanent HTTP redirects. The initial eight destinations were
+checked against Google's public organization API on December 5, 2026; later
+reviews carry their own dates and evidence.
 The record includes the exact organization name, its Google archive page, and
 the review date. The former addresses came from this website's own published
 URLs and Search Console history.
 
-These are URL migration records, not organization identity aliases. They do not
-merge histories, restore withdrawn datasets or rename tables, or copy records
-from another directory. The replacement profile contains only the independently
-collected records attached to that exact historical name. An uncertain former
+A redirect alone does not establish an organization identity or merge history.
+Only an explicit, separately evidenced identity review can consolidate records.
+Neither mechanism restores withdrawn datasets or rename tables, or copies
+records from another directory. An uncertain former
 address, such as `/org/semi-technologies/`, continues to return a real 404.
+
+## Reviewed identity consolidation
+
+On December 7, 2026, five 52°North names were consolidated under
+`/org/52-north-spatial-information-research-gmbh/`. The review uses
+[52°North's own rename announcement](https://52north.org/news/we-are-now-52north-spatial-information-research-gmbh/),
+its GSoC participation history, and its own 2020/2021 project reports, beyond a
+shared website. Exact evidence and member names are recorded in
+[`data/organization-identities.json`](../data/organization-identities.json).
+
+All eleven annual participations retain their exact source names, projects,
+contributors and Google archive URLs. Four former profile paths redirect directly
+to the canonical profile and are excluded from the sitemap. Saved bookmarks map
+to that profile and are deduplicated. The source archive and receipt remain
+unchanged. Other organizations sharing domains are not automatically merged.
+
+To propose another review, supply exact `members`, `canonicalName`, primary
+`evidenceUrls`, a `reason`, and `lastChecked`. Preserve the chosen current slug;
+add redirects for retired profiles. Preparation rejects missing/duplicate members,
+reuse across reviews, and overlapping participation years. Review yearly source
+records individually rather than assuming a matching domain proves identity.
 
 ## Updating a redirect
 

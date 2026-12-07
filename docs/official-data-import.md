@@ -86,7 +86,14 @@ scripts/styles are discarded, entities decoded, and block boundaries retained.
 Organization names are grouped only when equal after Unicode NFC, whitespace,
 and case normalization. Different names are kept separate even when they share
 a website. Shared websites are review candidates, not proof of a rename.
-The resulting group count is not a verified count of unique organizations.
+The resulting source group count is not a verified count of unique organizations.
+A separate, explicit `data/organization-identities.json` review may consolidate
+profiles only after primary-source evidence establishes continuity. It records
+exact member names, the retained canonical name, evidence URLs, reason and review
+date. The original archive is unchanged. Annual names, projects, attribution and
+source URLs remain available; overlapping participation years are rejected.
+Currently one review joins five 52°North name groups into one profile (645 source
+groups become 641 profiles). See [URL continuity](./profile-url-migrations.md).
 The “Names first seen” filter describes exact names within 2016-onward
 coverage; it does not assert first-ever participation.
 
@@ -142,6 +149,15 @@ archive data on every build. No automatic annual refresh has been configured.
 curated inputs. Contributors edit `data/curated-repositories.json` for repository
 links and `data/project-corrections.json` for verified missing code links.
 A correction requires a source evidence URL and review date. It survives imports.
+Official contribution guides and original starting-point summaries live in
+`data/contribution-guides.json`, with evidence URLs and review dates. Invalid or
+unmatched guide/identity records fail preparation instead of silently disappearing.
+
+The interactive directory receives only its initial 48 summaries plus filter
+counts. A content-versioned `/data/organizations-<hash>.json` supplies all summaries
+on demand for filtering, searching, sorting, saved profiles and loading more.
+Project histories and source receipts are not in that browser dataset. Plain
+HTML pagination and the homepage's 2026 archive link work without JavaScript.
 
 Fresh logos are fetched only from Google’s media origin. The manifest records
 source URLs, retrieval times, and byte hashes; filenames include hashes so old

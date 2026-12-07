@@ -45,7 +45,7 @@ to fork, clone, create a branch, verify a source, run checks, and open a PR.
 
 ## Local setup
 
-GSoC Organizations requires Node.js 20.11 or newer.
+GSoC Organizations requires Node.js 22.23.4 or newer. Node.js 24 LTS is recommended.
 
 ```sh
 git clone git@github.com:YOUR_USERNAME/GSoC-Organizations.git
@@ -131,6 +131,16 @@ For a missing project code-submission link, add a record to
 `evidenceUrl`, and `lastChecked` (YYYY-MM-DD). See
 [the manual review checklist](./docs/data-discrepancies.md). Source archive files
 are importer output; keep corrections separate so refreshes preserve them.
+
+For an official contribution guide, edit `data/contribution-guides.json` under
+its exact organization name. Include the HTTPS `url`, an organization-controlled
+`evidenceUrl`, an original `startingPoint` summary, and `lastChecked` (YYYY-MM-DD).
+Verify the destination and summarize it in your own words. Guides appear on
+profiles; technology shortlists require a verified repository too.
+
+Identity corrections require a separate evidence review. See
+[profile URL continuity](./docs/profile-url-migrations.md). Do not merge records
+just because they share a website or resemble each other's names.
 
 ### 4. Validate the change
 
@@ -239,6 +249,12 @@ CLA check. First-time contributors receive an automatic welcome comment with
 the agreement link and signing instructions. The signature applies to future
 contributions under that GitHub account until the agreement is materially
 changed.
+
+The statement must appear as your entire comment. Leading or trailing spaces
+and a final newline are fine; quotes, code blocks, and additional text are not
+acceptance. If the CLA status remains missing after you sign, ask a maintainer
+to recheck it through **Actions → CLA → Run workflow**. You do not need to sign
+again if your CLA v1.0 acceptance is already recorded.
 
 ## Contributor milestones
 

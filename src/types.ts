@@ -10,6 +10,7 @@ export type Project = {
 
 export type Participation = {
   year: number;
+  organizationName?: string;
   projectCount: number;
   projects: Project[];
   archiveUrl?: string;
@@ -32,6 +33,8 @@ export type RepositoryEntry = {
 export type Organization = {
   slug: string;
   name: string;
+  historicalNames?: string[];
+  identityEvidence?: string[];
   logo: string;
   description: string;
   website: string;
@@ -41,6 +44,7 @@ export type Organization = {
   sourceUrl?: string;
   ideasUrl: string;
   contributionGuide: string;
+  contributionHint?: string;
   communityLinks: { label: string; url: string }[];
   technologies: string[];
   topics: string[];
@@ -52,10 +56,31 @@ export type Organization = {
   repository: RepositoryEntry;
 };
 
-export type OrganizationSummary = Omit<
+export type OrganizationSummary = Pick<
   Organization,
-  'participations' | 'communityLinks'
+  | 'slug'
+  | 'name'
+  | 'logo'
+  | 'description'
+  | 'category'
+  | 'categories'
+  | 'technologies'
+  | 'topics'
+  | 'years'
+  | 'latestYear'
+  | 'totalProjects'
+  | 'participationCount'
+  | 'repository'
 >;
+
+export type DirectoryFilterOptions = {
+  latestYear: number;
+  firstTimeCount: number;
+  years: { value: number; count: number }[];
+  categories: { value: string; count: number }[];
+  technologies: { value: string; count: number }[];
+  topics: { value: string; count: number }[];
+};
 
 export type SortKey = 'recent' | 'projects' | 'years' | 'name';
 

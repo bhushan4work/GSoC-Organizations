@@ -1,11 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Explorer from '../components/Explorer';
-import data from '../data/organizations.json';
-import type { Organization } from '../types';
-const organizations = (data as Organization[]).map(
-  ({ participations, communityLinks, sourceLogo, ...org }) => org,
-);
+import {
+  directoryOptions,
+  directoryTotal,
+  directoryDataUrl,
+  directoryAliases,
+} from '../lib/directory-data.server';
 ---
 
 <BaseLayout
@@ -13,5 +14,13 @@ const organizations = (data as Organization[]).map(
   description="Browse Google Summer of Code organization records, participation years, technologies, and projects collected directly from Google’s archive."
   noindex
 >
-  <Explorer organizations={organizations} shortlistOnly client:load />
+  <Explorer
+    initialOrganizations={[]}
+    options={directoryOptions}
+    totalCount={directoryTotal}
+    dataUrl={directoryDataUrl}
+    profileAliases={directoryAliases}
+    shortlistOnly
+    client:load
+  />
 </BaseLayout>

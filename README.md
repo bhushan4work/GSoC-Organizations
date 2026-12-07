@@ -1,21 +1,89 @@
 <p align="center">
-  <img src="./public/brand/gsoc-organizations-logo-256.png" width="112" alt="GSoC Organizations logo">
+  <a href="https://gsocorganizations.xyz/">
+    <img src="./public/brand/gsoc-organizations-logo-256.png" width="112" height="112" alt="GSoC Organizations logo">
+  </a>
 </p>
 
-# GSoC Organizations
+<h1 align="center">GSoC Organizations</h1>
 
-[Browse the website](https://gsocorganizations.xyz/) — Google Summer of Code
-organization records, participation years, technologies, and project histories.
-The replacement archive is collected directly from Google’s public GSoC archive,
-with source URLs, timestamps, and SHA-256 receipts. It does not restore the
-withdrawn third-party dataset or mappings.
+<p align="center">
+  Explore open-source communities. Find your next contribution.
+</p>
 
-The current import contains **645 organization name groups**, **2,135 annual
-participations**, and **12,047 public project records** from 2016–2026. Different
-historical names remain separate; 645 is not a verified count of unique communities.
-See [the discrepancy checklist](./docs/data-discrepancies.md) for manual review.
+<p align="center">
+  A searchable directory of Google Summer of Code organization records,<br>
+  participation histories, technologies, and archived projects.
+</p>
 
-## Acknowledgment and withdrawal
+<p align="center">
+  <a href="https://github.com/rohanmalhotracodes/GSoC-Organizations/stargazers"><img src="https://img.shields.io/github/stars/rohanmalhotracodes/GSoC-Organizations?style=flat&amp;color=f5a800" alt="GitHub stars"></a>
+  <a href="https://github.com/rohanmalhotracodes/GSoC-Organizations/forks"><img src="https://img.shields.io/github/forks/rohanmalhotracodes/GSoC-Organizations?style=flat&amp;color=f5a800" alt="GitHub forks"></a>
+  <a href="https://github.com/rohanmalhotracodes/GSoC-Organizations/graphs/contributors"><img src="https://img.shields.io/github/contributors/rohanmalhotracodes/GSoC-Organizations?style=flat&amp;color=f5a800" alt="GitHub contributors"></a>
+  <a href="https://github.com/rohanmalhotracodes/GSoC-Organizations/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/rohanmalhotracodes/GSoC-Organizations/ci.yml?branch=main&amp;style=flat&amp;label=CI" alt="CI status on main"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-f5a800?style=flat" alt="License: AGPL-3.0-only"></a>
+</p>
+
+## About
+
+GSoC Organizations helps prospective contributors explore communities, compare
+participation across program years, and read past project descriptions before
+choosing where to contribute. Search by name, technology, or topic, then save a
+shortlist and explore each organization's history.
+
+This is an independent community project, not an official Google Summer of Code
+website. Historical participation does not confirm selection for a future program.
+
+| Archive coverage | Organization name groups | Annual participations | Public project records |
+| :--------------: | :----------------------: | :-------------------: | :--------------------: |
+|  **2016–2026**   |         **645**          |       **2,135**       |       **12,047**       |
+
+Counts describe the [published source archive](./data/official/publication.json).
+The source has **645 exact-name groups**, not a verified count of distinct
+communities. The directory currently shows **641 profiles** after a documented
+[52°North identity review](./data/organization-identities.json) joined five
+historical names. Other uncertain identities remain separate.
+
+## What you can do
+
+- **Search and filter:** narrow the directory by participation year, category,
+  technology, and topic, with sorting options to compare results.
+- **Explore organization profiles:** see descriptions, technologies, topics,
+  participation years, and archived project counts.
+- **Read project histories:** switch between years to find project descriptions,
+  contributor names, official GSoC pages, and available code-submission links.
+- **Follow verified repository links:** reach manually curated source-code
+  destinations where contributors have verified them.
+- **Save a shortlist:** bookmark organizations in your browser without creating
+  an account. Saved organizations stay on that browser and device.
+- **Browse on desktop or mobile:** use a responsive directory with accessible
+  controls and keyboard navigation.
+
+## Interface
+
+### Organization directory
+
+Search, filters, saved organizations, and participation summaries in one view.
+
+![Organization directory with filters and organization cards](./docs/screenshots/directory.png)
+
+### Organization profile
+
+An organization's overview, source-code links, and project history across years.
+
+![Python Software Foundation profile showing technologies, repository links, and annual project counts](./docs/screenshots/organization-profile.png)
+
+### Historical projects
+
+Year tabs reveal archived projects, contributor names, and links to the original
+GSoC and code-submission pages.
+
+![NumFOCUS historical projects with 2017 selected](./docs/screenshots/project-history.png)
+
+Screenshots show the current local interface using the replacement Google archive.
+
+## Data provenance and acknowledgment
+
+### Earlier reuse and withdrawal
 
 Earlier versions reused the 2016–2026 archive snapshots, organization-rename
 mappings, and technology/topic normalization rules from
@@ -31,61 +99,104 @@ See [the withdrawal record](./docs/data-withdrawal.md) and
 remains even though the imported material is removed from the current version.
 Git history has not been rewritten.
 
-## Current code
+### Current data and its limits
 
-The remaining Astro/React application components, project branding, and
-contributor automation remain. Manually curated repository destinations are
-preserved in `data/curated-repositories.json`. They overlay the independently collected archive by exact organization name.
+The replacement archive is collected directly from
+[Google’s public GSoC archive](https://summerofcode.withgoogle.com/archive).
+The independent importer records source URLs, retrieval timestamps, and SHA-256
+receipts. It does not use the withdrawn third-party dataset, rename mappings, or
+technology/topic normalization tables. Contributor display names are preserved
+as supplied by Google.
 
-The new independent importer retrieves records directly from Google's public
-archive endpoints. It produces a candidate and a coverage report. A separate
-publication command audits the candidate and saves the approved source archive. See
-[the importer guide](./docs/official-data-import.md) and
-[the latest quality report](./data/official/quality-report.md).
+Different organization names are kept separate rather than automatically treated
+as renames. Google's public record counts sometimes differ from its program
+headline totals, and some historical fields are missing. These gaps are disclosed
+in the [manual review checklist](./docs/data-discrepancies.md).
 
-```sh
-npm run import:official
-npm run verify:official
-```
-
-Production builds use the tracked source archive and freshly cached Google
-logos. They do not depend on a live API, the ignored candidate, or the local
-response cache. Repository links and project corrections remain separately
-editable by contributors.
+Builds use the tracked source archive and cached logos; they do not depend on a
+live API. Verified repository destinations and project-link corrections are kept
+in separate contributor-editable files so refreshes preserve them. See
+[the importer guide](./docs/official-data-import.md) for retrieval, verification,
+publication, and refresh instructions.
 
 ## Run locally
 
-Requires Node.js 20.11 or newer.
+Requires **Node.js 22.23.4 or newer** and npm. Node.js 24 LTS is recommended.
 
 ```sh
+git clone https://github.com/rohanmalhotracodes/GSoC-Organizations.git
+cd GSoC-Organizations
 npm ci
 npm run dev
 ```
 
-The local site builds runtime JSON from the published source and curated inputs.
-Saved organizations stay in the visitor’s browser. Profiles open in a new tab.
+Open the address printed by Astro, usually **http://localhost:4321**. The dev
+command prepares runtime data from the committed archive and curated inputs.
+You do not need API credentials or a fresh archive import to run the site.
 
-```sh
-npm run format:check
-npm run validate
-npm test
-npm run build
-npm run test:e2e
-```
+### Development commands
 
-Tests cover primary-source integrity, the runtime builder, directory search,
-filters, saved organizations, profiles, pagination, mobile layout, and discovery
-files.
+| Command                | Purpose                                            |
+| ---------------------- | -------------------------------------------------- |
+| `npm run format:check` | Check formatting                                   |
+| `npm run validate`     | Validate archive data and curated repository links |
+| `npm test`             | Run unit tests                                     |
+| `npm run test:e2e`     | Run Playwright browser tests                       |
+| `npm run build`        | Build the static production site                   |
+| `npm run preview`      | Preview the production build locally               |
 
-## Contributing and deployment
+Before running browser tests for the first time, install Chromium with
+`npx playwright install chromium`.
 
-Read [CONTRIBUTING.md](./CONTRIBUTING.md) and [CLA.md](./CLA.md). Existing issue
-claiming, PR checks, and maintainer review automation remain in place.
+### Built with
 
-Production deployment is controlled by the existing weekly/manual workflow;
-changing local files or opening a PR does not publish the removal.
+**Astro · React · TypeScript · CSS · Vitest · Playwright · Cloudflare Pages**
+
+| Location                                                                   | Contents                                                             |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| [`src/`](./src/)                                                           | Pages, interactive components, styles, and application logic         |
+| [`data/official/`](./data/official/)                                       | Published Google archive and provenance records                      |
+| [`data/curated-repositories.json`](./data/curated-repositories.json)       | Manually verified repository destinations                            |
+| [`data/contribution-guides.json`](./data/contribution-guides.json)         | Official contribution guides and reviewed starting points            |
+| [`data/organization-identities.json`](./data/organization-identities.json) | Evidence for manually reviewed historical identities                 |
+| [`data/project-corrections.json`](./data/project-corrections.json)         | Evidence-backed project-link corrections                             |
+| [`scripts/`](./scripts/)                                                   | Importing, verification, data preparation, and validation            |
+| [`tests/`](./tests/)                                                       | Unit and browser tests                                               |
+| [`docs/`](./docs/)                                                         | Contribution walkthroughs, source documentation, and review policies |
+
+## Contributing
+
+First-time contributors are welcome. Start with the pinned
+[repository-link initiative](https://github.com/rohanmalhotracodes/GSoC-Organizations/issues/382)
+or browse [open issues](https://github.com/rohanmalhotracodes/GSoC-Organizations/issues).
+
+1. Read [CONTRIBUTING.md](./CONTRIBUTING.md) and claim an available issue with
+   `/claim`. You may hold up to two active issue assignments.
+2. Make a focused change. For repository-link tasks, edit
+   [`data/curated-repositories.json`](./data/curated-repositories.json) and include
+   evidence from an official source; do not edit generated runtime files.
+3. Run the relevant checks, open a pull request, and link its issue with
+   `Closes #ISSUE_NUMBER`.
+4. Follow the [CLA signing instructions](./CLA.md) and address review feedback.
+
+New to GitHub? Follow the [first pull request walkthrough](./docs/first-pull-request.md).
+Please read the [Code of Conduct](./CODE_OF_CONDUCT.md); report security concerns
+through the [security policy](./SECURITY.md).
+
+Production deploys from `main` on **Sundays at 09:00 Asia/Kolkata**, with manual
+releases available to maintainers. Merging a PR does not immediately deploy it.
 
 ## License
 
-Original source code is licensed under [AGPL-3.0-only](./LICENSE). Third-party
-materials retain their own rights and terms. See [BRAND_AND_DATA.md](./BRAND_AND_DATA.md).
+Original source code is licensed under [AGPL-3.0-only](./LICENSE). Project branding
+and third-party materials have separate terms; see [BRAND_AND_DATA.md](./BRAND_AND_DATA.md).
+Google Summer of Code records and organization assets retain their respective
+owners' rights and are not relicensed by this project.
+
+<p align="center">
+  If this project helps you, consider giving it a star and helping improve the directory.
+</p>
+
+<p align="center">
+  <sub>The README views badge counts badge loads, not website visitors.</sub>
+</p>
