@@ -185,6 +185,33 @@ const manualRepositories = {
     organizationProfile: 'https://github.com/aboutcode-org',
     source: 'manual',
   },
+  CiviCRM: {
+    repositories: [
+      {
+        label: 'CiviCRM Core Application',
+        url: 'https://github.com/civicrm/civicrm-core',
+        host: 'GitHub',
+        verified: true,
+        lastChecked: '2026-12-07',
+      },
+      {
+        label: 'CiviCRM Drupal Integration',
+        url: 'https://github.com/civicrm/civicrm-drupal',
+        host: 'GitHub',
+        verified: true,
+        lastChecked: '2026-12-07',
+      },
+      {
+        label: 'CiviCRM WordPress Integration',
+        url: 'https://github.com/civicrm/civicrm-wordpress',
+        host: 'GitHub',
+        verified: true,
+        lastChecked: '2026-12-07',
+      },
+    ],
+    organizationProfile: 'https://github.com/civicrm',
+    source: 'manual',
+  },
   'Ceph Foundation': {
     repositories: [
       {
