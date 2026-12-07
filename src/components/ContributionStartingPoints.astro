@@ -1,0 +1,108 @@
+---
+import type { Organization } from '../types';
+
+interface Props {
+  organizations: Organization[];
+}
+
+const { organizations } = Astro.props;
+---
+
+<section
+  class="hub-section contribution-starts"
+  aria-labelledby="starting-points-heading"
+>
+  <div class="hub-section-heading">
+    <div>
+      <span class="eyebrow">From research to a first contribution</span>
+      <h2 id="starting-points-heading">Where to start contributing</h2>
+    </div>
+  </div>
+  <p class="starting-points-intro">
+    Start with these verified repositories and official contribution guides.
+    Check each project's current guidance and available issues; archived
+    participation does not guarantee selection in a future GSoC program.
+  </p>
+  <ul class="starting-points-grid">
+    {
+      organizations.map((organization) => (
+        <li>
+          <h3>
+            <a href={`/org/${organization.slug}/`}>{organization.name}</a>
+          </h3>
+          <span class="starting-point-year">
+            Last in the archive: {organization.latestYear}
+          </span>
+          <p>{organization.contributionHint}</p>
+          <div class="starting-point-links">
+            <a
+              href={organization.repository.repositories[0].url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Repository ↗
+            </a>
+            <a
+              href={organization.contributionGuide}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Contribution guide ↗
+            </a>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .starting-points-intro {
+    color: var(--text-secondary);
+    max-width: 85ch;
+    line-height: 1.6;
+  }
+  .starting-points-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 18px;
+    list-style: none;
+    padding: 0;
+    margin: 22px 0 0;
+  }
+  .starting-points-grid li {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  h3,
+  p {
+    margin: 0;
+  }
+  h3 {
+    font-size: 1.1rem;
+  }
+  h3 a {
+    color: var(--text);
+  }
+  .starting-point-year {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+  }
+  li p {
+    line-height: 1.6;
+    flex: 1;
+  }
+  .starting-point-links {
+    display: flex;
+    gap: 12px 20px;
+    flex-wrap: wrap;
+  }
+  .starting-point-links a {
+    color: var(--orange-deep);
+    font-weight: 700;
+  }
+</style>

@@ -1,0 +1,38 @@
+{
+  "Python Software Foundation": {
+    "url": "https://python-gsoc.org/contributors.html",
+    "evidenceUrl": "https://python-gsoc.org/",
+    "startingPoint": "Choose a Python GSoC sub-organization, read its ideas, and follow that project's contribution instructions before preparing a proposal.",
+    "lastChecked": "2026-12-07"
+  },
+  "FreeCAD": {
+    "url": "https://freecad.github.io/DevelopersHandbook/",
+    "evidenceUrl": "https://www.freecad.org/",
+    "startingPoint": "Use the developer handbook to set up FreeCAD, then review its coding and review guidance before choosing a focused change.",
+    "lastChecked": "2026-12-07"
+  },
+  "Zulip": {
+    "url": "https://zulip.readthedocs.io/en/latest/contributing/contributing.html",
+    "evidenceUrl": "https://github.com/zulip/zulip",
+    "startingPoint": "Follow Zulip's onboarding guide, including its contributor expectations and AI policy, before selecting a first issue.",
+    "lastChecked": "2026-12-07"
+  },
+  "Jenkins": {
+    "url": "https://www.jenkins.io/participate/code/",
+    "evidenceUrl": "https://www.jenkins.io/participate/",
+    "startingPoint": "Choose Jenkins core or a plugin, set up its development environment, and follow the component's contribution and testing guidance.",
+    "lastChecked": "2026-12-07"
+  },
+  "OpenStreetMap": {
+    "url": "https://wiki.openstreetmap.org/wiki/Develop",
+    "evidenceUrl": "https://www.openstreetmap.org/",
+    "startingPoint": "Explore the developer overview to choose a project such as an editor, website, or API, then follow its own contribution guide.",
+    "lastChecked": "2026-12-07"
+  },
+  "LLVM Compiler Infrastructure": {
+    "url": "https://llvm.org/docs/Contributing.html",
+    "evidenceUrl": "https://llvm.org/docs/GettingStarted.html",
+    "startingPoint": "Read LLVM's contribution guide, build the relevant component, and reproduce a suitable issue before preparing a tested patch.",
+    "lastChecked": "2026-12-07"
+  }
+}

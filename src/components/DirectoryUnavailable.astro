@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  description="The organization directory is temporarily unavailable while imported material is removed and data sourcing is reviewed."
+>
+  <main class="withdrawal-page">
+    <a class="withdrawal-brand" href="/" aria-label="GSoC Organizations home">
+      <img
+        src="/brand/gsoc-organizations-logo.svg"
+        alt=""
+        width="56"
+        height="56"
+      />
+      <span>GSoC Organizations</span>
+    </a>
+    <section
+      class="detail-card withdrawal-notice"
+      aria-labelledby="withdrawal-heading"
+    >
+      <h1 id="withdrawal-heading">Directory temporarily unavailable</h1>
+      <p>
+        The previous directory has been withdrawn while imported datasets and
+        curation rules are removed. We will publish organization records again
+        only after establishing independent, documented sources.
+      </p>
+      <div class="withdrawal-actions">
+        <a class="button primary-button" href="/about/"
+          >Read the data withdrawal notice</a
+        >
+        <a
+          class="button secondary-button"
+          href="https://summerofcode.withgoogle.com/"
+          >Official Google Summer of Code</a
+        >
+      </div>
+    </section>
+  </main>
+</BaseLayout>

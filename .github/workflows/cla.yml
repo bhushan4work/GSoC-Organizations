@@ -2,135 +2,46 @@ name: CLA
 
 on:
   pull_request_target:
-    types: [opened, reopened, synchronize]
+    types: [opened, reopened, synchronize, ready_for_review]
   issue_comment:
-    types: [created]
+    types: [created, edited]
+  workflow_dispatch:
+    inputs:
+      pull_number:
+        description: PR number to recheck; leave blank to recheck all open PRs
+        required: false
+        type: string
 
 permissions:
   contents: write
   issues: write
+  # GitHub requires PR write permission for CLA prompts and confirmations.
   pull-requests: write
   statuses: write
 
-concurrency:
-  group: cla-signatures
-  cancel-in-progress: false
-
+# Do not serialize all PRs in a single concurrency group: GitHub can replace a
+# pending run even with cancel-in-progress: false. Signature writes retry on a
+# stale file SHA instead, so simultaneous acceptances preserve both records.
 jobs:
   check:
     name: Contributor agreement
     if: >-
-      github.event_name == 'pull_request_target' ||
-      (github.event_name == 'issue_comment' &&
-      github.event.issue.pull_request &&
-      github.event.comment.body == 'I have read and agree to the Contributor License Agreement')
+      github.event_name != 'issue_comment' ||
+      (github.event.issue.pull_request && github.event.comment.user.type != 'Bot' &&
+      contains(github.event.comment.body, 'I have read and agree to the Contributor License Agreement'))
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
+      - name: Check out trusted CLA automation
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          # Never check out or execute the contributor's branch with this token.
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+          sparse-checkout: .github/scripts
       - name: Check or record the CLA signature
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         with:
           script: |
-            const owner = context.repo.owner;
-            const repo = context.repo.repo;
-            const pullNumber = context.payload.pull_request?.number ?? context.payload.issue.number;
-            const signaturePhrase = 'I have read and agree to the Contributor License Agreement';
-            const signaturePath = 'signatures/cla-v1.json';
-            const signatureBranch = 'cla-signatures';
-            const claUrl = `https://github.com/${owner}/${repo}/blob/main/CLA.md`;
-
-            const { data: pull } = await github.rest.pulls.get({
-              owner,
-              repo,
-              pull_number: pullNumber,
-            });
-
-            const contributor = pull.user.login;
-            const exempt = contributor === owner || contributor.endsWith('[bot]');
-            const firstTimeAssociations = new Set(['FIRST_TIMER', 'FIRST_TIME_CONTRIBUTOR']);
-            const isFirstTimeContributor = firstTimeAssociations.has(
-              pull.author_association,
-            );
-            let fileSha;
-            let signatures = [];
-
-            try {
-              const { data: file } = await github.rest.repos.getContent({
-                owner,
-                repo,
-                path: signaturePath,
-                ref: signatureBranch,
-              });
-              fileSha = file.sha;
-              signatures = JSON.parse(
-                Buffer.from(file.content.replace(/\n/g, ''), 'base64').toString('utf8'),
-              );
-            } catch (error) {
-              if (error.status !== 404) throw error;
-            }
-
-            let signed = exempt || signatures.some(({ login }) => login === contributor);
-            const isSignatureComment =
-              context.eventName === 'issue_comment' &&
-              context.actor === contributor &&
-              context.payload.comment.body.trim() === signaturePhrase;
-
-            if (!signed && isSignatureComment) {
-              signatures.push({
-                login: contributor,
-                signedAt: new Date().toISOString(),
-                claVersion: '1.0',
-                pullRequest: pullNumber,
-              });
-              signatures.sort((a, b) => a.login.localeCompare(b.login));
-
-              await github.rest.repos.createOrUpdateFileContents({
-                owner,
-                repo,
-                path: signaturePath,
-                branch: signatureBranch,
-                message: `Record CLA signature for @${contributor}`,
-                content: Buffer.from(`${JSON.stringify(signatures, null, 2)}\n`).toString('base64'),
-                ...(fileSha ? { sha: fileSha } : {}),
-              });
-
-              signed = true;
-              await github.rest.issues.createComment({
-                owner,
-                repo,
-                issue_number: pullNumber,
-                body: `✅ Thank you @${contributor}. Your CLA v1.0 signature has been recorded.`,
-              });
-            }
-
-            await github.rest.repos.createCommitStatus({
-              owner,
-              repo,
-              sha: pull.head.sha,
-              state: signed ? 'success' : 'failure',
-              context: 'CLA / signed',
-              description: signed ? 'Contributor agreement signed' : 'CLA signature required',
-              target_url: claUrl,
-            });
-
-            if (!signed && context.eventName === 'pull_request_target') {
-              const marker = '<!-- gsoc-organizations-cla-request -->';
-              const comments = await github.paginate(github.rest.issues.listComments, {
-                owner,
-                repo,
-                issue_number: pullNumber,
-                per_page: 100,
-              });
-
-              if (!comments.some(({ body }) => body?.includes(marker))) {
-                const welcome = isFirstTimeContributor
-                  ? `👋 Welcome, @${contributor}, and thank you for opening your first pull request to GSoC Organizations!`
-                  : `Thanks for contributing, @${contributor}!`;
-
-                await github.rest.issues.createComment({
-                  owner,
-                  repo,
-                  issue_number: pullNumber,
-                  body: `${marker}\n${welcome}\n\nBefore this pull request can be merged, please read the [Contributor License Agreement](${claUrl}) and post this exact comment:\n\n> ${signaturePhrase}\n\nThe CLA check will record your acceptance automatically. You only need to sign CLA v1.0 once for all future contributions from this GitHub account.`,
-                });
-              }
-            }
+            const { run } = require('./.github/scripts/cla.cjs');
+            await run({ github, context, core });

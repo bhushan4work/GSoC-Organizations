@@ -25,28 +25,40 @@ interface Props {
 }
 
 const { hub, relatedHubs } = Astro.props;
+const label =
+  ({ python: 'Python', javascript: 'JavaScript' } as Record<string, string>)[
+    hub.slug
+  ] ?? hub.label;
+const featuredOrganizations = hub.organizations
+  .filter(
+    (organization) =>
+      organization.contributionGuide &&
+      organization.contributionHint &&
+      organization.repository.repositories[0]?.verified,
+  )
+  .slice(0, 3);
 const yearRange = `${hub.years.at(-1)}–${hub.years[0]}`;
 const topOrganizations = hub.organizations
   .slice(0, 5)
   .map((organization) => organization.name)
   .join(', ');
-const title = `${hub.label} Technology | GSoC Organizations`;
-const description = `${hub.organizationCount} Google Summer of Code organizations use ${hub.label}. Compare their projects, participation years, topics, and organization profiles.`;
+const title = `GSoC Organizations Using ${label}`;
+const description = `${hub.organizationCount} Google Summer of Code organizations use ${label}. Compare their projects, participation years, topics, and organization profiles.`;
 const faqs = [
   {
-    question: `Which GSoC organizations use ${hub.label}?`,
-    answer: `${hub.organizationCount} archived GSoC organizations list ${hub.label} as a technology. They include ${topOrganizations}.`,
+    question: `Which GSoC organizations use ${label}?`,
+    answer: `${hub.organizationCount} archived GSoC organizations list ${label} as a technology. They include ${topOrganizations}.`,
   },
   {
-    question: `How many projects have ${hub.label} organizations completed?`,
+    question: `How many projects have ${label} organizations completed?`,
     answer: `These organizations have ${hub.totalProjects.toLocaleString()} project records across all of their archived GSoC participation years.`,
   },
   {
-    question: `Which GSoC years include organizations using ${hub.label}?`,
-    answer: `Organizations associated with ${hub.label} appear across ${hub.years.length} archived program years, spanning ${yearRange}.`,
+    question: `Which GSoC years include organizations using ${label}?`,
+    answer: `Organizations associated with ${label} appear across ${hub.years.length} archived program years, spanning ${yearRange}.`,
   },
   {
-    question: `How can I research a ${hub.label} organization?`,
+    question: `How can I research a ${label} organization?`,
     answer: `Open any organization profile below to review its participation history, projects, topics, official website, and available repository link.`,
   },
 ];
@@ -56,14 +68,15 @@ const faqs = [
   title={title}
   description={description}
   eyebrow="Technology directory"
-  heading={`GSoC organizations using ${hub.label}`}
-  intro={`${hub.organizationCount} organizations in the GSoC archive identify ${hub.label} as a technology, representing ${hub.totalProjects.toLocaleString()} project records across ${hub.years.length} program years.`}
-  listHeading={`${hub.label} organizations`}
+  heading={`GSoC organizations using ${label}`}
+  intro={`${hub.organizationCount} organizations in the GSoC archive identify ${label} as a technology, representing ${hub.totalProjects.toLocaleString()} project records across ${hub.years.length} program years.`}
+  listHeading={`${label} organizations`}
   organizations={hub.organizations}
+  featuredOrganizations={featuredOrganizations}
   breadcrumbs={[
     { label: 'Organizations', href: '/' },
     { label: 'Technologies', href: '/technologies/' },
-    { label: hub.label },
+    { label },
   ]}
   faqs={faqs}
   stats={[

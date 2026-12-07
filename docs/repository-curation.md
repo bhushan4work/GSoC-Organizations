@@ -4,10 +4,11 @@ Every organization must end in one of three states: manually verified repository
 
 ## Schema
 
-Manually verified records live in the `manualRepositories` object in
-`scripts/prepare-data.mjs`, keyed by the exact organization name. The build
-uses these records to generate `api/repository-links.json` and the repository
-data embedded in `src/data/organizations.json`:
+The directory uses an independently collected, checksummed Google archive.
+Manually verified destinations belong in `data/curated-repositories.json`, keyed
+by an exact organization name from that archive. Preparation attaches matching
+records to the published profiles. Different historical names stay separate
+unless an explicit, primary-source identity review establishes continuity.
 
 ```json
 {
@@ -29,16 +30,35 @@ data embedded in `src/data/organizations.json`:
 
 Supported host labels are `GitHub`, `GitLab`, `Codeberg`, `SourceHut`, and `Self-hosted Git`.
 
-Never edit either generated JSON file by itself. Run `npm run prepare:data`
-after changing `manualRepositories` and commit the source plus both generated
-files.
+Edit the curated JSON file and run `npm run validate`. The ignored
+`api/repository-links.json` and `src/data/organizations.json` files are generated
+during preparation; do not edit or commit them. Do not recover the withdrawn
+snapshots or mapping tables from Git history. Some older issue descriptions name
+the retired compiler or generated files; the curated JSON is the current input.
+
+## Primary destination
+
+The organization profile page uses `repositories[0]` for its visible
+**Repository** button. Order repository records deliberately:
+
+- For a single project, put its exact canonical source repository first.
+- For an umbrella organization or a community spanning multiple projects, put
+  its official organization, group, or source-collection root first.
+- Never use a generic hosting-service homepage or an arbitrary umbrella
+  subproject as the primary destination.
+- Keep `organizationProfile` as the broader source-host profile or fallback.
+  Additional repository records remain useful data, but they are not separate
+  primary buttons in the current interface.
 
 ## Manual review procedure
 
-1. Start with the organization’s official GSoC ideas URL, contribution guide, and website from the latest archive record.
+1. Start with an official GSoC page, contribution guide, or organization-controlled website. Record the exact evidence URL in the PR or the commit-linked issue resolution; do not use withdrawn archive copies as evidence. Maintainer batches also keep a [review log](./repository-link-evidence.md).
 2. Follow only organization-controlled navigation to a source-code host. Do not treat a generic web search result or an unrelated contributor fork as authoritative.
 3. Confirm that the repository owner, project name, and linked website agree with the organization identity.
-4. For umbrella organizations, record each actively referenced project repository or an official organization profile. Do not imply that one subproject represents the umbrella.
+4. Apply the primary-destination rules above. For umbrella organizations, use
+   an official organization/group root first and record other actively
+   referenced repositories only as secondary entries. Do not imply that one
+   subproject represents the umbrella.
 5. Normalize the destination to the repository or organization root. Remove tracking parameters, file anchors, `blob`/`tree` paths, and `.git` suffixes.
 6. Record the host precisely. A self-hosted GitLab or Gitea instance is `Self-hosted Git`, not GitHub.
 7. Set `source` to `manual`, `verified` to `true`, and `lastChecked` to the actual UTC review date.
@@ -47,7 +67,8 @@ files.
 
 ## Inferred links
 
-The data compiler derives a candidate when an official archive URL already points to a recognizable source host. Derived records must keep:
+The previous compiler has been removed. Any future independently implemented
+derivation must keep candidates distinct from manually verified destinations:
 
 ```json
 {
@@ -56,11 +77,14 @@ The data compiler derives a candidate when an official archive URL already point
 }
 ```
 
-An inferred link is a discovery shortcut, not a verification claim. The UI labels it accordingly.
+An inferred candidate is not a verification claim. Do not mark it as a manually verified destination.
 
 ## Search fallback
 
-If no direct repository can be established, leave `repositories` empty and provide an `organizationProfile` search URL with `source: "search"`. The interface must say “Find repositories” rather than “Repository” or “Source.”
+If no official destination can be established, leave `repositories` empty with
+`source: "search"`. Do not put a search-results URL in `organizationProfile` or
+publish it as a verified repository. An unresolved destination should remain
+unresolved until primary-source evidence is available.
 
 ## Validation
 

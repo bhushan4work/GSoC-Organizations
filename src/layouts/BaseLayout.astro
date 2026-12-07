@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { DIRECTORY_AVAILABLE } from '../lib/site-status.js';
 
 interface Props {
   title?: string;
@@ -25,11 +26,13 @@ const siteUrl = new URL('/', Astro.site ?? 'https://gsocorganizations.xyz');
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl);
 const socialImageUrl = new URL(image, siteUrl);
 const isHomePage = canonicalUrl.pathname === '/';
+const isDirectoryPage =
+  isHomePage || /^\/organizations\/page\/\d+\/$/.test(canonicalUrl.pathname);
 const additionalStructuredData = Array.isArray(structuredData)
   ? structuredData
   : [structuredData];
 const webPageData: Record<string, unknown> = {
-  '@type': isHomePage ? 'CollectionPage' : pageType,
+  '@type': isHomePage && DIRECTORY_AVAILABLE ? 'CollectionPage' : pageType,
   '@id': `${canonicalUrl.href}#webpage`,
   url: canonicalUrl.href,
   name: title,
@@ -134,9 +137,27 @@ const jsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script is:inline>
       document.documentElement.classList.add('js');
+      try {
+        const pending = JSON.parse(
+          sessionStorage.getItem('gsoc-organization-view-navigation') || 'null',
+        );
+        if (
+          pending &&
+          pending.path === location.pathname &&
+          ['all', 'saved'].includes(pending.view) &&
+          Date.now() - pending.startedAt >= 0 &&
+          Date.now() - pending.startedAt < 60000
+        ) {
+          document.documentElement.classList.add(
+            'page-navigating',
+            'organization-view-loading',
+          );
+          document.documentElement.dataset.organizationView = pending.view;
+        }
+      } catch {}
     </script>
   </head>
-  <body class:list={{ 'directory-page': isHomePage }}>
+  <body class:list={{ 'directory-page': isDirectoryPage }}>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="site-loading" role="status" aria-live="polite">
       <div class="site-loading-mark" aria-hidden="true">
@@ -150,6 +171,12 @@ const jsonLd = {
       </div>
       <span data-loading-message>Loading GSoC Organizations…</span>
       <small data-loading-detail>Preparing the page</small>
+      <button
+        class="button secondary-button"
+        data-loading-retry
+        type="button"
+        hidden>Reload page</button
+      >
     </div>
     <div id="main-content">
       <slot />
@@ -171,20 +198,28 @@ const jsonLd = {
             <span>GSoC Organizations</span>
           </a>
           <p>
-            A comprehensive directory of Google Summer of Code organizations
-            across every archived program year, helping aspiring open-source
-            contributors discover projects, explore participation history, and
-            find opportunities to contribute.
+            {
+              DIRECTORY_AVAILABLE
+                ? 'Explore Google Summer of Code organizations and their projects.'
+                : 'The directory is temporarily unavailable while imported data and curation rules are removed.'
+            }
           </p>
         </div>
         <div class="footer-link-grid">
-          <nav class="footer-column" aria-labelledby="footer-explore-heading">
-            <h2 id="footer-explore-heading">Explore</h2>
-            <a href="/years/">Program years</a>
-            <a href="/technologies/">Technologies</a>
-            <a href="/topics/">Topics</a>
-            <a href="/categories/">Categories</a>
-          </nav>
+          {
+            DIRECTORY_AVAILABLE && (
+              <nav
+                class="footer-column"
+                aria-labelledby="footer-explore-heading"
+              >
+                <h2 id="footer-explore-heading">Explore</h2>
+                <a href="/years/">Program years</a>
+                <a href="/technologies/">Technologies</a>
+                <a href="/topics/">Topics</a>
+                <a href="/categories/">Categories</a>
+              </nav>
+            )
+          }
           <nav class="footer-column" aria-labelledby="footer-project-heading">
             <h2 id="footer-project-heading">Project</h2>
             <a href="/about/">About the data</a>
@@ -259,7 +294,12 @@ const jsonLd = {
         const root = document.documentElement;
         const loadingMessage = document.querySelector('[data-loading-message]');
         const loadingDetail = document.querySelector('[data-loading-detail]');
+        const loadingRetry = document.querySelector('[data-loading-retry]');
+        const mainContent = document.getElementById('main-content');
+        const navigationKey = 'gsoc-organization-view-navigation';
         let readinessTimer;
+
+        loadingRetry?.addEventListener('click', () => location.reload());
 
         const resetMessage = () => {
           if (loadingMessage) {
@@ -270,9 +310,36 @@ const jsonLd = {
 
         const markReady = () => {
           window.clearTimeout(readinessTimer);
-          root.classList.remove('page-navigating');
+          root.classList.remove('page-navigating', 'organization-view-loading');
+          delete root.dataset.organizationView;
           root.classList.add('page-ready');
+          mainContent?.removeAttribute('aria-busy');
+          if (loadingRetry) loadingRetry.hidden = true;
+          try {
+            sessionStorage.removeItem(navigationKey);
+          } catch {}
           resetMessage();
+        };
+
+        const showOrganizationViewLoading = (view) => {
+          root.classList.add('page-navigating', 'organization-view-loading');
+          root.dataset.organizationView = view;
+          mainContent?.setAttribute('aria-busy', 'true');
+          if (loadingMessage) {
+            loadingMessage.textContent =
+              view === 'saved'
+                ? 'Loading saved organizations…'
+                : 'Loading all organizations…';
+          }
+          if (loadingDetail) loadingDetail.textContent = 'Preparing your list';
+          window.clearTimeout(readinessTimer);
+          readinessTimer = window.setTimeout(() => {
+            if (loadingDetail) {
+              loadingDetail.textContent =
+                'Still loading. Check your connection or reload the page.';
+            }
+            if (loadingRetry) loadingRetry.hidden = false;
+          }, 8000);
         };
 
         const showNavigationLoading = (label) => {
@@ -292,10 +359,16 @@ const jsonLd = {
           showNavigationLoading(label);
         };
 
-        const isExplorerPage =
-          window.location.pathname === '/' ||
-          window.location.pathname === '/shortlist/';
-        readinessTimer = window.setTimeout(markReady, 8000);
+        const isExplorerPage = Boolean(
+          document.querySelector(
+            'astro-island[component-export="default"][component-url*="Explorer"]',
+          ),
+        );
+        if (root.dataset.organizationView) {
+          showOrganizationViewLoading(root.dataset.organizationView);
+        } else {
+          readinessTimer = window.setTimeout(markReady, 8000);
+        }
 
         if (isExplorerPage) {
           window.addEventListener('gsoc:explorer-ready', markReady, {
@@ -338,6 +411,15 @@ const jsonLd = {
               return;
             }
 
+            if (
+              link.hasAttribute('data-load-more') &&
+              document.querySelector(
+                '[data-testid="explorer"][data-ready="true"]',
+              )
+            ) {
+              return;
+            }
+
             const destination = new URL(link.href, window.location.href);
             if (
               destination.origin !== window.location.origin ||
@@ -351,6 +433,21 @@ const jsonLd = {
 
             const label =
               link.getAttribute('aria-label') || link.textContent?.trim();
+            const view = link.getAttribute('data-organization-view');
+            if (view === 'all' || view === 'saved') {
+              try {
+                sessionStorage.setItem(
+                  navigationKey,
+                  JSON.stringify({
+                    path: destination.pathname,
+                    view,
+                    startedAt: Date.now(),
+                  }),
+                );
+              } catch {}
+              showOrganizationViewLoading(view);
+              return;
+            }
             scheduleNavigationLoading(label);
           },
           { capture: true },
@@ -386,6 +483,8 @@ const jsonLd = {
         const showCount = (count) => {
           const formattedCount = new Intl.NumberFormat().format(count);
           countElements.forEach((element) => {
+            // React owns island content; update it through the event below.
+            if (element.closest('astro-island')) return;
             element.textContent = formattedCount;
           });
           statusElements.forEach((element) => {

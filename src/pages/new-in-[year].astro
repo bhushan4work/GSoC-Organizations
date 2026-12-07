@@ -5,6 +5,7 @@ import { buildFirstTimeHub } from '../lib/hubs';
 import type { Organization } from '../types';
 
 export function getStaticPaths() {
+  if (!organizationsData.length) return [];
   const firstTimeHub = buildFirstTimeHub(organizationsData as Organization[]);
   return [
     {
@@ -22,24 +23,24 @@ const topOrganizations = hub.organizations
   .slice(0, 5)
   .map((organization) => organization.name)
   .join(', ');
-const title = `New GSoC Organizations in ${hub.year} | GSoC Organizations`;
-const description = `${hub.organizationCount} organizations joined Google Summer of Code for the first time in ${hub.year}. Explore their projects, technologies, topics, and profiles.`;
+const title = `GSoC Names First Seen in ${hub.year} | GSoC Organizations`;
+const description = `${hub.organizationCount} organization names first appear in the available Google archive in ${hub.year}. Explore their projects, technologies, topics, and profiles.`;
 const faqs = [
   {
-    question: `How many organizations were new to GSoC in ${hub.year}?`,
-    answer: `${hub.organizationCount} organizations in the archive participated in GSoC for the first time in ${hub.year}.`,
+    question: `How many organization names first appear in ${hub.year}?`,
+    answer: `${hub.organizationCount} organization names first appear in the available archive in ${hub.year}.`,
   },
   {
-    question: `Which organizations joined GSoC in ${hub.year}?`,
-    answer: `First-time organizations include ${topOrganizations}. The complete list appears on this page.`,
+    question: `Which names first appear in ${hub.year}?`,
+    answer: `Names first seen include ${topOrganizations}. The complete list appears on this page.`,
   },
   {
-    question: `What counts as a new GSoC organization?`,
-    answer: `This directory treats an organization as new when ${hub.year} is its only participation year in the archived dataset.`,
+    question: `Does this confirm first participation in GSoC?`,
+    answer: `No. This only means ${hub.year} is the sole participation under this exact name in our 2016-onward coverage. Renames and earlier participation have not been ruled out.`,
   },
   {
-    question: `How many projects did new ${hub.year} organizations have?`,
-    answer: `The ${hub.organizationCount} first-time organizations account for ${hub.projectCount.toLocaleString()} archived project records across ${categoryCount} categories.`,
+    question: `How many projects are listed under these ${hub.year} names?`,
+    answer: `The ${hub.organizationCount} name records account for ${hub.projectCount.toLocaleString()} archived project records across ${categoryCount} categories.`,
   },
 ];
 ---
@@ -47,10 +48,10 @@ const faqs = [
 <HubPage
   title={title}
   description={description}
-  eyebrow="First-time participants"
-  heading={`Organizations new to GSoC in ${hub.year}`}
-  intro={`${hub.organizationCount} organizations joined the GSoC archive for the first time in ${hub.year}, contributing ${hub.projectCount.toLocaleString()} project records across ${categoryCount} categories.`}
-  listHeading={`First-time GSoC organizations in ${hub.year}`}
+  eyebrow="Archive name records"
+  heading={`Organization names first seen in ${hub.year}`}
+  intro={`${hub.organizationCount} organization names first appear in the available GSoC archive in ${hub.year}, contributing ${hub.projectCount.toLocaleString()} project records across ${categoryCount} categories.`}
+  listHeading={`Names first seen in ${hub.year}`}
   organizations={hub.organizations}
   breadcrumbs={[
     { label: 'Organizations', href: '/' },
@@ -59,7 +60,7 @@ const faqs = [
   faqs={faqs}
   stats={[
     {
-      label: 'New organizations',
+      label: 'Names first seen',
       value: hub.organizationCount.toLocaleString(),
     },
     { label: 'Project records', value: hub.projectCount.toLocaleString() },

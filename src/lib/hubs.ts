@@ -85,7 +85,11 @@ export function buildTaxonomyHubs(
 
   for (const organization of organizations) {
     const values =
-      field === 'category' ? [organization.category] : organization[field];
+      field === 'category'
+        ? organization.categories?.length
+          ? organization.categories
+          : [organization.category]
+        : organization[field];
 
     for (const label of values) {
       const slug = hubSlug(label);

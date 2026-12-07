@@ -41,11 +41,11 @@ const topOrganizations = yearHub.organizations
   .join(', ');
 const title = `GSoC ${yearHub.year} Organizations | GSoC Organizations`;
 const description = `${yearHub.organizationCount} organizations participated in Google Summer of Code ${yearHub.year}, with ${yearHub.projectCount} archived project records. Browse every organization and its history.`;
-const intro = `In ${yearHub.year}, ${yearHub.organizationCount} organizations took part in Google Summer of Code, with ${yearHub.projectCount.toLocaleString()} project records preserved in the archive.`;
+const intro = `Google’s public archive lists ${yearHub.organizationCount} organization records for GSoC ${yearHub.year}, with ${yearHub.projectCount.toLocaleString()} public project records. These list counts can differ from Google’s separate program headline totals.`;
 const faqs = [
   {
     question: `How many organizations participated in GSoC ${yearHub.year}?`,
-    answer: `${yearHub.organizationCount} organizations participated in Google Summer of Code ${yearHub.year}.`,
+    answer: `Google’s public organization list contains ${yearHub.organizationCount} records for ${yearHub.year}. Where headline counts differ, we preserve the public list and document the discrepancy on our About page.`,
   },
   {
     question: `How many GSoC projects were recorded in ${yearHub.year}?`,
@@ -94,7 +94,7 @@ const faqs = [
     ...(yearHub.year === latestYear
       ? [
           {
-            label: `New organizations in ${latestYear}`,
+            label: `Names first seen in ${latestYear}`,
             href: `/new-in-${latestYear}/`,
           },
         ]

@@ -1,25 +1,101 @@
 # Maintainer automation
 
+The organization archive is currently withdrawn. Deployment publishes the
+unavailable page, the acknowledgment, and empty runtime data placeholders.
+It does not rebuild the removed archive. Curated repository destinations are
+validated separately in `data/curated-repositories.json`.
+
 ## Pull-request auto-merge
 
+The `Prepare pull request for review` workflow checks CI, the CLA, and the
+issue-assignment guard for the current commit. It runs after each of those
+workflows finishes, when a PR is reopened or marked ready, or when its author
+or a maintainer posts a new `/review` or `/request-review` comment. Short
+requests such as `@rohanmalhotracodes review` are also supported.
+
+The bot maintains one PR comment listing blocking checks or confirming that
+review was requested. Once all checks pass, it records an automated checks
+approval and requests review from the maintainer. That approval confirms only
+that automation passed; it does not replace human review. If GitHub denies
+the automated approval, the bot still requests human review and explains the
+limitation in its comment.
+
+Fork CI events may omit their PR association. The workflow matches the CI
+commit and branch against open PRs, then reads the current PR again before
+approving or requesting review. It executes only automation from the trusted
+workflow commit, never code from the contributor's branch. Review requests
+are serialized per PR, and repeated commands update the existing bot comment.
+
+For an already open PR, a maintainer can run **Prepare pull request for review**
+from the Actions tab with its PR number, or the author can post `/review`.
+Closed PRs, drafts, and PRs targeting another branch are ignored. Updating this
+automation does not deploy the website or merge any PR.
+
 The `Auto-merge approved pull requests` workflow enables a squash auto-merge
-only after an approval from a repository member with `write`, `maintain`, or
-`admin` permission. It pins the operation to the reviewed head commit so that a
-later push cannot be merged under an older approval.
+only after a separate approval from a repository member with `write`,
+`maintain`, or `admin` permission. It pins the operation to the reviewed head
+commit so that a later push cannot be merged under an older approval.
 
 Complete this one-time GitHub configuration:
 
-1. Open **Settings → General → Pull Requests** and enable **Allow auto-merge**.
-2. Protect `main` with a branch protection rule or ruleset that requires:
+1. Open **Settings → Actions → General → Workflow permissions**. Keep the
+   default permission at **Read repository contents and packages**, and enable
+   **Allow GitHub Actions to create and approve pull requests**. Each workflow
+   declares its own narrower permissions.
+2. Open **Settings → General → Pull Requests** and enable **Allow auto-merge**
+   and **Allow squash merging**.
+3. Protect `main` with a branch protection rule or ruleset that requires:
    - a pull request before merging;
    - at least one approval;
    - dismissal of stale approvals after new commits;
    - the `Quality checks` and `CLA / signed` status checks.
-3. Do not allow required checks or reviews to be bypassed by the automation.
+4. Do not allow required checks or reviews to be bypassed by the automation.
 
-GitHub then holds an approved pull request until every required check passes and
-squash-merges it automatically. An approval by a contributor without maintainer
-permissions does not enable auto-merge.
+GitHub then holds a maintainer-approved pull request until every required check
+passes and squash-merges it automatically. A bot or contributor approval does
+not trigger this workflow; only an approval from a maintainer-level account
+enables auto-merge.
+
+Review events from forked pull requests receive a read-only token. The
+`Record maintainer approval` workflow therefore records the event without
+making changes, and `Auto-merge approved pull requests` handles it through a
+trusted `workflow_run`. The trusted workflow re-fetches the pull request,
+review, reviewer permission, and reviewed commit before it receives scoped
+merge permission.
+
+## CLA checks and recovery
+
+The `CLA` workflow reads PR metadata and agreement comments, records acceptance
+on the `cla-signatures` branch, and reports `CLA / signed` on the latest PR
+commit. Only the PR author's complete acceptance statement is valid; whitespace
+around it is ignored. Edited acceptance comments are supported. Signing once
+refreshes the author's other open PRs. Concurrent signatures retry conflicting
+file writes rather than cancelling another contributor's pending workflow.
+
+GitHub began blocking `pull_request_target` by default on December 2, 2026.
+This workflow needs authenticated writes for fork PRs, so it requires an
+explicit Actions event policy. The scoped policy in
+[`.github/cla-actions-policy.json`](../.github/cla-actions-policy.json) permits
+only this workflow's three declared events. It does not enable that event for
+other workflows. The workflow checks out its own trusted workflow commit and
+never builds, installs dependencies from, or executes a contributor's branch.
+
+An administrator can create the policy once with:
+
+```sh
+gh api --method POST repos/rohanmalhotracodes/GSoC-Organizations/actions/policies \
+  --input .github/cla-actions-policy.json
+```
+
+If a CLA check was skipped or blocked, run **Actions → CLA → Run workflow** on
+`main`. Enter a PR number, or leave it blank to recheck all open PRs. The bot
+reads original author comments to recover missed acceptances. It never signs
+on anyone's behalf or treats a maintainer's agreement comment as the author's
+consent. Contributors without an acceptance still receive a failing CLA status
+and signing instructions. Failed signature-file reads or writes fail the job.
+
+See GitHub's [event policy documentation](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target)
+for the default restriction and the risks of running untrusted fork code.
 
 ## Weekly production deployment
 

@@ -1,0 +1,20 @@
+[
+  {
+    "canonicalName": "52°North Spatial Information Research GmbH",
+    "members": [
+      "52° North GmbH",
+      "52° North Initiative for Geospatial Open Source Software GmbH",
+      "52°North GmbH",
+      "52°North Initiative for Geospatial Open Source Software GmbH",
+      "52°North Spatial Information Research GmbH"
+    ],
+    "evidenceUrls": [
+      "https://52north.org/news/we-are-now-52north-spatial-information-research-gmbh/",
+      "https://52north.org/outreach-dissemination/google-summer-of-code/",
+      "https://blog.52north.org/2020/05/29/improvement-of-car-selection-process-in-the-envirocar-android-app/",
+      "https://blog.52north.org/2021/07/02/envirocar-platform-independent-app-groundwork/"
+    ],
+    "reason": "The organization's June 2021 announcement explicitly connects its former Initiative name to its current legal name. Its own GSoC history and 2020/2021 project reports corroborate the abbreviated GmbH names in Google's annual records. This is a manually reviewed identity, not a domain-based merge.",
+    "lastChecked": "2026-12-07"
+  }
+]

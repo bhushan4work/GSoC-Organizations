@@ -1,11 +1,12 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 
 const root = process.cwd();
 const organizationsFile = path.join(root, 'src', 'data', 'organizations.json');
 const manifestFile = path.join(root, 'data', 'logo-assets.json');
 const outputDirectory = path.join(root, 'public', 'organization-logos');
-const concurrency = 12;
+const concurrency = 4;
 
 const organizations = JSON.parse(await fs.readFile(organizationsFile, 'utf8'));
 let manifest = {};
@@ -47,9 +48,16 @@ async function fileExists(file) {
 
 async function cacheLogo(organization) {
   const existing = manifest[organization.slug];
-  const source = organization.logo.startsWith('http')
-    ? organization.logo
-    : existing?.source;
+  const source = organization.sourceLogo;
+  if (source) {
+    const url = new URL(source);
+    if (
+      url.protocol !== 'https:' ||
+      url.hostname !== 'summerofcode.withgoogle.com' ||
+      !url.pathname.startsWith('/media/')
+    )
+      throw new Error('Logo source is not an official Google media URL');
+  }
   if (!source) return { status: 'missing' };
 
   if (existing?.source === source && existing?.path) {
@@ -60,6 +68,7 @@ async function cacheLogo(organization) {
   const response = await fetch(source, {
     headers: { 'user-agent': 'GSoC-Organizations logo cache' },
     signal: AbortSignal.timeout(30_000),
+    redirect: 'error',
   });
   if (!response.ok)
     throw new Error(`${response.status} ${response.statusText}`);
@@ -67,12 +76,15 @@ async function cacheLogo(organization) {
   const bytes = Buffer.from(await response.arrayBuffer());
   const contentType = response.headers.get('content-type') || '';
   const extension = extensionFor(contentType, bytes);
-  const fileName = `${organization.slug}.${extension}`;
+  const sha256 = createHash('sha256').update(bytes).digest('hex');
+  const fileName = `${organization.slug}-${sha256.slice(0, 16)}.${extension}`;
   const destination = path.join(outputDirectory, fileName);
   await fs.writeFile(destination, bytes);
 
   manifest[organization.slug] = {
     source,
+    sha256,
+    retrievedAt: new Date().toISOString(),
     path: `/organization-logos/${fileName}`,
   };
   return { status: 'downloaded' };

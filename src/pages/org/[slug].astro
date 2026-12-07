@@ -5,6 +5,7 @@ import GitHubStarButton from '../../components/GitHubStarButton';
 import ParticipationChart from '../../components/ParticipationChart.astro';
 import organizationsData from '../../data/organizations.json';
 import { buildTaxonomyHubs, hubSlug } from '../../lib/hubs';
+import { organizationMetaDescription } from '../../lib/seo';
 import type { Organization } from '../../types';
 
 const organizations = organizationsData as Organization[];
@@ -62,6 +63,13 @@ const organizationStructuredData = [
     '@type': 'Organization',
     '@id': organizationEntityId,
     name: organization.name,
+    ...(organization.historicalNames
+      ? {
+          alternateName: organization.historicalNames.filter(
+            (name) => name !== organization.name,
+          ),
+        }
+      : {}),
     description: organization.description,
     ...(organization.logo
       ? { logo: new URL(organization.logo, Astro.site).href }
@@ -74,7 +82,7 @@ const organizationStructuredData = [
 
 <BaseLayout
   title={organization.name}
-  description={`${organization.description} Explore ${organization.totalProjects} historical GSoC projects across ${organization.participationCount} program years.`}
+  description={organizationMetaDescription(organization)}
   pageAboutId={organizationEntityId}
   structuredData={organizationStructuredData}
 >
@@ -146,11 +154,21 @@ const organizationStructuredData = [
         <span>{initials}</span>
       </div>
       <div class="organization-heading">
-        <a
-          class="category-label"
-          href={`/category/${hubSlug(organization.category)}/`}
-          >{organization.category}</a
-        >
+        <div class="tag-row">
+          {
+            (organization.categories?.length
+              ? organization.categories
+              : [organization.category]
+            ).map((category) => (
+              <a
+                class="category-label"
+                href={`/category/${hubSlug(category)}/`}
+              >
+                {category}
+              </a>
+            ))
+          }
+        </div>
         <h1>{organization.name}</h1>
         <p>{organization.description}</p>
         <div class="hero-taxonomy">
@@ -232,7 +250,7 @@ const organizationStructuredData = [
                 target="_blank"
                 rel="noreferrer"
               >
-                Find repository
+                Repository
               </a>
             ) : null
           }
@@ -242,15 +260,34 @@ const organizationStructuredData = [
 
     <div class="detail-layout">
       <div class="detail-main">
+        {
+          organization.contributionGuide && (
+            <section
+              class="detail-card contribution-guide-card"
+              aria-labelledby="contribution-heading"
+            >
+              <div class="section-heading">
+                <h2 id="contribution-heading">Start contributing</h2>
+              </div>
+              <p>{organization.contributionHint}</p>
+              <a
+                class="button secondary-button"
+                href={organization.contributionGuide}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Read the contribution guide ↗
+              </a>
+            </section>
+          )
+        }
         <section
           class="detail-card participation-card"
           aria-labelledby="participation-heading"
         >
           <div class="section-heading">
             <div>
-              <h2 id="participation-heading">
-                Completed projects across years
-              </h2>
+              <h2 id="participation-heading">Projects by year</h2>
             </div>
             <span>{organization.participationCount} program years</span>
           </div>
@@ -327,6 +364,13 @@ const organizationStructuredData = [
                         </a>
                       )}
                     </div>
+                    {participation.organizationName &&
+                      participation.organizationName !== organization.name && (
+                        <p class="historical-organization-name">
+                          Listed in Google's archive as{' '}
+                          {participation.organizationName}.
+                        </p>
+                      )}
                     {participation.projects.length ? (
                       <div class="project-card-grid">
                         {participation.projects.map((project) => (
@@ -369,9 +413,9 @@ const organizationStructuredData = [
                       </div>
                     ) : (
                       <p class="empty-inline">
-                        This organization participated in GSoC in{' '}
-                        {participation.year}, but the official archive reports
-                        no completed projects for that year.
+                        This organization is listed for {participation.year},
+                        but no public project records are available for this
+                        participation.
                       </p>
                     )}
                   </section>

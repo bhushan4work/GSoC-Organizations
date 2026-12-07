@@ -9,94 +9,29 @@ permissions:
   issues: write
   pull-requests: write
 
+concurrency:
+  group: pr-assignment-guard-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
 jobs:
   verify:
     name: Verify linked issue assignment
     if: >-
+      github.event.pull_request.state == 'open' &&
+      github.event.pull_request.merged != true &&
       github.event.pull_request.user.login != github.repository_owner &&
       !endsWith(github.event.pull_request.user.login, '[bot]')
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - name: Close unassigned pull requests
+      - name: Check out trusted automation
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+      - name: Verify current issue assignment
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         with:
           script: |
-            const owner = context.repo.owner;
-            const repo = context.repo.repo;
-            const pull = context.payload.pull_request;
-            const contributor = pull.user.login;
-            const repository = `${owner}/${repo}`.toLowerCase();
-            const marker = '<!-- gsoc-organizations-assignment-guard -->';
-
-            const result = await github.graphql(
-              `query($owner: String!, $repo: String!, $number: Int!) {
-                repository(owner: $owner, name: $repo) {
-                  pullRequest(number: $number) {
-                    closingIssuesReferences(first: 25) {
-                      nodes {
-                        number
-                        state
-                        url
-                        repository { nameWithOwner }
-                        assignees(first: 50) { nodes { login } }
-                      }
-                    }
-                  }
-                }
-              }`,
-              { owner, repo, number: pull.number },
-            );
-
-            const linkedIssues = result.repository.pullRequest.closingIssuesReferences.nodes
-              .filter(({ repository: linkedRepository }) =>
-                linkedRepository.nameWithOwner.toLowerCase() === repository,
-              );
-
-            const problems = [];
-
-            if (linkedIssues.length === 0) {
-              problems.push(
-                'The pull-request description does not close an issue in this repository. Add `Closes #ISSUE_NUMBER` after claiming the issue.',
-              );
-            }
-
-            for (const issue of linkedIssues) {
-              if (issue.state !== 'OPEN') {
-                problems.push(`Issue #${issue.number} is not open.`);
-                continue;
-              }
-
-              const assigned = issue.assignees.nodes.some(
-                ({ login }) => login.toLowerCase() === contributor.toLowerCase(),
-              );
-              if (!assigned) {
-                problems.push(`@${contributor} is not assigned to issue #${issue.number}.`);
-              }
-            }
-
-            if (problems.length === 0) return;
-
-            const comments = await github.paginate(github.rest.issues.listComments, {
-              owner,
-              repo,
-              issue_number: pull.number,
-              per_page: 100,
-            });
-
-            if (!comments.some(({ body }) => body?.includes(marker))) {
-              await github.rest.issues.createComment({
-                owner,
-                repo,
-                issue_number: pull.number,
-                body: `${marker}\nThanks for contributing, @${contributor}. This pull request has been closed because it does not follow the issue-assignment workflow:\n\n${problems.map((problem) => `- ${problem}`).join('\n')}\n\nComment \`/claim\` on an unassigned issue first. Then ensure the pull-request description contains \`Closes #ISSUE_NUMBER\` and reopen this pull request. The bot will check it again automatically.`,
-              });
-            }
-
-            if (pull.state === 'open') {
-              await github.rest.pulls.update({
-                owner,
-                repo,
-                pull_number: pull.number,
-                state: 'closed',
-              });
-            }
+            const { run } = require('./.github/scripts/pr-assignment-guard.cjs');
+            await run({ github, context, core });

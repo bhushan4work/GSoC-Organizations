@@ -1,31 +1,20 @@
 # GSoC Organizations
 
-> A comprehensive directory of Google Summer of Code organizations across every archived program year.
+An independent directory built from Google Summer of Code public archive records.
+Coverage: 2016–2026. Organization names are grouped only by Unicode, whitespace,
+and case equality. Historical names remain separate pending identity review;
+the group total is not a verified count of unique communities. Project and
+participation counts reflect Google’s public lists, which may differ from its
+separate headline totals. Contributor names and project links are preserved.
 
-Canonical site: https://gsocorganizations.xyz/
+- [Directory](https://gsocorganizations.xyz/)
+- [Sources, limitations, and historical acknowledgment](https://gsocorganizations.xyz/about/)
+- [Program years](https://gsocorganizations.xyz/years/)
+- [Technologies](https://gsocorganizations.xyz/technologies/)
+- [Topics](https://gsocorganizations.xyz/topics/)
+- [Categories](https://gsocorganizations.xyz/categories/)
+- [Sitemap](https://gsocorganizations.xyz/sitemap.xml)
+- [Manual data review checklist](https://github.com/rohanmalhotracodes/GSoC-Organizations/blob/main/docs/data-discrepancies.md)
+- [Primary source](https://summerofcode.withgoogle.com/archive)
 
-## What this site contains
-
-- Organization profiles drawn from the Google Summer of Code archive.
-- Participation history and historical project records by program year.
-- Technologies, topics, organization categories, official websites, and repository links.
-- Search, filters, comparisons, and browser-local saved organizations.
-
-## Important pages
-
-- Directory: https://gsocorganizations.xyz/
-- Program years: https://gsocorganizations.xyz/years/
-- Technologies: https://gsocorganizations.xyz/technologies/
-- Topics: https://gsocorganizations.xyz/topics/
-- Categories: https://gsocorganizations.xyz/categories/
-- Organizations new in 2026: https://gsocorganizations.xyz/new-in-2026/
-- Data methodology: https://gsocorganizations.xyz/about/
-- Sitemap: https://gsocorganizations.xyz/sitemap.xml
-- Source repository: https://github.com/rohanmalhotracodes/GSoC-Organizations
-- Official Google Summer of Code website: https://summerofcode.withgoogle.com/
-
-## Data and attribution
-
-GSoC Organizations is an independent community project that reorganizes public Google Summer of Code archive data for research and discovery. It does not rank organizations or predict acceptance. Google Summer of Code is a Google program.
-
-When citing a profile, use its canonical URL on gsocorganizations.xyz and identify GSoC Organizations as the directory source. Treat repository links marked as inferred as discovery aids rather than authoritative organization statements.
+This is an independent community project, not an official Google website.

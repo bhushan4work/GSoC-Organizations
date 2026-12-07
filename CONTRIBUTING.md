@@ -3,6 +3,13 @@
 Thank you for helping improve GSoC Organizations. Contributions from first-time
 and experienced open-source contributors are welcome.
 
+The directory uses an independently collected Google archive. See
+[the importer guide](./docs/official-data-import.md) and
+[the withdrawal record](./docs/data-withdrawal.md). Do not restore the old
+snapshots, rename mappings, or normalization tables from repository history.
+Verified repository-link research can be retained in the curated file described
+below; it will not appear in a live directory until independent data is ready.
+
 ## Start here
 
 1. Read this guide before opening a pull request.
@@ -38,7 +45,7 @@ to fork, clone, create a branch, verify a source, run checks, and open a PR.
 
 ## Local setup
 
-GSoC Organizations requires Node.js 20.11 or newer.
+GSoC Organizations requires Node.js 22.23.4 or newer. Node.js 24 LTS is recommended.
 
 ```sh
 git clone git@github.com:YOUR_USERNAME/GSoC-Organizations.git
@@ -85,11 +92,13 @@ complete verification rules.
 
 ### 3. Add the verified source record
 
-Add the organization's exact name and verified destination to the
-`manualRepositories` object in
-[`scripts/prepare-data.mjs`](./scripts/prepare-data.mjs). Do not edit
-`api/repository-links.json` or `src/data/organizations.json` by itself; both
-are generated and will be overwritten by the next build.
+Add the organization's exact name and verified destination to
+[`data/curated-repositories.json`](./data/curated-repositories.json). During the
+build, `api/repository-links.json` and `src/data/organizations.json` are generated
+from the published source and curated records. Do not edit generated files.
+Older issue descriptions may still name the retired compiler or generated API
+file; the file to edit is now `data/curated-repositories.json`. Issue numbers and
+claim assignments remain unchanged.
 
 ```json
 "Organization Name": {
@@ -111,11 +120,27 @@ Supported host values are `GitHub`, `GitLab`, `Codeberg`, `SourceHut`, and
 `Self-hosted Git`. Use the actual UTC review date for `lastChecked`. Umbrella
 organizations may require multiple repository entries.
 
-Regenerate the derived files after editing the source record:
+Validate the curated record after editing it:
 
 ```sh
-npm run prepare:data
+npm run validate
 ```
+
+For a missing project code-submission link, add a record to
+`data/project-corrections.json`, keyed by `year/projectId`, containing `codeUrl`,
+`evidenceUrl`, and `lastChecked` (YYYY-MM-DD). See
+[the manual review checklist](./docs/data-discrepancies.md). Source archive files
+are importer output; keep corrections separate so refreshes preserve them.
+
+For an official contribution guide, edit `data/contribution-guides.json` under
+its exact organization name. Include the HTTPS `url`, an organization-controlled
+`evidenceUrl`, an original `startingPoint` summary, and `lastChecked` (YYYY-MM-DD).
+Verify the destination and summarize it in your own words. Guides appear on
+profiles; technology shortlists require a verified repository too.
+
+Identity corrections require a separate evidence review. See
+[profile URL continuity](./docs/profile-url-migrations.md). Do not merge records
+just because they share a website or resemble each other's names.
 
 ### 4. Validate the change
 
@@ -182,13 +207,24 @@ requested:
    agreement.
 2. CI checks formatting, curated data, repository links, unit tests, and the
    production build.
-3. After CI passes, the maintainer is automatically requested for human review.
-4. A maintainer approval enables squash auto-merge. GitHub merges only after
+3. After all automated checks pass for the current commit, the bot records an
+   automated checks approval and requests the maintainer for human review.
+4. A separate maintainer approval enables squash auto-merge. GitHub waits until
    every protected-branch requirement, including CI and the CLA check, passes.
 
 Automated checks are a first pass, not a guarantee that a change will be
 merged. Fix any failures and keep the pull request focused while it is under
 review.
+
+When your pull request is ready, comment `/review` or `/request-review` on the
+PR. The author or a maintainer can use these commands. Short requests such as
+`@rohanmalhotracodes review` also work. Use a new comment, rather than editing
+an older one, to trigger the bot.
+
+The bot updates one status comment with either the checks still needed or a
+confirmation that maintainer review has been requested. It checks the latest
+commit, so a request cannot bypass CI, the CLA, or issue assignment. If changes
+were requested, address the feedback before asking for another review.
 
 Merging into `main` does not publish the change immediately. Production is
 deployed from the latest `main` branch once a week, on Sunday at 09:00
@@ -213,6 +249,12 @@ CLA check. First-time contributors receive an automatic welcome comment with
 the agreement link and signing instructions. The signature applies to future
 contributions under that GitHub account until the agreement is materially
 changed.
+
+The statement must appear as your entire comment. Leading or trailing spaces
+and a final newline are fine; quotes, code blocks, and additional text are not
+acceptance. If the CLA status remains missing after you sign, ask a maintainer
+to recheck it through **Actions → CLA → Run workflow**. You do not need to sign
+again if your CLA v1.0 acceptance is already recorded.
 
 ## Contributor milestones
 

@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Explorer from '../../../components/Explorer';
+import organizationsData from '../../../data/organizations.json';
+import { ORGANIZATIONS_PER_BATCH } from '../../../lib/directory-pagination';
+import {
+  directoryPage,
+  directoryOptions,
+  directoryTotal,
+  directoryDataUrl,
+  directoryAliases,
+} from '../../../lib/directory-data.server';
+
+export function getStaticPaths() {
+  const pageCount = Math.ceil(
+    organizationsData.length / ORGANIZATIONS_PER_BATCH,
+  );
+  return Array.from({ length: Math.max(0, pageCount - 1) }, (_, index) => ({
+    params: { page: String(index + 2) },
+    props: { page: index + 2, pageCount },
+  }));
+}
+
+interface Props {
+  page: number;
+  pageCount: number;
+}
+
+const { page, pageCount } = Astro.props;
+const first = (page - 1) * ORGANIZATIONS_PER_BATCH + 1;
+const last = Math.min(page * ORGANIZATIONS_PER_BATCH, directoryTotal);
+---
+
+<BaseLayout
+  title={`GSoC Organizations | Page ${page} of ${pageCount}`}
+  description={`Browse organizations ${first}–${last} of ${directoryTotal} in the Google Summer of Code directory. Compare technologies, participation history, and archived projects.`}
+  pageType="CollectionPage"
+>
+  <Explorer
+    initialOrganizations={directoryPage(page)}
+    options={directoryOptions}
+    totalCount={directoryTotal}
+    dataUrl={directoryDataUrl}
+    profileAliases={directoryAliases}
+    initialPage={page}
+    client:load
+  />
+</BaseLayout>

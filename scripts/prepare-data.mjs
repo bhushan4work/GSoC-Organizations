@@ -1,621 +1,89 @@
 import fs from 'node:fs';
-import path from 'node:path';
-import {
-  normalizeTechnologies,
-  normalizeTopics,
-} from './tag-normalization.mjs';
+import { hash, buildRuntime } from './lib/runtime-data.mjs';
 
-const root = process.cwd();
-const rawDirectory = path.join(root, 'data', 'raw');
-const outputFile = path.join(root, 'src', 'data', 'organizations.json');
-const repositoryFile = path.join(root, 'api', 'repository-links.json');
-const logoAssetsFile = path.join(root, 'data', 'logo-assets.json');
-const logoAssets = fs.existsSync(logoAssetsFile)
-  ? JSON.parse(fs.readFileSync(logoAssetsFile, 'utf8'))
-  : {};
-
-const files = fs
-  .readdirSync(rawDirectory)
-  .filter((file) => /^\d{4}\.json$/.test(file))
-  .sort();
-
-// The reference project keeps a small, reviewable alias table instead of
-// guessing organization identity from fuzzy text similarity. These aliases
-// cover known public-archive renames; the website URL check below handles the
-// remaining unchanged organizations across years.
-const organizationNameAliases = new Map([
-  ['The Apertium Project', 'Apertium'],
-  [
-    'AOSSIE - Australian Open Source Software Innovation and Education',
-    'AOSSIE',
-  ],
-  [
-    'Berkman Center for Internet and Society',
-    'Berkman Klein Center for Internet and Society',
-  ],
-  [
-    'Berkman Klein Center for Internet & Society at Harvard University',
-    'Berkman Klein Center for Internet and Society',
-  ],
-  [
-    'Berkman Klein Center for Internet and Society at Harvard University',
-    'Berkman Klein Center for Internet and Society',
-  ],
-  ['CiviCRM LLC', 'CiviCRM'],
-  ['Ceph', 'Ceph Foundation'],
-  ['Debian Project', 'Debian'],
-  [
-    'Digital Impact Alliance',
-    'Digital Impact Alliance (DIAL) at UN Foundation',
-  ],
-  ['FOSSology Project', 'FOSSology'],
-  ['GENIVI Development Platform', 'GENIVI Alliance'],
-  ['KDE', 'KDE Community'],
-  ['Liquid Galaxy Project', 'Liquid Galaxy project'],
-  ['OSGeo - The Open Source Geospatial Foundation', 'OSGeo'],
-  ['GFOSS - Open Technologies Alliance', 'Open Technologies Alliance - GFOSS'],
-  ['Open Technologies Aliance - GFOSS', 'Open Technologies Alliance - GFOSS'],
-  ['Open Roberta Lab', 'Open Roberta'],
-  ['Zulip Open Source Project', 'Zulip'],
-  ['Xi Editor Project', 'Xi Editor'],
-  ['VideoLAN / VLMC Project', 'VideoLAN'],
-  ['The syslog-ng project.', 'syslog-ng'],
-  ['The syslog-ng project', 'syslog-ng'],
-  ['The Eclipse Foundation', 'Eclipse Foundation'],
-  ['shogun.ml', 'Shogun'],
-  ['Shogun Machine Learning Toolbox', 'Shogun'],
-  ['Robocomp', 'RoboComp'],
-  ['Apache Software Foundation', 'The Apache Software Foundation'],
-  ['Cloud Native Computing Foundation (CNCF)', 'CNCF'],
-  ['GNOME', 'GNOME Foundation'],
-  ['GNU Mailman', 'GNU Mailman Project'],
-  ['Kodi Foundation', 'Kodi'],
-]);
-
-function clean(value = '') {
-  return String(value).replace(/\s+/g, ' ').trim();
+const read = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
+if (
+  fs.existsSync('data/raw') &&
+  fs.readdirSync('data/raw').some((file) => file.endsWith('.json'))
+)
+  throw new Error('Withdrawn snapshots cannot be used.');
+const publication = read('data/official/publication.json');
+if (publication.schemaVersion !== 1 || publication.file !== 'archive.ndjson')
+  throw new Error('Unsupported publication manifest.');
+const archive = fs.readFileSync('data/official/archive.ndjson');
+if (
+  hash(archive) !== publication.sha256 ||
+  archive.length !== publication.bytes
+)
+  throw new Error('Published source archive checksum mismatch.');
+const groups = archive.toString().trim().split('\n').map(JSON.parse);
+if (groups.length !== publication.organizationNameGroups)
+  throw new Error('Published organization count mismatch.');
+const curated = read('data/curated-repositories.json');
+const organizations = buildRuntime(
+  groups,
+  curated,
+  read('data/logo-assets.json'),
+  read('data/project-corrections.json'),
+  read('data/organization-identities.json'),
+  read('data/contribution-guides.json'),
+);
+if (
+  organizations.reduce((sum, org) => sum + org.totalProjects, 0) !==
+  publication.projectRecords
+)
+  throw new Error('Published project count mismatch.');
+const currentProfiles = new Map(
+  organizations.map((organization) => [
+    `/org/${organization.slug}/`,
+    organization,
+  ]),
+);
+const redirectSources = new Set();
+for (const redirect of read('data/profile-redirects.json')) {
+  const target = currentProfiles.get(redirect.to);
+  if (
+    !/^\/org\/[a-z0-9-]+\/$/.test(redirect.from) ||
+    currentProfiles.has(redirect.from) ||
+    redirectSources.has(redirect.from) ||
+    !target ||
+    target.name !== redirect.organizationName ||
+    !target.participations.some(
+      (participation) => participation.archiveUrl === redirect.evidenceUrl,
+    ) ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(redirect.lastChecked)
+  )
+    throw new Error(`Invalid profile redirect: ${redirect.from}`);
+  redirectSources.add(redirect.from);
 }
-
-function plainText(value = '') {
-  return clean(value)
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/gi, ' ')
-    .replace(/&amp;/gi, '&')
-    .replace(/&lt;/gi, '<')
-    .replace(/&gt;/gi, '>')
-    .replace(/&quot;/gi, '"')
-    .replace(/&#39;/gi, "'")
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-function slugify(value) {
-  return clean(value)
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/&/g, ' and ')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
-}
-
-function canonicalOrganizationName(value) {
-  let name = clean(value);
-  const visited = new Set();
-  while (organizationNameAliases.has(name) && !visited.has(name)) {
-    visited.add(name);
-    name = organizationNameAliases.get(name);
-  }
-  return name;
-}
-
-function organizationUrlIdentity(value) {
-  try {
-    const url = new URL(value);
-    if (!['http:', 'https:'].includes(url.protocol)) return '';
-    const host = url.hostname.replace(/^www\./, '').toLocaleLowerCase();
-    const pathname = url.pathname.replace(/\/+$/, '') || '/';
-    return `${host}${pathname}`;
-  } catch {
-    return '';
-  }
-}
-
-function safeUrl(value = '') {
-  if (!value) return '';
-  try {
-    const url = new URL(value);
-    return ['http:', 'https:', 'mailto:'].includes(url.protocol) ? value : '';
-  } catch {
-    return '';
-  }
-}
-
-function sourceHost(hostname) {
-  const host = hostname.replace(/^www\./, '').toLowerCase();
-  if (host === 'github.com') return 'GitHub';
-  if (host === 'gitlab.com') return 'GitLab';
-  if (host === 'codeberg.org') return 'Codeberg';
-  if (host === 'sr.ht' || host.endsWith('.sr.ht')) return 'SourceHut';
-  return 'Self-hosted Git';
-}
-
-function repositoryFromUrl(value) {
-  if (!value) return null;
-  try {
-    const url = new URL(value);
-    const host = sourceHost(url.hostname);
-    const knownHost = ['GitHub', 'GitLab', 'Codeberg', 'SourceHut'].includes(
-      host,
-    );
-    const looksLikeGit =
-      knownHost || /git|code|source|forge|invent|projects/i.test(url.hostname);
-    if (!looksLikeGit) return null;
-
-    const segments = url.pathname.split('/').filter(Boolean);
-    if (!segments.length) return null;
-    let repositoryUrl = `${url.protocol}//${url.host}/${segments.slice(0, 2).join('/')}`;
-    if (host === 'SourceHut')
-      repositoryUrl = `${url.protocol}//${url.host}/${segments.slice(0, 2).join('/')}`;
-    if (segments.length === 1)
-      repositoryUrl = `${url.protocol}//${url.host}/${segments[0]}`;
-
-    return {
-      label: segments.length > 1 ? 'Source repository' : 'Organization profile',
-      url: repositoryUrl.replace(/\.git$/, ''),
-      host,
-      verified: false,
-    };
-  } catch {
-    return null;
-  }
-}
-
-const manualRepositories = {
-  AboutCode: {
-    repositories: [
-      {
-        label: 'AboutCode repositories',
-        url: 'https://github.com/aboutcode-org',
-        host: 'GitHub',
-        verified: true,
-        lastChecked: '2026-11-10',
-      },
-    ],
-    organizationProfile: 'https://github.com/aboutcode-org',
-    source: 'manual',
-  },
-  CiviCRM: {
-    repositories: [
-      {
-        label: 'CiviCRM Core Application',
-        url: 'https://github.com/civicrm/civicrm-core',
-        host: 'GitHub',
-        verified: true,
-        lastChecked: '2026-12-07',
-      },
-      {
-        label: 'CiviCRM Drupal Integration',
-        url: 'https://github.com/civicrm/civicrm-drupal',
-        host: 'GitHub',
-        verified: true,
-        lastChecked: '2026-12-07',
-      },
-      {
-        label: 'CiviCRM WordPress Integration',
-        url: 'https://github.com/civicrm/civicrm-wordpress',
-        host: 'GitHub',
-        verified: true,
-        lastChecked: '2026-12-07',
-      },
-    ],
-    organizationProfile: 'https://github.com/civicrm',
-    source: 'manual',
-  },
-  'Ceph Foundation': {
-    repositories: [
-      {
-        label: 'Ceph repositories',
-        url: 'https://github.com/ceph',
-        host: 'GitHub',
-        verified: true,
-        lastChecked: '2026-11-10',
-      },
-    ],
-    organizationProfile: 'https://github.com/ceph',
-    source: 'manual',
-  },
-  '52°North Spatial Information Research GmbH': {
-    repositories: [
-      {
-        label: '52°North repositories',
-        url: 'https://github.com/52North',
-        host: 'GitHub',
-        verified: true,
-        lastChecked: '2026-11-10',
-      },
-    ],
-    organizationProfile: 'https://github.com/52North',
-    source: 'manual',
-  },
-  'Academy Software Foundation': {
-    repositories: [
-      {
-        label: 'Academy Software Foundation repositories',
-        url: 'https://github.com/AcademySoftwareFoundation',
-        host: 'GitHub',
-        verified: true,
-        lastChecked: '2026-11-10',
-      },
-    ],
-    organizationProfile: 'https://github.com/AcademySoftwareFoundation',
-    source: 'manual',
-  },
-  '3DTK': {
-    repositories: [
-      {
-        label: '3DTK source repository',
-        url: 'https://github.com/JMUWRobotics/3DTK',
-        host: 'GitHub',
-        verified: true,
-        lastChecked: '2026-11-10',
-      },
-    ],
-    organizationProfile: 'https://github.com/JMUWRobotics/3DTK',
-    source: 'manual',
-  },
-  Metasploit: {
-    repositories: [
-      {
-        label: 'Metasploit Framework',
-        url: 'https://github.com/rapid7/metasploit-framework',
-        host: 'GitHub',
-        verified: true,
-        lastChecked: '2026-11-05',
-      },
-    ],
-    organizationProfile: 'https://github.com/rapid7',
-    source: 'manual',
-  },
-  Jenkins: {
-    repositories: [
-      {
-        label: 'Jenkins core',
-        url: 'https://github.com/jenkinsci/jenkins',
-        host: 'GitHub',
-        verified: true,
-        lastChecked: '2026-11-05',
-      },
-    ],
-    organizationProfile: 'https://github.com/jenkinsci',
-    source: 'manual',
-  },
-  'Godot Engine': {
-    repositories: [
-      {
-        label: 'Godot Engine',
-        url: 'https://github.com/godotengine/godot',
-        host: 'GitHub',
-        verified: true,
-        lastChecked: '2026-11-05',
-      },
-    ],
-    organizationProfile: 'https://github.com/godotengine',
-    source: 'manual',
-  },
-  OpenStreetMap: {
-    repositories: [
-      {
-        label: 'OpenStreetMap website',
-        url: 'https://github.com/openstreetmap/openstreetmap-website',
-        host: 'GitHub',
-        verified: true,
-        lastChecked: '2026-11-05',
-      },
-    ],
-    organizationProfile: 'https://github.com/openstreetmap',
-    source: 'manual',
-  },
-  'Blender Foundation': {
-    repositories: [
-      {
-        label: 'Blender',
-        url: 'https://projects.blender.org/blender/blender',
-        host: 'Self-hosted Git',
-        verified: true,
-        lastChecked: '2026-11-05',
-      },
-    ],
-    organizationProfile: 'https://projects.blender.org/blender',
-    source: 'manual',
-  },
-  'KDE Community': {
-    repositories: [
-      {
-        label: 'KDE Invent repositories',
-        url: 'https://invent.kde.org/',
-        host: 'Self-hosted Git',
-        verified: true,
-        lastChecked: '2026-11-05',
-      },
-    ],
-    organizationProfile: 'https://invent.kde.org/',
-    source: 'manual',
-  },
-  'Python Software Foundation': {
-    repositories: [
-      {
-        label: 'CPython',
-        url: 'https://github.com/python/cpython',
-        host: 'GitHub',
-        verified: true,
-        lastChecked: '2026-11-05',
-      },
-    ],
-    organizationProfile: 'https://github.com/python',
-    source: 'manual',
-  },
-  'CERN-HSF': {
-    repositories: [
-      {
-        label: 'HEP Software Foundation repositories',
-        url: 'https://github.com/HSF',
-        host: 'GitHub',
-        verified: true,
-        lastChecked: '2026-11-05',
-      },
-    ],
-    organizationProfile: 'https://github.com/HSF',
-    source: 'manual',
-  },
-  VideoLAN: {
-    repositories: [
-      {
-        label: 'VLC media player',
-        url: 'https://code.videolan.org/videolan/vlc',
-        host: 'Self-hosted Git',
-        verified: true,
-        lastChecked: '2026-11-05',
-      },
-    ],
-    organizationProfile: 'https://code.videolan.org/videolan',
-    source: 'manual',
-  },
-  Git: {
-    repositories: [
-      {
-        label: 'Git',
-        url: 'https://git.kernel.org/pub/scm/git/git.git',
-        host: 'Self-hosted Git',
-        verified: true,
-        lastChecked: '2026-11-05',
-      },
-    ],
-    organizationProfile: 'https://git.kernel.org/pub/scm/git/',
-    source: 'manual',
-  },
-};
-
-class UnionFind {
-  constructor(size) {
-    this.parents = Array.from({ length: size }, (_, index) => index);
-  }
-
-  find(index) {
-    if (this.parents[index] !== index) {
-      this.parents[index] = this.find(this.parents[index]);
-    }
-    return this.parents[index];
-  }
-
-  union(first, second) {
-    const firstRoot = this.find(first);
-    const secondRoot = this.find(second);
-    if (firstRoot !== secondRoot) this.parents[firstRoot] = secondRoot;
-  }
-}
-
-const records = [];
-
-for (const file of files) {
-  const document = JSON.parse(
-    fs.readFileSync(path.join(rawDirectory, file), 'utf8'),
-  );
-  const year = Number(document.year || path.basename(file, '.json'));
-  for (const raw of document.organizations || []) {
-    const name = canonicalOrganizationName(raw.name);
-    if (name) records.push({ raw, year, name });
-  }
-}
-
-const identities = new UnionFind(records.length);
-const firstByName = new Map();
-const firstByWebsite = new Map();
-
-records.forEach((record, index) => {
-  const nameKey = record.name.toLocaleLowerCase();
-  const websiteKey = organizationUrlIdentity(record.raw.url);
-  if (firstByName.has(nameKey))
-    identities.union(index, firstByName.get(nameKey));
-  else firstByName.set(nameKey, index);
-  if (websiteKey) {
-    if (firstByWebsite.has(websiteKey)) {
-      identities.union(index, firstByWebsite.get(websiteKey));
-    } else {
-      firstByWebsite.set(websiteKey, index);
-    }
-  }
-});
-
-const groupedRecords = new Map();
-records.forEach((record, index) => {
-  const root = identities.find(index);
-  const group = groupedRecords.get(root) || [];
-  group.push(record);
-  groupedRecords.set(root, group);
-});
-
-function combineOrganizationRecords(group) {
-  group.sort((a, b) => a.year - b.year);
-  const mostRecent = group.at(-1);
-  const existing = {
-    slug: slugify(mostRecent.name),
-    name: mostRecent.name,
-    logo: '',
-    description: '',
-    website: '',
-    category: 'Other',
-    ideasUrl: '',
-    contributionGuide: '',
-    communityLinks: [],
-    technologies: [],
-    topics: [],
-    participations: [],
-    repositoryCandidates: [],
-  };
-  const recentTagStart = Math.max(0, group.length - 3);
-
-  group.forEach(({ raw, year, name }, groupIndex) => {
-    existing.name = name;
-    existing.slug = slugify(name);
-    existing.logo = safeUrl(raw.image_url) || existing.logo;
-    existing.description = plainText(raw.description) || existing.description;
-    existing.website = safeUrl(raw.url) || existing.website;
-    existing.category = clean(raw.category) || existing.category;
-    existing.ideasUrl = safeUrl(raw.ideas_url) || existing.ideasUrl;
-    existing.contributionGuide =
-      safeUrl(raw.guide_url) || existing.contributionGuide;
-    if (groupIndex >= recentTagStart) {
-      existing.technologies = normalizeTechnologies([
-        ...existing.technologies,
-        ...(raw.technologies || []),
-      ]);
-      existing.topics = normalizeTopics([
-        ...existing.topics,
-        ...(raw.topics || []),
-      ]);
-    }
-    existing.repositoryCandidates.unshift(
-      raw.ideas_url,
-      raw.guide_url,
-      raw.url,
-    );
-
-    const communityLinks = [
-      ['Chat / community', raw.irc_channel],
-      ['Mailing list', raw.mailing_list],
-      ['Contact', raw.contact_email],
-      ['Blog', raw.blog_url],
-    ];
-    for (const [label, value] of communityLinks) {
-      const url = safeUrl(value);
-      if (url && !existing.communityLinks.some((link) => link.url === url)) {
-        existing.communityLinks.push({ label, url });
-      }
-    }
-
-    const projects = (raw.projects || []).map((project) => {
-      return {
-        title: clean(project.title) || 'Untitled project',
-        shortDescription: plainText(project.short_description),
-        description: plainText(project.description),
-        contributor: clean(project.student_name),
-        codeUrl: safeUrl(project.code_url) || undefined,
-        projectUrl: safeUrl(project.project_url) || undefined,
-        inferredTechnologies: [],
-      };
-    });
-
-    const priorIndex = existing.participations.findIndex(
-      (item) => item.year === year,
-    );
-    const participation = {
-      year,
-      projectCount: Number(raw.num_projects) || projects.length,
-      projects,
-      archiveUrl: safeUrl(raw.projects_url) || undefined,
-    };
-    if (priorIndex >= 0) existing.participations[priorIndex] = participation;
-    else existing.participations.push(participation);
-  });
-
-  for (const participation of existing.participations) {
-    for (const project of participation.projects) {
-      const searchable =
-        `${project.title} ${project.shortDescription} ${project.description}`.toLocaleLowerCase();
-      project.inferredTechnologies = existing.technologies
-        .filter((tag) => {
-          const normalized = tag.toLocaleLowerCase();
-          return normalized.length > 1 && searchable.includes(normalized);
-        })
-        .slice(0, 6);
-    }
-  }
-  return existing;
-}
-
-const repositoryLinks = {};
-const organizations = [...groupedRecords.values()]
-  .map(combineOrganizationRecords)
-  .map((org) => {
-    org.participations.sort((a, b) => b.year - a.year);
-    const manual = manualRepositories[org.name];
-    const derived = org.repositoryCandidates
-      .map(repositoryFromUrl)
-      .find(Boolean);
-    const repository =
-      manual ||
-      (derived
-        ? {
-            repositories: [derived],
-            organizationProfile:
-              derived.label === 'Organization profile'
-                ? derived.url
-                : undefined,
-            source: 'derived',
-          }
-        : {
-            repositories: [],
-            organizationProfile: `https://www.google.com/search?q=${encodeURIComponent(`${org.name} source code repository`)}`,
-            source: 'search',
-          });
-    repositoryLinks[org.name] = repository;
-    const years = org.participations.map((item) => item.year);
-    const localLogo = logoAssets[org.slug];
-    const result = {
-      slug: org.slug,
-      name: org.name,
-      logo:
-        localLogo?.source === org.logo && localLogo?.path
-          ? localLogo.path
-          : org.logo,
-      description: org.description,
-      website: org.website,
-      category: org.category,
-      ideasUrl: org.ideasUrl,
-      contributionGuide: org.contributionGuide,
-      communityLinks: org.communityLinks,
-      technologies: org.technologies,
-      topics: org.topics,
-      years,
-      latestYear: Math.max(...years),
-      totalProjects: org.participations.reduce(
-        (sum, item) => sum + item.projectCount,
-        0,
-      ),
-      participationCount: years.length,
-      participations: org.participations,
-      repository,
-    };
-    return result;
-  })
-  .sort((a, b) => a.name.localeCompare(b.name));
-
-fs.writeFileSync(outputFile, `${JSON.stringify(organizations, null, 2)}\n`);
+fs.mkdirSync('src/data', { recursive: true });
+fs.mkdirSync('api', { recursive: true });
 fs.writeFileSync(
-  repositoryFile,
-  `${JSON.stringify(repositoryLinks, null, 2)}\n`,
+  'src/data/organizations.json',
+  JSON.stringify(organizations) + '\n',
+);
+// Edge routing must recognize this publication before consulting cached assets.
+fs.writeFileSync(
+  'src/data/published-routes.json',
+  JSON.stringify({
+    // Version the projection schema and every input to invalidate cached lists.
+    directoryDataUrl: `/data/organizations-${hash('directory-v1\n' + JSON.stringify(organizations)).slice(0, 16)}.json`,
+    profileAliases: Object.fromEntries(
+      read('data/profile-redirects.json').map(({ from, to }) => [
+        from.slice(5, -1),
+        to.slice(5, -1),
+      ]),
+    ),
+    profiles: organizations.map((organization) => `/org/${organization.slug}/`),
+    logos: organizations
+      .map((organization) => organization.logo)
+      .filter(Boolean),
+  }) + '\n',
+);
+fs.writeFileSync(
+  'api/repository-links.json',
+  JSON.stringify(curated, null, 2) + '\n',
 );
 console.log(
-  `Prepared ${organizations.length} organizations from ${files.length} annual datasets.`,
+  `Prepared ${organizations.length} profiles from ${publication.organizationNameGroups} source name groups and ${publication.projectRecords} official project records.`,
 );

@@ -1,51 +1,44 @@
 ---
 import HubIndexPage from '../components/HubIndexPage.astro';
-import organizationsData from '../data/organizations.json';
-import { buildTaxonomyHubs, TAXONOMY_HUB_MIN_ORGANIZATIONS } from '../lib/hubs';
+import data from '../data/organizations.json';
+import { buildTaxonomyHubs } from '../lib/hubs';
 import type { Organization } from '../types';
-
-const organizations = organizationsData as Organization[];
-const hubs = buildTaxonomyHubs(organizations, 'topic');
-const topHub = hubs[0];
-const faqs = [
-  {
-    question: 'Which topics do GSoC organizations work on?',
-    answer: `This index covers ${hubs.length} topics associated with at least ${TAXONOMY_HUB_MIN_ORGANIZATIONS} archived GSoC organizations, including web, data, infrastructure, science, and community interests.`,
-  },
-  {
-    question: 'What is the most common GSoC organization topic?',
-    answer: `${topHub.label} is the most frequently listed topic in this dataset, associated with ${topHub.organizationCount} organizations.`,
-  },
-  {
-    question: 'How are duplicate topic labels handled?',
-    answer:
-      'Capitalization, spacing, and punctuation variants that resolve to the same topic are grouped into one canonical directory page.',
-  },
-  {
-    question: 'How can I find technologies related to a topic?',
-    answer:
-      'Open any topic page and then visit an organization profile to review its technologies, projects, and participation history.',
-  },
-];
+const hubs = buildTaxonomyHubs(data as Organization[], 'topic');
 ---
 
 <HubIndexPage
-  title="GSoC Organization Topics | GSoC Organizations"
-  description={`Browse ${hubs.length} topic directories for Google Summer of Code organizations and compare communities, technologies, projects, and participation history.`}
-  eyebrow="Topic index"
-  heading="Topics explored by GSoC organizations"
-  intro={`${hubs.length} topic directories group GSoC organizations by the problems, communities, and open-source areas they work on.`}
+  title="GSoC Topics | GSoC Organizations"
+  description="Browse Google Summer of Code organizations by topic, using labels from Google’s public archive."
+  eyebrow="Browse organizations"
+  heading="GSoC topics"
+  intro={`Explore ${hubs.length} topics from the latest exact-name organization records in Google’s archive. Historical names remain separate pending identity review.`}
   hubs={hubs.map((hub) => ({
     label: hub.label,
     href: `/topic/${hub.slug}/`,
     count: hub.organizationCount,
-    detail: `${hub.totalProjects.toLocaleString()} project records`,
+    detail: 'organization name records',
   }))}
   hubLabel="Topics"
-  faqs={faqs}
+  faqs={[
+    {
+      question: 'Where do these labels come from?',
+      answer:
+        'Technology, topic, and category labels come from Google’s organization records. Only whitespace and case variants are combined.',
+    },
+    {
+      question: 'Which labels have their own page?',
+      answer:
+        'Technology and topic pages require at least three organization name records. Every category has its own page.',
+    },
+    {
+      question: 'Are these verified unique organizations?',
+      answer:
+        'Different historical names are kept separate until their identities can be verified. A shared website does not automatically merge names.',
+    },
+  ]}
   relatedLinks={[
-    { label: 'Technologies', href: '/technologies/' },
-    { label: 'Categories', href: '/categories/' },
     { label: 'Program years', href: '/years/' },
+    { label: 'All organizations', href: '/' },
+    { label: 'About the data', href: '/about/' },
   ]}
 />

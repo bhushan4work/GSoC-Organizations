@@ -20,16 +20,42 @@ type Props = {
   onClose?: () => void;
 };
 
-const DEFAULT_OPTIONS_DISPLAYED = 6;
-
 function toggle<T>(values: T[], value: T): T[] {
   return values.includes(value)
     ? values.filter((item) => item !== value)
     : [...values, value];
 }
 
+const filterIcons = {
+  filters: <path d="M3 4h18l-7 8v7l-4 2v-9L3 4Z" />,
+  quick: <path d="m13 2-10 12h9l-1 8 10-12h-9l1-8Z" />,
+  year: (
+    <>
+      <rect x="4" y="5" width="16" height="16" rx="2" />
+      <path d="M8 3v4m8-4v4M4 11h16" />
+    </>
+  ),
+  categories: <path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" />,
+  technologies: <path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16" />,
+  topics: <path d="M10 3 8 21M16 3l-2 18M4 9h17M3 15h17" />,
+};
+
+function FilterIcon({ name }: { name: keyof typeof filterIcons }) {
+  return (
+    <svg
+      className="filter-section-icon"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {filterIcons[name]}
+    </svg>
+  );
+}
+
 function FilterGroup({
   title,
+  icon,
   values,
   options,
   onToggle,
@@ -37,38 +63,33 @@ function FilterGroup({
   sortBy = 'frequency',
 }: {
   title: string;
+  icon: keyof typeof filterIcons;
   values: string[];
   options: Option[];
   onToggle: (value: string) => void;
   onReset: () => void;
   sortBy?: OptionSort;
 }) {
-  const [expanded, setExpanded] = useState(false);
   const [query, setQuery] = useState('');
+  const [expanded, setExpanded] = useState(false);
   const headingId = `filter-${title.replaceAll(' ', '-').toLowerCase()}`;
 
-  const normalizedQuery = query.trim().toLocaleLowerCase();
   const matchingOptions = useMemo(
     () => filterAndSortOptions(options, query, sortBy),
     [options, query, sortBy],
   );
-  const collapsedLimit = Math.max(DEFAULT_OPTIONS_DISPLAYED, values.length);
-  const collapsedOptions = matchingOptions.slice(0, collapsedLimit);
-  const selectedCollapsedOptions = matchingOptions.filter(
-    (option) =>
-      values.includes(option.value) &&
-      !collapsedOptions.some((visible) => visible.value === option.value),
-  );
-  const shownOptions =
-    expanded || normalizedQuery
+  const visibleOptions =
+    expanded || query.trim()
       ? matchingOptions
-      : [...collapsedOptions, ...selectedCollapsedOptions];
-  const canExpand = !normalizedQuery && matchingOptions.length > collapsedLimit;
+      : matchingOptions.filter(
+          (option, index) => index < 32 || values.includes(option.value),
+        );
 
   return (
     <section className="filter-group" aria-labelledby={headingId}>
       <div className="filter-heading">
         <h3 id={headingId}>
+          <FilterIcon name={icon} />
           {title}
           {values.length > 0 && (
             <span className="filter-selected-count">{values.length}</span>
@@ -81,7 +102,7 @@ function FilterGroup({
         )}
       </div>
 
-      {options.length > DEFAULT_OPTIONS_DISPLAYED && (
+      {options.length > 0 && (
         <label className="filter-option-search">
           <span className="sr-only">Search {title.toLowerCase()}</span>
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -97,7 +118,7 @@ function FilterGroup({
       )}
 
       <div className="filter-options">
-        {shownOptions.map((option) => (
+        {visibleOptions.map((option) => (
           <label className="check-row" key={option.value}>
             <input
               type="checkbox"
@@ -109,20 +130,18 @@ function FilterGroup({
             <small>{option.count.toLocaleString()}</small>
           </label>
         ))}
-        {!shownOptions.length && (
+        {!matchingOptions.length && (
           <p className="filter-no-results">No matching options</p>
         )}
       </div>
-
-      {(canExpand || expanded) && !normalizedQuery && (
+      {!query.trim() && matchingOptions.length > 32 && (
         <button
           className="show-options-button"
           type="button"
+          aria-expanded={expanded}
           onClick={() => setExpanded((value) => !value)}
         >
-          {expanded
-            ? 'Show fewer'
-            : `View all ${options.length.toLocaleString()}`}
+          {expanded ? 'Show fewer' : `Show all ${matchingOptions.length}`}
         </button>
       )}
     </section>
@@ -155,7 +174,10 @@ export default function FilterSidebar({
   return (
     <div className="filters-panel">
       <div className="filter-panel-title">
-        <h2>Filters</h2>
+        <h2>
+          <FilterIcon name="filters" />
+          Filters
+        </h2>
         <div className="filter-panel-actions">
           {selectedFilterCount > 0 && (
             <button
@@ -183,7 +205,10 @@ export default function FilterSidebar({
 
       <section className="filter-group" aria-labelledby="filter-quick">
         <div className="filter-heading">
-          <h3 id="filter-quick">Quick filter</h3>
+          <h3 id="filter-quick">
+            <FilterIcon name="quick" />
+            Quick filter
+          </h3>
           {state.firstTime && (
             <button
               className="text-button"
@@ -197,11 +222,11 @@ export default function FilterSidebar({
         <label className="check-row">
           <input
             type="checkbox"
-            aria-label={`New to GSoC in ${options.latestYear}`}
+            aria-label={`First listed in ${options.latestYear}`}
             checked={state.firstTime}
             onChange={() => onChange({ ...state, firstTime: !state.firstTime })}
           />
-          <span>New to GSoC in {options.latestYear}</span>
+          <span>First listed in {options.latestYear}</span>
           <small>{options.firstTimeCount.toLocaleString()}</small>
         </label>
       </section>
@@ -209,6 +234,7 @@ export default function FilterSidebar({
       <section className="filter-group" aria-labelledby="filter-year">
         <div className="filter-heading">
           <h3 id="filter-year">
+            <FilterIcon name="year" />
             Participation year
             {state.years.length > 0 && (
               <span className="filter-selected-count">
@@ -226,7 +252,6 @@ export default function FilterSidebar({
             </button>
           )}
         </div>
-        <p className="filter-group-help">Must match every selected year.</p>
         <div className="filter-options compact-options">
           {options.years.map((option) => (
             <label className="check-row" key={option.value}>
@@ -250,6 +275,7 @@ export default function FilterSidebar({
 
       <FilterGroup
         title="Categories"
+        icon="categories"
         values={state.categories}
         options={options.categories}
         sortBy="name"
@@ -260,6 +286,7 @@ export default function FilterSidebar({
       />
       <FilterGroup
         title="Technologies"
+        icon="technologies"
         values={state.technologies}
         options={options.technologies}
         onToggle={(value) =>
@@ -272,6 +299,7 @@ export default function FilterSidebar({
       />
       <FilterGroup
         title="Topics"
+        icon="topics"
         values={state.topics}
         options={options.topics}
         onToggle={(value) =>

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 
 const entries = JSON.parse(
-  fs.readFileSync('api/repository-links.json', 'utf8'),
+  fs.readFileSync('data/curated-repositories.json', 'utf8'),
 );
 const errors = [];
 const seen = new Map();
