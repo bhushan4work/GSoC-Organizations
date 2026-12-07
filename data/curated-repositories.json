@@ -223,6 +223,19 @@
     "organizationProfile": "https://github.com/reactos",
     "source": "manual"
   },
+  "Robolectric": {
+    "repositories": [
+      {
+        "label": "Robolectric source repository",
+        "url": "https://github.com/robolectric/robolectric",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-06"
+      }
+    ],
+    "organizationProfile": "https://github.com/robolectric",
+    "source": "manual"
+  },
   "Scilab": {
     "repositories": [
       {
@@ -339,6 +352,19 @@
       }
     ],
     "organizationProfile": "https://github.com/ceph",
+    "source": "manual"
+  },
+  "CVAT": {
+    "repositories": [
+      {
+        "label": "CVAT source repository",
+        "url": "https://github.com/cvat-ai/cvat",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-06"
+      }
+    ],
+    "organizationProfile": "https://github.com/cvat-ai",
     "source": "manual"
   },
   "DBpedia": {
@@ -1600,6 +1626,19 @@
       }
     ],
     "organizationProfile": "https://github.com/coreboot",
+    "source": "manual"
+  },
+  "Kotlin Foundation": {
+    "repositories": [
+      {
+        "label": "Kotlin source repository",
+        "url": "https://github.com/JetBrains/kotlin",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-07"
+      }
+    ],
+    "organizationProfile": "https://github.com/JetBrains",
     "source": "manual"
   }
 }
