@@ -654,14 +654,14 @@
   "coreboot": {
     "repositories": [
       {
-        "label": "coreboot Gerrit repository",
-        "url": "https://review.coreboot.org/coreboot",
-        "host": "Self-hosted Git",
+        "label": "coreboot source repository (read-only mirror)",
+        "url": "https://github.com/coreboot/coreboot",
+        "host": "GitHub",
         "verified": true,
-        "lastChecked": "2026-11-19"
+        "lastChecked": "2026-12-07"
       }
     ],
-    "organizationProfile": "https://review.coreboot.org/coreboot",
+    "organizationProfile": "https://github.com/coreboot",
     "source": "manual"
   },
   "preCICE": {
