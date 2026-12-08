@@ -5293,5 +5293,18 @@
     ],
     "organizationProfile": "https://github.com/xi-editor",
     "source": "manual"
+  },
+  "BioJS": {
+    "repositories": [
+      {
+        "label": "BioJS core components library",
+        "url": "https://github.com/biojs/biojs",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-08"
+      }
+    ],
+    "organizationProfile": "https://github.com/biojs",
+    "source": "manual"
   }
 }
