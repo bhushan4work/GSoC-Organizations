@@ -92,20 +92,26 @@ profiles only after primary-source evidence establishes continuity. It records
 exact member names, the retained canonical name, evidence URLs, reason and review
 date. The original archive is unchanged. Annual names, projects, attribution and
 source URLs remain available; overlapping participation years are rejected.
-Currently one review joins five 52°North name groups into one profile (645 source
-groups become 641 profiles). See [URL continuity](./profile-url-migrations.md).
+The [review log](./organization-identity-review.md) records the independently
+verified consolidations and current profile count. See
+[URL continuity](./profile-url-migrations.md) for redirects and bookmark migration.
 The “Names first seen” filter describes exact names within 2016-onward
 coverage; it does not assert first-ever participation.
 
 Technology and topic labels receive whitespace/case deduplication only. There
 are no inherited synonym/expansion tables, inferred technologies, or guesses
 for missing historical project tags/status. Categories remain source arrays.
-Top-level organization metadata comes from its latest exact-name participation;
-older source labels/metadata remain in its annual records.
+Top-level organization metadata comes from its latest exact-name participation.
+After a reviewed consolidation, the canonical profile supplies its description,
+website, logo and primary category. Explicit technology, topic and category
+labels from reviewed members are combined without synonym expansion. Older
+source labels/metadata remain in the source archive.
 
 The retained manual repository records are matched by exact normalized name.
 Matches and unmatched entries are reported, and the curated input is hashed.
-Matching an entry does not independently reverify its destination.
+Matching an entry does not independently reverify its destination. After an
+explicit identity review, a verified member record can supply a missing canonical
+repository; the original verification flags and dates are preserved.
 
 ## How to assess the result
 

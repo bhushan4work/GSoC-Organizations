@@ -162,6 +162,88 @@ describe('runtime archive integration', () => {
     );
   });
 
+  it('retains explicit historical labels when a reviewed profile is consolidated', () => {
+    const old = group('Old name', ['C', 'C++']);
+    old.participations[0].year = 2020;
+    old.categories = ['Education'];
+    old.topics = ['Legacy topic'];
+    const current = group('Current name', ['Python', 'C++']);
+    current.categories = ['Science'];
+    const review = {
+      canonicalName: 'Current name',
+      members: ['Old name', 'Current name'],
+      evidenceUrls: ['https://example.org/rename'],
+      reason: 'Official rename announcement',
+      lastChecked: '2026-12-08',
+    };
+    const [merged] = buildRuntime([old, current], {}, {}, {}, [review]);
+    expect(merged.technologies).toEqual(['Python', 'C++', 'C']);
+    expect(merged.categories).toEqual(['Science', 'Education']);
+    expect(merged.category).toBe('Science');
+    expect(merged.topics).toEqual(['Data', 'Legacy topic']);
+    expect(old.technologies).toEqual(['C', 'C++']);
+  });
+
+  it('retains verified old-name curation after a merge and prefers the current destination', () => {
+    const old = group('Old name');
+    old.participations[0].year = 2020;
+    const current = group('Current name');
+    const review = {
+      canonicalName: 'Current name',
+      members: ['Old name', 'Current name'],
+      evidenceUrls: ['https://example.org/rename'],
+      reason: 'Official rename announcement',
+      lastChecked: '2026-12-07',
+    };
+    const oldEntry = {
+      repositories: [{ url: 'https://github.com/example/old', verified: true }],
+      source: 'manual',
+    };
+    const curated = { 'Old name': oldEntry };
+    expect(
+      buildRuntime([old, current], curated, {}, {}, [review])[0].repository,
+    ).toEqual(oldEntry);
+    const currentEntry = {
+      repositories: [
+        { url: 'https://github.com/example/current', verified: true },
+      ],
+      source: 'manual',
+    };
+    expect(
+      buildRuntime(
+        [old, current],
+        { ...curated, 'Current name': currentEntry },
+        {},
+        {},
+        [review],
+      )[0].repository,
+    ).toEqual({
+      ...currentEntry,
+      repositories: [...currentEntry.repositories, ...oldEntry.repositories],
+    });
+    expect(
+      buildRuntime(
+        [old, current],
+        { 'Old name': oldEntry, 'Current name': oldEntry },
+        {},
+        {},
+        [review],
+      )[0].repository.repositories,
+    ).toHaveLength(1);
+    const unverified = {
+      repositories: [
+        { url: 'https://github.com/example/guess', verified: false },
+      ],
+      source: 'derived',
+    };
+    expect(
+      buildRuntime([old, current], { 'Old name': unverified }, {}, {}, [
+        review,
+      ])[0].repository,
+    ).toEqual({ repositories: [], source: 'search' });
+    expect(curated['Old name']).toEqual(oldEntry);
+  });
+
   it('adds reviewed contribution guides and rejects unknown names or unsafe links', () => {
     const guide = {
       url: 'https://example.org/contributing',

@@ -8,10 +8,10 @@
   },
   {
     "from": "/org/center-for-research-in-open-source-software-cross/",
-    "to": "/org/center-for-research-in-open-source-software-cross-at-uc-santa-cruz/",
-    "organizationName": "Center for Research In Open Source Software (CROSS) at UC Santa Cruz",
+    "to": "/org/center-for-research-in-open-source-software-uc-santa-cruz/",
+    "organizationName": "Center for Research in Open Source Software, UC Santa Cruz",
     "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2018/organizations/6272574585569280/",
-    "lastChecked": "2026-12-05"
+    "lastChecked": "2026-12-08"
   },
   {
     "from": "/org/joomla/",
@@ -50,10 +50,10 @@
   },
   {
     "from": "/org/tardis-sn/",
-    "to": "/org/tardis-sn-c0f531d6e6/",
-    "organizationName": "TARDIS SN",
+    "to": "/org/tardis-rt-collaboration/",
+    "organizationName": "TARDIS RT Collaboration",
     "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2021/organizations/4742904236474368/",
-    "lastChecked": "2026-12-05"
+    "lastChecked": "2026-12-08"
   },
   {
     "from": "/org/52-north-gmbh-cba9bedacd/",
@@ -82,5 +82,768 @@
     "organizationName": "52°North Spatial Information Research GmbH",
     "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2019/organizations/6331236958601216/",
     "lastChecked": "2026-12-07"
+  },
+  {
+    "from": "/org/aboutcode-org/",
+    "to": "/org/aboutcode/",
+    "organizationName": "AboutCode",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2020/organizations/6689005560659968/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/academy-software-foundation-aswf/",
+    "to": "/org/academy-software-foundation/",
+    "organizationName": "Academy Software Foundation",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2020/organizations/6043464124334080/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/afl/",
+    "to": "/org/aflplusplus/",
+    "organizationName": "AFLplusplus",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2020/organizations/6438212253253632/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/aossie-australian-open-source-software-innovation-and-education/",
+    "to": "/org/aossie/",
+    "organizationName": "AOSSIE",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2019/organizations/4551437139312640/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/aossie-the-australian-national-university-s-open-source-software-innovation-and-education/",
+    "to": "/org/aossie/",
+    "organizationName": "AOSSIE",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2016/organizations/5127141637226496/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/the-apache-software-foundation/",
+    "to": "/org/apache-software-foundation/",
+    "organizationName": "Apache Software Foundation",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2021/organizations/5149287498907648/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/apertus-association-c79f45dcf1/",
+    "to": "/org/apertus-association-7aa098b7b0/",
+    "organizationName": "Apertus Association",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2021/organizations/5659873647263744/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/appleseedhq/",
+    "to": "/org/appleseed/",
+    "organizationName": "appleseed",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2019/organizations/5485316792647680/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/ardupilot-org/",
+    "to": "/org/ardupilot/",
+    "organizationName": "ArduPilot",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2019/organizations/6052415684476928/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/beagleboard-org-foundation/",
+    "to": "/org/beagleboard-org/",
+    "organizationName": "BeagleBoard.org",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2021/organizations/5067823478472704/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/berkman-klein-center-for-internet-society-at-harvard-university/",
+    "to": "/org/berkman-klein-center-for-internet-and-society/",
+    "organizationName": "Berkman Klein Center for Internet and Society",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2018/organizations/5751016104394752/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/berkman-klein-center-for-internet-and-society-at-harvard-university/",
+    "to": "/org/berkman-klein-center-for-internet-and-society/",
+    "organizationName": "Berkman Klein Center for Internet and Society",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2017/organizations/5825274612547584/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/berkman-center-for-internet-and-society/",
+    "to": "/org/berkman-klein-center-for-internet-and-society/",
+    "organizationName": "Berkman Klein Center for Internet and Society",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2016/organizations/6488734048452608/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/boost-c/",
+    "to": "/org/boost-c-libraries/",
+    "organizationName": "Boost C++ Libraries",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2020/organizations/6585514028695552/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/catrobat/",
+    "to": "/org/international-catrobat-association/",
+    "organizationName": "International Catrobat Association",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2020/organizations/5707287336845312/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/center-for-research-in-open-source-software-cross-at-uc-santa-cruz/",
+    "to": "/org/center-for-research-in-open-source-software-uc-santa-cruz/",
+    "organizationName": "Center for Research in Open Source Software, UC Santa Cruz",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2018/organizations/6272574585569280/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/center-for-research-in-open-source-software-at-uc-santa-cruz/",
+    "to": "/org/center-for-research-in-open-source-software-uc-santa-cruz/",
+    "organizationName": "Center for Research in Open Source Software, UC Santa Cruz",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2019/organizations/5907529257713664/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/the-cgal-project/",
+    "to": "/org/cgal-project/",
+    "organizationName": "CGAL Project",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2017/organizations/6565611412914176/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/chaoss-project/",
+    "to": "/org/chaoss/",
+    "organizationName": "CHAOSS",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2021/organizations/5959947107434496/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/chaoss-community-health-analytics-open-source-software/",
+    "to": "/org/chaoss/",
+    "organizationName": "CHAOSS",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2018/organizations/5116840829255680/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/civicrm/",
+    "to": "/org/civicrm-llc/",
+    "organizationName": "CiviCRM LLC",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2020/organizations/4923749205278720/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/cloud-native-computing-foundation-cncf/",
+    "to": "/org/cncf/",
+    "organizationName": "CNCF",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2020/organizations/5861737481371648/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/criu-checkpoint-restore-in-user-space/",
+    "to": "/org/criu/",
+    "organizationName": "CRIU",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2019/organizations/6267159469096960/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/d-foundation/",
+    "to": "/org/d-language-foundation/",
+    "organizationName": "D Language Foundation",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2016/organizations/4688223091556352/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/d-programming-language/",
+    "to": "/org/d-language-foundation/",
+    "organizationName": "D Language Foundation",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2019/organizations/6223494952517632/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/debian-project/",
+    "to": "/org/debian/",
+    "organizationName": "Debian",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2018/organizations/6481377977434112/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/department-of-biomedical-informatics-bmi-emory-university-school-of-medicine/",
+    "to": "/org/department-of-biomedical-informatics-emory-university/",
+    "organizationName": "Department of Biomedical Informatics, Emory University",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2021/organizations/6515383720214528/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/biomedical-informatics-emory-university/",
+    "to": "/org/department-of-biomedical-informatics-emory-university/",
+    "organizationName": "Department of Biomedical Informatics, Emory University",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2019/organizations/4661625682919424/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/digital-impact-alliance/",
+    "to": "/org/digital-impact-alliance-dial-at-un-foundation/",
+    "organizationName": "Digital Impact Alliance (DIAL) at UN Foundation",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2019/organizations/6180395375132672/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/drupal/",
+    "to": "/org/drupal-association/",
+    "organizationName": "Drupal Association",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2020/organizations/5836893377265664/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/earth-science-information-partners-esip/",
+    "to": "/org/earth-science-information-partners/",
+    "organizationName": "Earth Science Information Partners",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2018/organizations/4862665201549312/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/the-eclipse-foundation/",
+    "to": "/org/eclipse-foundation/",
+    "organizationName": "Eclipse Foundation",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2019/organizations/4793126693109760/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/vert-x/",
+    "to": "/org/eclipse-vert-x/",
+    "organizationName": "Eclipse Vert.x",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2016/organizations/5126842331693056/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/fosdem-vzw/",
+    "to": "/org/fosdem/",
+    "organizationName": "FOSDEM",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2016/organizations/4603925500002304/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/fossology-project/",
+    "to": "/org/fossology/",
+    "organizationName": "FOSSology",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2019/organizations/4832912116023296/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/freebsd/",
+    "to": "/org/the-freebsd-project/",
+    "organizationName": "The FreeBSD Project",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2019/organizations/6504969929228288/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/freebsd-project/",
+    "to": "/org/the-freebsd-project/",
+    "organizationName": "The FreeBSD Project",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2021/organizations/5255426173566976/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/the-freetype-project/",
+    "to": "/org/freetype/",
+    "organizationName": "FreeType",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2017/organizations/4699374705704960/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/gambit-software-tools-for-game-theory/",
+    "to": "/org/gambit-the-package-for-computation-in-game-theory/",
+    "organizationName": "Gambit: The package for computation in game theory",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2016/organizations/6393779032424448/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/gfoss-open-technologies-alliance/",
+    "to": "/org/open-technologies-alliance-gfoss/",
+    "organizationName": "Open Technologies Alliance - GFOSS",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2018/organizations/5472477677355008/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/gfoss-open-technology-alliance/",
+    "to": "/org/open-technologies-alliance-gfoss/",
+    "organizationName": "Open Technologies Alliance - GFOSS",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2021/organizations/5185060013080576/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/open-technologies-aliance-gfoss/",
+    "to": "/org/open-technologies-alliance-gfoss/",
+    "organizationName": "Open Technologies Alliance - GFOSS",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2019/organizations/6491213031538688/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/gnome/",
+    "to": "/org/gnome-foundation/",
+    "organizationName": "GNOME Foundation",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2020/organizations/4988908019908608/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/gnu-compiler-collection/",
+    "to": "/org/gnu-compiler-collection-gcc/",
+    "organizationName": "GNU Compiler Collection (GCC)",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2019/organizations/4808868352229376/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/the-gnu-project/",
+    "to": "/org/gnu-project/",
+    "organizationName": "GNU Project",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2020/organizations/5461276207087616/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/international-neuroinformatics-coordinating-facility/",
+    "to": "/org/incf/",
+    "organizationName": "INCF",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2016/organizations/6563422992859136/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/integrated-ocean-observing-system-ioos/",
+    "to": "/org/ioos/",
+    "organizationName": "IOOS",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2021/organizations/5159672092295168/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/jabref/",
+    "to": "/org/jabref-e-v/",
+    "organizationName": "JabRef e.V.",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2019/organizations/5195087733063680/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/java-pathfinder/",
+    "to": "/org/the-jpf-team/",
+    "organizationName": "The JPF team",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2021/organizations/5712237452328960/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/java-pathfinder-team/",
+    "to": "/org/the-jpf-team/",
+    "organizationName": "The JPF team",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2016/organizations/4723150839349248/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/the-java-pathfinder-team/",
+    "to": "/org/the-jpf-team/",
+    "organizationName": "The JPF team",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2020/organizations/4643042893496320/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/jderobot-universidad-rey-juan-carlos/",
+    "to": "/org/jderobot/",
+    "organizationName": "JdeRobot",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2021/organizations/5743038910955520/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/jenkins-project/",
+    "to": "/org/jenkins/",
+    "organizationName": "Jenkins",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2020/organizations/5087283272744960/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/joomla-23d546df55/",
+    "to": "/org/joomla-7ec7137644/",
+    "organizationName": "Joomla!",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2019/organizations/6743345328553984/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/jsk-robotics-laboratory/",
+    "to": "/org/jsk-robotics-laboratory-the-university-of-tokyo/",
+    "organizationName": "JSK Robotics Laboratory / The University of Tokyo",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2017/organizations/6380010977886208/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/kde/",
+    "to": "/org/kde-community/",
+    "organizationName": "KDE Community",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2017/organizations/5586250824155136/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/kodi-foundation/",
+    "to": "/org/kodi/",
+    "organizationName": "Kodi",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2020/organizations/6555254004383744/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/xbmc-foundation/",
+    "to": "/org/kodi/",
+    "organizationName": "Kodi",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2018/organizations/5991099608858624/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/kolibrios/",
+    "to": "/org/kolibrios-project-team/",
+    "organizationName": "KolibriOS Project Team",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2016/organizations/5678701068943360/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/the-llvm-compiler-infrastructure/",
+    "to": "/org/llvm-compiler-infrastructure/",
+    "organizationName": "LLVM Compiler Infrastructure",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2021/organizations/5738954464165888/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/machine-learning-for-science-ml4sci-umbrella-organization/",
+    "to": "/org/machine-learning-for-science-ml4sci/",
+    "organizationName": "Machine Learning for Science (ML4SCI)",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2021/organizations/5101210708738048/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/the-macports-project/",
+    "to": "/org/macports/",
+    "organizationName": "MacPorts",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2018/organizations/4867664006610944/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/mariadb-foundation/",
+    "to": "/org/mariadb/",
+    "organizationName": "MariaDB",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2021/organizations/6249801833775104/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/matrix/",
+    "to": "/org/matrix-org/",
+    "organizationName": "Matrix.org",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2020/organizations/6400769936326656/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/mbdyn-multibody-dynamics/",
+    "to": "/org/mbdyn/",
+    "organizationName": "MBDyn",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2019/organizations/6496732601384960/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/mbdyn-department-of-aerospace-science-and-technology-at-politecnico-di-milano/",
+    "to": "/org/mbdyn/",
+    "organizationName": "MBDyn",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2016/organizations/6241651022364672/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/metabrainz-foundation/",
+    "to": "/org/metabrainz-foundation-inc-89025f997f/",
+    "organizationName": "MetaBrainz Foundation Inc",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2016/organizations/4969202133762048/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/metabrainz-foundation-inc-ce647e4779/",
+    "to": "/org/metabrainz-foundation-inc-89025f997f/",
+    "organizationName": "MetaBrainz Foundation Inc",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2020/organizations/5387896221073408/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/mifos-initiative/",
+    "to": "/org/the-mifos-initiative/",
+    "organizationName": "The Mifos Initiative",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2017/organizations/5486404108812288/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/mixxx-dj-software/",
+    "to": "/org/mixxx/",
+    "organizationName": "Mixxx",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2018/organizations/5431834603159552/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/mlpack-a-scalable-c-machine-learning-library/",
+    "to": "/org/mlpack/",
+    "organizationName": "mlpack",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2016/organizations/5115751115522048/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/movingblocks/",
+    "to": "/org/the-terasology-foundation/",
+    "organizationName": "The Terasology Foundation",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2018/organizations/4941292362530816/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/omegaup-com/",
+    "to": "/org/omegaup/",
+    "organizationName": "omegaUp",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2018/organizations/6067192269373440/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/open-astronomy/",
+    "to": "/org/openastronomy/",
+    "organizationName": "OpenAstronomy",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2019/organizations/5152196847468544/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/open-bioinformatics-foundation/",
+    "to": "/org/open-bioinformatics-foundation-obf/",
+    "organizationName": "Open Bioinformatics Foundation (OBF)",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2021/organizations/6326136019091456/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/open-source-robotics-foundation/",
+    "to": "/org/open-robotics/",
+    "organizationName": "Open Robotics",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2020/organizations/5551857973329920/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/osgeo/",
+    "to": "/org/osgeo-open-source-geospatial-foundation-cf32d44349/",
+    "organizationName": "OSGeo (Open Source Geospatial Foundation)",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2020/organizations/5355444958134272/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/osgeo-open-source-geospatial-foundation-a1bda06c15/",
+    "to": "/org/osgeo-open-source-geospatial-foundation-cf32d44349/",
+    "organizationName": "OSGeo (Open Source Geospatial Foundation)",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2021/organizations/5115040503431168/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/osgeo-the-open-source-geospatial-foundation/",
+    "to": "/org/osgeo-open-source-geospatial-foundation-cf32d44349/",
+    "organizationName": "OSGeo (Open Source Geospatial Foundation)",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2016/organizations/6434461499523072/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/plone/",
+    "to": "/org/plone-foundation/",
+    "organizationName": "Plone Foundation",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2018/organizations/5782644243562496/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/the-processing-foundation/",
+    "to": "/org/processing-foundation/",
+    "organizationName": "Processing Foundation",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2019/organizations/5422734538964992/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/the-r-project-for-statistical-computing/",
+    "to": "/org/r-project-for-statistical-computing/",
+    "organizationName": "R project for statistical computing",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2021/organizations/6564346347388928/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/reactos/",
+    "to": "/org/reactos-foundation/",
+    "organizationName": "ReactOS Foundation",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2021/organizations/5679527786708992/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/sage-mathematical-software-system/",
+    "to": "/org/sagemath/",
+    "organizationName": "SageMath",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2018/organizations/5677303661068288/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/score-lab-sustainable-computing-research-lab/",
+    "to": "/org/score-lab/",
+    "organizationName": "SCoRe Lab",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2019/organizations/4922378566500352/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/sustainable-computing-research-group-score-e47bed9cef/",
+    "to": "/org/score-lab/",
+    "organizationName": "SCoRe Lab",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2017/organizations/4984473024200704/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/sustainable-computing-research-group-score-d1df74853b/",
+    "to": "/org/score-lab/",
+    "organizationName": "SCoRe Lab",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2018/organizations/5745237494333440/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/shogun-ml/",
+    "to": "/org/shogun/",
+    "organizationName": "Shogun",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2019/organizations/5700571963588608/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/shogun-machine-learning-toolbox/",
+    "to": "/org/shogun/",
+    "organizationName": "Shogun",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2017/organizations/4704476053110784/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/software-product-data-exchange-spdx/",
+    "to": "/org/spdx/",
+    "organizationName": "SPDX",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2017/organizations/6300304437936128/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/spdx-software-product-data-exchange/",
+    "to": "/org/spdx/",
+    "organizationName": "SPDX",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2019/organizations/6051311592669184/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/the-ste-ar-group/",
+    "to": "/org/ste-ar-group/",
+    "organizationName": "Ste||ar group",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2016/organizations/6112304055713792/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/stony-brook-university-biomedical-informatics-5fb397de44/",
+    "to": "/org/stony-brook-university-biomedical-informatics-5d4f3a45c1/",
+    "organizationName": "Stony Brook University Biomedical Informatics",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2017/organizations/6367868836904960/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/tardis-sn-c0f531d6e6/",
+    "to": "/org/tardis-rt-collaboration/",
+    "organizationName": "TARDIS RT Collaboration",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2021/organizations/4742904236474368/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/tardis-sn-031cbe4ada/",
+    "to": "/org/tardis-rt-collaboration/",
+    "organizationName": "TARDIS RT Collaboration",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2020/organizations/6024226160508928/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/the-syslog-ng-project-57a2a091c4/",
+    "to": "/org/syslog-ng/",
+    "organizationName": "syslog-ng",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2016/organizations/4906518294036480/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/the-syslog-ng-project-f117759b4d/",
+    "to": "/org/syslog-ng/",
+    "organizationName": "syslog-ng",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2018/organizations/5651276360581120/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/tor/",
+    "to": "/org/the-tor-project/",
+    "organizationName": "The Tor Project",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2017/organizations/5273949793419264/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/the-vega-visualization-tools-by-the-uw-interactive-data-lab/",
+    "to": "/org/the-vega-project-at-the-university-of-washington/",
+    "organizationName": "The Vega Project at the University of Washington",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2018/organizations/4645580374540288/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/timvideos/",
+    "to": "/org/timvideos-us/",
+    "organizationName": "TimVideos.us",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2017/organizations/6543856732471296/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/xmpp-standards-foundation-xsf/",
+    "to": "/org/xmpp-standards-foundation/",
+    "organizationName": "XMPP Standards Foundation",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2019/organizations/5008573141090304/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/xpra-org/",
+    "to": "/org/xpra/",
+    "organizationName": "xpra",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2018/organizations/5969765231230976/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/ceph-foundation/",
+    "to": "/org/ceph/",
+    "organizationName": "Ceph",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2020/organizations/6273779027673088/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/systers-an-anita-borg-institute-community/",
+    "to": "/org/systers-community/",
+    "organizationName": "Systers Community",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2017/organizations/5429781541683200/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/the-apertium-project/",
+    "to": "/org/apertium/",
+    "organizationName": "Apertium",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2016/organizations/5377487227846656/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/gnu-mailman-project/",
+    "to": "/org/gnu-mailman/",
+    "organizationName": "GNU Mailman",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2021/organizations/5211080233582592/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/global-alliance-for-genomics-health/",
+    "to": "/org/global-alliance-for-genomics-and-health/",
+    "organizationName": "Global Alliance for Genomics and Health",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2016/organizations/6536303764045824/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/xi-editor-project/",
+    "to": "/org/xi-editor/",
+    "organizationName": "Xi Editor",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2018/organizations/6530090020110336/",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/framenet-brasil-at-the-federal-university-of-juiz-de-fora/",
+    "to": "/org/framenet-brasil-ufjf/",
+    "organizationName": "FrameNet Brasil (UFJF)",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2019/organizations/5090343328940032/",
+    "lastChecked": "2026-12-08"
   }
 ]

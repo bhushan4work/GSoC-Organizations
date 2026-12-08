@@ -26,8 +26,9 @@ export function applyIdentityReviews(organizations, reviews = []) {
     )
       throw new Error(`Invalid identity review: ${review.canonicalName}`);
     const canonical = records.get(canonicalKey);
-    const participations = members
-      .flatMap((key) => records.get(key).participations)
+    const memberRecords = members.map((key) => records.get(key));
+    const participations = memberRecords
+      .flatMap((record) => record.participations)
       .sort((a, b) => b.year - a.year);
     if (
       new Set(participations.map((p) => p.year)).size !== participations.length
@@ -35,8 +36,45 @@ export function applyIdentityReviews(organizations, reviews = []) {
       throw new Error(
         `Identity review has overlapping years: ${review.canonicalName}`,
       );
+    // An old-name contribution remains useful after a reviewed consolidation.
+    // Preserve the current destination when present; otherwise inherit only an
+    // existing manually verified record, without changing its review metadata.
+    const repository = canonical.repository.repositories.length
+      ? canonical.repository
+      : ([...memberRecords]
+          .sort((a, b) => b.latestYear - a.latestYear)
+          .find(
+            (record) =>
+              record.repository.source === 'manual' &&
+              record.repository.repositories.some((entry) => entry.verified),
+          )?.repository ?? canonical.repository);
+    const repositoryUrls = new Set();
+    const repositoryEntries = [
+      ...repository.repositories,
+      ...(repository.source === 'manual'
+        ? memberRecords.flatMap((record) =>
+            record.repository.source === 'manual'
+              ? record.repository.repositories.filter((entry) => entry.verified)
+              : [],
+          )
+        : []),
+    ].filter((entry) => {
+      const key = entry.url.replace(/\/$/, '');
+      if (repositoryUrls.has(key)) return false;
+      repositoryUrls.add(key);
+      return true;
+    });
+    const labels = (field) => [
+      ...new Set(
+        [canonical, ...memberRecords].flatMap((record) => record[field] ?? []),
+      ),
+    ];
     replacements.set(canonicalKey, {
       ...canonical,
+      repository: { ...repository, repositories: repositoryEntries },
+      technologies: labels('technologies'),
+      topics: labels('topics'),
+      categories: labels('categories'),
       historicalNames: members.map((key) => records.get(key).name),
       identityEvidence: review.evidenceUrls,
       participations,

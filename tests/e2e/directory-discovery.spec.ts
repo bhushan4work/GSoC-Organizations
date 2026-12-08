@@ -144,3 +144,52 @@ test('offers verified language starting points and keeps historical names on the
     "Listed in Google's archive as 52° North GmbH.",
   );
 });
+
+test('finds a reviewed organization by its earlier name and deduplicates its saved profiles', async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    localStorage.setItem(
+      'gsoc-explorer-bookmarks-v1',
+      JSON.stringify(['cloud-native-computing-foundation-cncf', 'cncf']),
+    ),
+  );
+  await page.goto('/shortlist/');
+  await expect(page.getByTestId('explorer')).toHaveAttribute(
+    'data-ready',
+    'true',
+  );
+  await expect(page.locator('.org-card')).toHaveCount(1);
+  await expect(page.locator('.org-card h2 a')).toHaveAttribute(
+    'href',
+    '/org/cncf/',
+  );
+  await page.goto('/');
+  await expect(page.getByTestId('explorer')).toHaveAttribute(
+    'data-ready',
+    'true',
+  );
+  await page
+    .getByRole('searchbox', { name: 'Search organizations' })
+    .fill('Cloud Native Computing Foundation');
+  await expect(page.locator('.org-card')).toHaveCount(1);
+  await expect(page.locator('.org-card h2 a')).toHaveAttribute(
+    'href',
+    '/org/cncf/',
+  );
+  const [profile] = await Promise.all([
+    page.waitForEvent('popup'),
+    page.locator('.org-card h2 a').click(),
+  ]);
+  try {
+    await expect(
+      profile.getByRole('tab', { name: '2020', exact: true }),
+    ).toBeVisible();
+    await profile.getByRole('tab', { name: '2020', exact: true }).click();
+    await expect(profile.getByRole('tabpanel')).toContainText(
+      "Listed in Google's archive as Cloud Native Computing Foundation (CNCF).",
+    );
+  } finally {
+    await profile.close();
+  }
+});

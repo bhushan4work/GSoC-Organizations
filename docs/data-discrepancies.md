@@ -32,7 +32,7 @@ Add independently verified corrections to `data/project-corrections.json`, keyed
 
 ## Names sharing a website (91 groups)
 
-Names remain separate pending manual review. Shared websites can indicate a rename, a parent organization, or unrelated programs hosted together; they do not prove identity. No inherited rename mapping is used.
+This is a source-level candidate list, not a list of profiles still awaiting consolidation. See [the current identity review log](./organization-identity-review.md) before treating a group as unresolved. Shared websites can indicate a rename, a parent organization, or unrelated programs hosted together; they do not prove identity. No inherited rename mapping is used.
 
 ### 1. 52north.org/
 
@@ -509,12 +509,12 @@ Names remain separate pending manual review. Shared websites can indicate a rena
 
 ## Repository coverage
 
-All 41 independently curated repository records are preserved and match exact names. 604 other name groups currently have no verified repository destination. Their repository button is omitted; no search-engine or guessed destination is used. See [the missing repository checklist](./repository-review.csv) for names, years, official websites, and primary-source records. Historical name variants are included; these are not necessarily separate unresolved communities. Existing GitHub issue numbers and claims are unchanged. Older issue instructions naming the retired compiler should now use `data/curated-repositories.json`.
+Repository coverage and the missing-repository checklist below are a publication-time source-name snapshot. Current curations live in [data/curated-repositories.json](../data/curated-repositories.json); reviewed profiles can combine multiple source names, so a missing exact-name record does not imply the canonical profile lacks a repository. Profiles with no verified destination omit the repository button; no search-engine or guessed destination is used. See [the missing repository checklist](./repository-review.csv) for names, years, official websites, and primary-source records. Historical name variants are included; these are not necessarily separate unresolved communities. Existing GitHub issue numbers and claims are unchanged. Older issue instructions naming the retired compiler should now use `data/curated-repositories.json`.
 
 ## Other limitations
 
 - Historical project status and project-level tags are often absent. No successful/failed status or technology is guessed.
 - A participation with no public projects is shown as having no public project records; it is not described as a failed program.
 - “Names first seen” means first seen under that name within 2016 onward coverage, not confirmed first participation in GSoC.
-- Latest participation supplies current profile metadata; older labels are retained in the source archive.
-- Repository destinations come from the separately curated file; 41 entries are retained. The identity review does not silently apply them to other names.
+- The canonical profile supplies current descriptive metadata; explicit labels from reviewed members are retained without synonym expansion.
+- Repository destinations come from the separately curated file; 406 input entries are retained. Only an explicit identity review can preserve an existing manually verified member destination on a canonical profile that has none; verification flags and dates are not changed.

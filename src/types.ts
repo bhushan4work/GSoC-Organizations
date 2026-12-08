@@ -60,6 +60,7 @@ export type OrganizationSummary = Pick<
   Organization,
   | 'slug'
   | 'name'
+  | 'historicalNames'
   | 'logo'
   | 'description'
   | 'category'

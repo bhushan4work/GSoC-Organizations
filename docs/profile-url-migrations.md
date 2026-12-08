@@ -33,6 +33,12 @@ to the canonical profile and are excluded from the sitemap. Saved bookmarks map
 to that profile and are deduplicated. The source archive and receipt remain
 unchanged. Other organizations sharing domains are not automatically merged.
 
+The [subsequent review log](./organization-identity-review.md) documents additional
+confirmed identities. Old-name searches resolve to the retained profile, and a
+manually verified repository attached to an earlier name is preserved when the
+canonical profile has no destination. Existing legacy redirects are updated
+directly to the final canonical URL.
+
 To propose another review, supply exact `members`, `canonicalName`, primary
 `evidenceUrls`, a `reason`, and `lastChecked`. Preserve the chosen current slug;
 add redirects for retired profiles. Preparation rejects missing/duplicate members,

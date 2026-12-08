@@ -39,9 +39,9 @@ website. Historical participation does not confirm selection for a future progra
 
 Counts describe the [published source archive](./data/official/publication.json).
 The source has **645 exact-name groups**, not a verified count of distinct
-communities. The directory currently shows **641 profiles** after a documented
-[52°North identity review](./data/organization-identities.json) joined five
-historical names. Other uncertain identities remain separate.
+communities. The directory currently shows **532 profiles** after
+[87 documented identity reviews](./docs/organization-identity-review.md).
+Confirmed historical names share a profile; uncertain identities remain separate.
 
 ## What you can do
 

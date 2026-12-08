@@ -81,6 +81,23 @@ describe('organization filtering', () => {
     ).toEqual(['alpha']);
   });
 
+  it('finds a consolidated profile by its earlier name without adding duplicate results', () => {
+    const renamed = {
+      ...organizations[0],
+      name: 'Current name',
+      historicalNames: ['Earlier community', 'Current name'],
+    };
+    expect(
+      filterOrganizations(
+        [renamed, organizations[1]],
+        filters({ query: 'earlier community' }),
+      ).map((org) => org.slug),
+    ).toEqual(['alpha']);
+    expect(
+      filterOrganizations([renamed], filters({ query: 'current name' })),
+    ).toEqual([renamed]);
+  });
+
   it('ranks name prefixes and avoids broad prose matches for short terms', () => {
     const shortQueryOrganizations: OrganizationSummary[] = [
       {

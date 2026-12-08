@@ -16,5 +16,1086 @@
     ],
     "reason": "The organization's June 2021 announcement explicitly connects its former Initiative name to its current legal name. Its own GSoC history and 2020/2021 project reports corroborate the abbreviated GmbH names in Google's annual records. This is a manually reviewed identity, not a domain-based merge.",
     "lastChecked": "2026-12-07"
+  },
+  {
+    "canonicalName": "AboutCode",
+    "members": ["AboutCode", "AboutCode.org"],
+    "evidenceUrls": [
+      "https://aboutcode.org/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/aboutcode/",
+      "https://summerofcode.withgoogle.com/archive/2020/organizations/6689005560659968/"
+    ],
+    "reason": "The official AboutCode site uses AboutCode as the community name and AboutCode.org as its site title; both archive labels identify the same software-supply-chain projects.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Academy Software Foundation",
+    "members": [
+      "Academy Software Foundation",
+      "Academy Software Foundation (ASWF)"
+    ],
+    "evidenceUrls": [
+      "https://www.aswf.io/about/",
+      "https://summerofcode.withgoogle.com/archive/2022/organizations/academy-software-foundation/",
+      "https://summerofcode.withgoogle.com/archive/2020/organizations/6043464124334080/"
+    ],
+    "reason": "The foundation explicitly expands ASWF as Academy Software Foundation; the parenthesized acronym is an alternate label for the same foundation.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "AFLplusplus",
+    "members": ["afl++", "AFLplusplus"],
+    "evidenceUrls": [
+      "https://github.com/AFLplusplus/AFLplusplus",
+      "https://summerofcode.withgoogle.com/archive/2020/organizations/6438212253253632/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/aflplusplus/"
+    ],
+    "reason": "The official source identifies AFL++ and AFLplusplus together. The archive labels refer to the same fuzzing community, with original annual names retained.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "AOSSIE",
+    "members": [
+      "AOSSIE",
+      "AOSSIE - Australian Open Source Software Innovation and Education",
+      "AOSSIE - The Australian National University's Open-Source Software Innovation and Education"
+    ],
+    "evidenceUrls": [
+      "https://aossie.org/en",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/aossie/",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/4551437139312640/",
+      "https://summerofcode.withgoogle.com/archive/2016/organizations/5127141637226496/"
+    ],
+    "reason": "The official AOSSIE website spells out Australian Open Source Software Innovation and Education and maintains its continuous GSoC history; these labels identify that same community. The university-qualified 2016 label also explicitly names AOSSIE; its own site dates the same community and mentoring history from 2016.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Apache Software Foundation",
+    "members": ["Apache Software Foundation", "The Apache Software Foundation"],
+    "evidenceUrls": [
+      "https://www.apache.org/foundation/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/apache-software-foundation/",
+      "https://summerofcode.withgoogle.com/archive/2021/organizations/5149287498907648/"
+    ],
+    "reason": "The ASF foundation page identifies The Apache Software Foundation; the archive variation only adds or omits the leading article.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Apertus Association",
+    "members": ["Apertus Association", "apertus° Association"],
+    "evidenceUrls": [
+      "https://www.apertus.org/association/",
+      "https://summerofcode.withgoogle.com/archive/2022/organizations/apertus-association/",
+      "https://summerofcode.withgoogle.com/archive/2021/organizations/5659873647263744/"
+    ],
+    "reason": "The association page explicitly calls the apertus degree-symbol brand the Apertus Association and provides one registration number; these are naming variants of that association.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "appleseed",
+    "members": ["appleseed", "appleseedhq"],
+    "evidenceUrls": [
+      "https://appleseedhq.net/",
+      "https://summerofcode.withgoogle.com/archive/2020/organizations/5459614121852928/",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/5485316792647680/"
+    ],
+    "reason": "The official appleseed site identifies the renderer and its appleseedhq source community; both archive names link to that renderer and its project ideas.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "ArduPilot",
+    "members": ["ArduPilot", "Ardupilot.org"],
+    "evidenceUrls": [
+      "https://ardupilot.org/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/ardupilot/",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/6052415684476928/"
+    ],
+    "reason": "The official ArduPilot site identifies the autopilot project; the older archive label adds the site domain suffix to the same name.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "BeagleBoard.org",
+    "members": ["BeagleBoard.org", "BeagleBoard.org Foundation"],
+    "evidenceUrls": [
+      "https://www.beagleboard.org/about",
+      "https://summerofcode.withgoogle.com/archive/2025/organizations/beagleboardorg/",
+      "https://summerofcode.withgoogle.com/archive/2021/organizations/5067823478472704/"
+    ],
+    "reason": "The official mission page identifies the BeagleBoard.org Foundation and its BeagleBoard.org community, including its mentoring programme. These are labels of that same GSoC community.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Berkman Klein Center for Internet and Society",
+    "members": [
+      "Berkman Klein Center for Internet & Society at Harvard University",
+      "Berkman Klein Center for Internet and Society",
+      "Berkman Klein Center for Internet and Society at Harvard University",
+      "Berkman Center for Internet and Society"
+    ],
+    "evidenceUrls": [
+      "https://cyber.harvard.edu/node/92318",
+      "https://hls.harvard.edu/today/berkman-klein-center/",
+      "https://summerofcode.withgoogle.com/archive/2018/organizations/5751016104394752/",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/5781930639884288/",
+      "https://summerofcode.withgoogle.com/archive/2017/organizations/5825274612547584/",
+      "https://summerofcode.withgoogle.com/archive/2016/organizations/6488734048452608/"
+    ],
+    "reason": "Harvard explicitly documents the July 2016 Berkman to Berkman Klein name change. The other labels add the university qualification or spell out the ampersand.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Boost C++ Libraries",
+    "members": ["Boost C++", "Boost C++ Libraries"],
+    "evidenceUrls": [
+      "https://www.boost.org/",
+      "https://summerofcode.withgoogle.com/archive/2020/organizations/6585514028695552/",
+      "https://summerofcode.withgoogle.com/archive/2021/organizations/5123901926932480/"
+    ],
+    "reason": "The official Boost site identifies its collection of C++ libraries; the shorter Boost C++ archive label refers to that same collection and mentoring resource.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "International Catrobat Association",
+    "members": ["Catrobat", "International Catrobat Association"],
+    "evidenceUrls": [
+      "https://catrobat.org/about/",
+      "https://summerofcode.withgoogle.com/archive/2020/organizations/5707287336845312/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/international-catrobat-association/"
+    ],
+    "reason": "Catrobat documents its project and the International Catrobat Association that runs it. The annual records are the same Catrobat mentoring programme, not two independent participant communities.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Center for Research in Open Source Software, UC Santa Cruz",
+    "members": [
+      "Center for Research In Open Source Software (CROSS) at UC Santa Cruz",
+      "Center for Research in Open Source Software at UC Santa Cruz",
+      "Center for Research in Open Source Software, UC Santa Cruz"
+    ],
+    "evidenceUrls": [
+      "https://cross.ucsc.edu/",
+      "https://summerofcode.withgoogle.com/archive/2018/organizations/6272574585569280/",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/5907529257713664/",
+      "https://summerofcode.withgoogle.com/archive/2021/organizations/6311773715562496/"
+    ],
+    "reason": "UCSC explicitly identifies CROSS as the Center for Research in Open Source Software at UC Santa Cruz. These three labels vary punctuation and university qualification; UC OSPO is not included.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "CGAL Project",
+    "members": ["CGAL Project", "The CGAL Project"],
+    "evidenceUrls": [
+      "https://www.cgal.org/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/cgal-project/",
+      "https://summerofcode.withgoogle.com/archive/2017/organizations/6565611412914176/"
+    ],
+    "reason": "The official CGAL page identifies the same Computational Geometry Algorithms Library project; the earlier label only adds the leading article.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "CHAOSS",
+    "members": [
+      "CHAOSS",
+      "CHAOSS Project",
+      "CHAOSS: Community Health Analytics Open Source Software"
+    ],
+    "evidenceUrls": [
+      "https://www.chaoss.community/about-chaoss/",
+      "https://summerofcode.withgoogle.com/archive/2025/organizations/chaoss/",
+      "https://summerofcode.withgoogle.com/archive/2021/organizations/5959947107434496/",
+      "https://summerofcode.withgoogle.com/archive/2018/organizations/5116840829255680/"
+    ],
+    "reason": "CHAOSS identifies itself as the Community Health Analytics Open Source Software project. Its acronym, expanded name, and Project suffix label the same mentoring community.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "CiviCRM LLC",
+    "members": ["CiviCRM", "CiviCRM LLC"],
+    "evidenceUrls": [
+      "https://civicrm.org/about",
+      "https://summerofcode.withgoogle.com/archive/2020/organizations/4923749205278720/",
+      "https://summerofcode.withgoogle.com/archive/2021/organizations/5667013157978112/"
+    ],
+    "reason": "CiviCRM explicitly documents its origins as a limited liability company and its continuing CiviCRM open-source project. These annual mentoring labels describe that single community.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "CNCF",
+    "members": ["Cloud Native Computing Foundation (CNCF)", "CNCF"],
+    "evidenceUrls": [
+      "https://www.cncf.io/",
+      "https://summerofcode.withgoogle.com/archive/2020/organizations/5861737481371648/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/cncf/"
+    ],
+    "reason": "CNCF is the official abbreviation of Cloud Native Computing Foundation. Its full and abbreviated archive labels identify the same foundation.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "CRIU",
+    "members": ["CRIU", "CRIU (Checkpoint/Restore in User-space)"],
+    "evidenceUrls": [
+      "https://github.com/checkpoint-restore/criu",
+      "https://criu.org/index.php?mobileaction=toggle_view_desktop&title=How_to_submit_patches",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/criu/",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/6267159469096960/"
+    ],
+    "reason": "The official CRIU source describes its Linux checkpoint and restore tool; the older archive label expands the CRIU name rather than identifying a separate project.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "D Language Foundation",
+    "members": [
+      "D Foundation",
+      "D Language Foundation",
+      "D Programming Language"
+    ],
+    "evidenceUrls": [
+      "https://dlang.org/foundation/about.html",
+      "https://summerofcode.withgoogle.com/archive/2016/organizations/4688223091556352/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/d-language-foundation/",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/6223494952517632/"
+    ],
+    "reason": "The D foundation page identifies the D Language Foundation as the body advancing the D programming language and running its GSoC participation. These are successive labels of that programme.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Debian",
+    "members": ["Debian", "Debian Project"],
+    "evidenceUrls": [
+      "https://www.debian.org/intro/about",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/debian/",
+      "https://summerofcode.withgoogle.com/archive/2018/organizations/6481377977434112/"
+    ],
+    "reason": "Debian explicitly identifies the Debian Project and the Debian operating system it develops; the annual labels refer to the same Debian community.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Department of Biomedical Informatics, Emory University",
+    "members": [
+      "Department of Biomedical Informatics (BMI), Emory University School of Medicine",
+      "Department of Biomedical Informatics, Emory University",
+      "Biomedical Informatics, Emory University"
+    ],
+    "evidenceUrls": [
+      "https://github.com/NISYSLAB/Emory-BMI-GSoC",
+      "https://github.com/sharmalab/Emory-BMI-GSoC-2019",
+      "https://summerofcode.withgoogle.com/archive/2021/organizations/6515383720214528/",
+      "https://summerofcode.withgoogle.com/archive/2025/organizations/department-of-biomedical-informatics-emory-university/",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/4661625682919424/"
+    ],
+    "reason": "The Emory BMI mentoring resource identifies the Department of Biomedical Informatics at Emory University and its School of Medicine research labs; these expanded department labels identify that same programme. The earlier Emory BMI resource and the current department resource both name that programme, whose own history dates its participation from 2012 through 2025.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Digital Impact Alliance (DIAL) at UN Foundation",
+    "members": [
+      "Digital Impact Alliance",
+      "Digital Impact Alliance (DIAL) at UN Foundation"
+    ],
+    "evidenceUrls": [
+      "https://dial.global/about/",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/6180395375132672/",
+      "https://summerofcode.withgoogle.com/archive/2021/organizations/5400186335002624/"
+    ],
+    "reason": "The full Digital Impact Alliance name, its DIAL abbreviation, and the UN Foundation qualification identify the same alliance programme in the official archive and alliance resources.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Drupal Association",
+    "members": ["Drupal", "Drupal Association"],
+    "evidenceUrls": [
+      "https://www.drupal.org/association",
+      "https://summerofcode.withgoogle.com/archive/2020/organizations/5836893377265664/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/drupal-association/"
+    ],
+    "reason": "The Drupal Association explicitly administers Drupal.org for the Drupal community. Both sets of annual records concern that community mentoring programme; this does not assert a legal rename of the software.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Earth Science Information Partners",
+    "members": [
+      "Earth Science Information Partners",
+      "Earth Science Information Partners (ESIP)"
+    ],
+    "evidenceUrls": [
+      "https://www.esipfed.org/about/",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/6268499498893312/",
+      "https://summerofcode.withgoogle.com/archive/2018/organizations/4862665201549312/"
+    ],
+    "reason": "ESIP explicitly expands its name as Earth Science Information Partners. The parenthesized acronym does not identify another organization.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Eclipse Foundation",
+    "members": ["Eclipse Foundation", "The Eclipse Foundation"],
+    "evidenceUrls": [
+      "https://www.eclipse.org/about/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/eclipse-foundation/",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/4793126693109760/"
+    ],
+    "reason": "The Eclipse Foundation about page identifies the same foundation; the earlier archive name adds only the leading article.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Eclipse Vert.x",
+    "members": ["Eclipse Vert.x", "Vert.x"],
+    "evidenceUrls": [
+      "https://vertx.io/",
+      "https://summerofcode.withgoogle.com/archive/2017/organizations/5851994006749184/",
+      "https://summerofcode.withgoogle.com/archive/2016/organizations/5126842331693056/"
+    ],
+    "reason": "The official toolkit is branded Eclipse Vert.x and also called Vert.x in its documentation; both records reference that same JVM toolkit.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "FOSDEM",
+    "members": ["FOSDEM", "FOSDEM VZW"],
+    "evidenceUrls": [
+      "https://fosdem.org/2027/about/charter/",
+      "https://archive.fosdem.org/2025/contact/",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/5379070022385664/",
+      "https://summerofcode.withgoogle.com/archive/2016/organizations/4603925500002304/"
+    ],
+    "reason": "The FOSDEM charter identifies FOSDEM VZW as the legal entity within the FOSDEM organization. Both annual labels belong to that one mentoring organization.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "FOSSology",
+    "members": ["FOSSology", "FOSSology Project"],
+    "evidenceUrls": [
+      "https://www.fossology.org/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/fossology/",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/4832912116023296/"
+    ],
+    "reason": "The official FOSSology site identifies its license-compliance software project; the archive variant only adds the Project suffix.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "The FreeBSD Project",
+    "members": ["FreeBSD", "FreeBSD Project", "The FreeBSD Project"],
+    "evidenceUrls": [
+      "https://www.freebsd.org/about/",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/6504969929228288/",
+      "https://summerofcode.withgoogle.com/archive/2021/organizations/5255426173566976/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/the-freebsd-project/"
+    ],
+    "reason": "The official FreeBSD page identifies the FreeBSD Project and the operating system it maintains; these labels differ by an article and Project suffix.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "FreeType",
+    "members": ["FreeType", "The FreeType Project"],
+    "evidenceUrls": [
+      "https://freetype.org/",
+      "https://summerofcode.withgoogle.com/archive/2024/organizations/freetype/",
+      "https://summerofcode.withgoogle.com/archive/2017/organizations/4699374705704960/"
+    ],
+    "reason": "The official FreeType homepage is titled The FreeType Project and identifies the FreeType library, directly corroborating both archive labels.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Gambit: The package for computation in game theory",
+    "members": [
+      "Gambit - Software Tools for Game Theory",
+      "Gambit: The package for computation in game theory"
+    ],
+    "evidenceUrls": [
+      "https://www.gambit-project.org/",
+      "https://summerofcode.withgoogle.com/archive/2016/organizations/6393779032424448/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/gambit-the-package-for-computation-in-game-theory/"
+    ],
+    "reason": "The official Gambit page identifies its game-theory computation tools and uses the current descriptive title. Both archive descriptions refer to that same Gambit package.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Open Technologies Alliance - GFOSS",
+    "members": [
+      "GFOSS - Open Technologies Alliance",
+      "GFOSS - Open Technology Alliance",
+      "Open Technologies Aliance - GFOSS",
+      "Open Technologies Alliance - GFOSS"
+    ],
+    "evidenceUrls": [
+      "https://gfoss.eu/about/",
+      "https://summerofcode.withgoogle.com/archive/2018/organizations/5472477677355008/",
+      "https://summerofcode.withgoogle.com/archive/2021/organizations/5185060013080576/",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/6491213031538688/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/open-technologies-alliance-gfoss/"
+    ],
+    "reason": "GFOSS identifies itself as the Open Technologies Alliance. The four archive labels vary word order, singular/plural wording, and one source spelling; original annual spelling is preserved.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "GNOME Foundation",
+    "members": ["GNOME", "GNOME Foundation"],
+    "evidenceUrls": [
+      "https://foundation.gnome.org/",
+      "https://summerofcode.withgoogle.com/archive/2020/organizations/4988908019908608/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/gnome-foundation/"
+    ],
+    "reason": "The GNOME Foundation explicitly identifies itself as the GNOME project’s official non-profit. The annual labels describe the same GNOME mentoring community, rather than a second project.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "GNU Compiler Collection (GCC)",
+    "members": ["GNU Compiler Collection", "GNU Compiler Collection (GCC)"],
+    "evidenceUrls": [
+      "https://gcc.gnu.org/",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/4808868352229376/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/gnu-compiler-collection-gcc/"
+    ],
+    "reason": "The official GCC homepage explicitly expands GCC as GNU Compiler Collection; adding the acronym in parentheses does not identify another compiler project.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "GNU Project",
+    "members": ["GNU Project", "The GNU Project"],
+    "evidenceUrls": [
+      "https://gcc.gnu.org/onlinedocs/gcc/GNU-Project.html",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/gnu-project-av/",
+      "https://summerofcode.withgoogle.com/archive/2020/organizations/5461276207087616/"
+    ],
+    "reason": "The two official archive labels identify the GNU Project and differ only by the leading article, with the same GNU mentoring resource.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "INCF",
+    "members": ["INCF", "International Neuroinformatics Coordinating Facility"],
+    "evidenceUrls": [
+      "https://www.incf.org/about-incf",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/incf/",
+      "https://summerofcode.withgoogle.com/archive/2016/organizations/6563422992859136/"
+    ],
+    "reason": "INCF explicitly expands its name as International Neuroinformatics Coordinating Facility; the two archive labels identify the same organization.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "IOOS",
+    "members": ["Integrated Ocean Observing System (IOOS)", "IOOS"],
+    "evidenceUrls": [
+      "https://ioos.noaa.gov/about/",
+      "https://summerofcode.withgoogle.com/archive/2021/organizations/5159672092295168/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/ioos/"
+    ],
+    "reason": "NOAA explicitly expands IOOS as Integrated Ocean Observing System; the full and abbreviated labels identify the same programme.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "JabRef e.V.",
+    "members": ["JabRef", "JabRef e.V."],
+    "evidenceUrls": [
+      "https://verein.jabref.org/statues/",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/5195087733063680/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/jabref-ev/"
+    ],
+    "reason": "JabRef’s association statutes identify JabRef e.V. and its responsibility for developing JabRef. The archive records concern the same JabRef mentoring community.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "The JPF team",
+    "members": [
+      "Java PathFinder",
+      "The JPF team",
+      "Java Pathfinder Team",
+      "The Java Pathfinder Team"
+    ],
+    "evidenceUrls": [
+      "https://github.com/javapathfinder/jpf-core",
+      "https://summerofcode.withgoogle.com/archive/2021/organizations/5712237452328960/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/the-jpf-team-hg/",
+      "https://summerofcode.withgoogle.com/archive/2016/organizations/4723150839349248/",
+      "https://summerofcode.withgoogle.com/archive/2020/organizations/4643042893496320/"
+    ],
+    "reason": "The official jpf-core project identifies Java PathFinder and the Java PathFinder team. The annual Java Pathfinder and JPF team labels refer to that same framework and mentoring programme.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "JdeRobot",
+    "members": ["JdeRobot", "JdeRobot - Universidad Rey Juan Carlos"],
+    "evidenceUrls": [
+      "https://jderobot.github.io/activities/gsoc/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/jderobot/",
+      "https://summerofcode.withgoogle.com/archive/2021/organizations/5743038910955520/"
+    ],
+    "reason": "JdeRobot’s own mentoring history spans the earlier university-qualified and later community names. These records identify the same JdeRobot programme.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Jenkins",
+    "members": ["Jenkins", "Jenkins project"],
+    "evidenceUrls": [
+      "https://www.jenkins.io/projects/gsoc/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/jenkins-wp/",
+      "https://summerofcode.withgoogle.com/archive/2020/organizations/5087283272744960/"
+    ],
+    "reason": "Jenkins maintains its continuous mentoring history under Jenkins and Jenkins project; adding the Project suffix does not identify a separate organization.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Joomla!",
+    "members": ["Joomla", "Joomla!"],
+    "evidenceUrls": [
+      "https://www.joomla.org/about-joomla.html",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/6743345328553984/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/joomla/"
+    ],
+    "reason": "The official Joomla site uses Joomla! for the same content-management system; the archive variation omits the exclamation mark.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "JSK Robotics Laboratory / The University of Tokyo",
+    "members": [
+      "JSK Robotics Laboratory",
+      "JSK Robotics Laboratory / The University of Tokyo"
+    ],
+    "evidenceUrls": [
+      "https://www.jsk.t.u-tokyo.ac.jp/",
+      "https://summerofcode.withgoogle.com/archive/2017/organizations/6380010977886208/",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/5987024522182656/"
+    ],
+    "reason": "The JSK laboratory’s official university site identifies the same laboratory. The longer archive label makes its University of Tokyo affiliation explicit.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "KDE Community",
+    "members": ["KDE", "KDE Community"],
+    "evidenceUrls": [
+      "https://kde.org/community/whatiskde/",
+      "https://summerofcode.withgoogle.com/archive/2017/organizations/5586250824155136/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/kde-community/"
+    ],
+    "reason": "KDE explicitly defines itself as a community developing its software; KDE and KDE Community are two labels for that same community.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Kodi",
+    "members": ["Kodi", "Kodi Foundation", "XBMC Foundation"],
+    "evidenceUrls": [
+      "https://kodi.wiki/view/Official:Kodi_name_change_FAQ",
+      "https://kodi.tv/about/foundation/",
+      "https://summerofcode.withgoogle.com/archive/2022/organizations/kodi/",
+      "https://summerofcode.withgoogle.com/archive/2020/organizations/6555254004383744/",
+      "https://summerofcode.withgoogle.com/archive/2018/organizations/5991099608858624/"
+    ],
+    "reason": "Kodi’s official name-change FAQ documents XBMC to Kodi continuity, and its foundation page identifies the governing body. These are the same Kodi mentoring community; no claim is made that the foundation’s legal registered name changed.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "KolibriOS Project Team",
+    "members": ["KolibriOS", "KolibriOS Project Team"],
+    "evidenceUrls": [
+      "https://kolibrios.org/en",
+      "https://summerofcode.withgoogle.com/archive/2016/organizations/5678701068943360/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/kolibrios-project-team/"
+    ],
+    "reason": "The official KolibriOS site links its GSoC organization as KolibriOS Project Team, directly connecting that label to the KolibriOS project.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "LLVM Compiler Infrastructure",
+    "members": [
+      "LLVM Compiler Infrastructure",
+      "The LLVM Compiler Infrastructure"
+    ],
+    "evidenceUrls": [
+      "https://llvm.org/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/llvm-compiler-infrastructure/",
+      "https://summerofcode.withgoogle.com/archive/2021/organizations/5738954464165888/"
+    ],
+    "reason": "The official LLVM site uses The LLVM Compiler Infrastructure as its title; the archive names differ only by the leading article.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Machine Learning for Science (ML4SCI)",
+    "members": [
+      "Machine Learning for Science (ML4SCI)",
+      "Machine Learning for Science (ML4SCI) Umbrella Organization"
+    ],
+    "evidenceUrls": [
+      "https://ml4sci.org/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/machine-learning-for-science-ml4sci/",
+      "https://summerofcode.withgoogle.com/archive/2021/organizations/5101210708738048/"
+    ],
+    "reason": "ML4SCI explicitly expands its name as Machine Learning for Science and describes itself as an umbrella organization. The longer archive label states that existing role.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "MacPorts",
+    "members": ["MacPorts", "The MacPorts Project"],
+    "evidenceUrls": [
+      "https://www.macports.org/",
+      "https://summerofcode.withgoogle.com/archive/2020/organizations/4588406077652992/",
+      "https://summerofcode.withgoogle.com/archive/2018/organizations/4867664006610944/"
+    ],
+    "reason": "The official MacPorts homepage is titled The MacPorts Project and describes MacPorts; the archive labels identify that same project.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "MariaDB",
+    "members": ["MariaDB", "MariaDB Foundation"],
+    "evidenceUrls": [
+      "https://mariadb.org/about/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/mariadb/",
+      "https://summerofcode.withgoogle.com/archive/2021/organizations/6249801833775104/"
+    ],
+    "reason": "MariaDB.org identifies the MariaDB Foundation and its MariaDB mentoring programme. This consolidation concerns that community, not the separate commercial MariaDB company.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Matrix.org",
+    "members": ["Matrix", "Matrix.org"],
+    "evidenceUrls": [
+      "https://matrix.org/foundation/about/",
+      "https://summerofcode.withgoogle.com/archive/2020/organizations/6400769936326656/",
+      "https://summerofcode.withgoogle.com/archive/2022/organizations/matrixorg/"
+    ],
+    "reason": "The official Matrix site identifies the Matrix protocol and the Matrix.org Foundation supporting it. Both archive labels describe the same Matrix mentoring community.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "MBDyn",
+    "members": [
+      "MBDyn",
+      "MBDyn - Multibody Dynamics",
+      "MBDyn, Department of Aerospace Science and Technology at Politecnico di Milano"
+    ],
+    "evidenceUrls": [
+      "https://www.mbdyn.org/",
+      "https://summerofcode.withgoogle.com/archive/2025/organizations/mbdyn/",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/6496732601384960/",
+      "https://summerofcode.withgoogle.com/archive/2016/organizations/6241651022364672/"
+    ],
+    "reason": "MBDyn explicitly expands its name as Multi-Body Dynamics and identifies its Politecnico di Milano aerospace department. The longer labels qualify that same software project.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "MetaBrainz Foundation Inc",
+    "members": [
+      "MetaBrainz Foundation",
+      "MetaBrainz Foundation Inc",
+      "MetaBrainz Foundation Inc."
+    ],
+    "evidenceUrls": [
+      "https://metabrainz.org/about",
+      "https://summerofcode.withgoogle.com/archive/2016/organizations/4969202133762048/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/metabrainz-foundation-inc/",
+      "https://summerofcode.withgoogle.com/archive/2020/organizations/5387896221073408/"
+    ],
+    "reason": "The MetaBrainz about page identifies its foundation; the archive names vary the Inc legal suffix and its punctuation, not the underlying community.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "The Mifos Initiative",
+    "members": ["Mifos Initiative", "The Mifos Initiative"],
+    "evidenceUrls": [
+      "https://mifos.org/",
+      "https://summerofcode.withgoogle.com/archive/2017/organizations/5486404108812288/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/the-mifos-initiative/"
+    ],
+    "reason": "The official Mifos site identifies the Mifos Initiative; the two archive labels differ only by the leading article.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Mixxx",
+    "members": ["Mixxx", "Mixxx DJ Software"],
+    "evidenceUrls": [
+      "https://mixxx.org/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/mixxx/",
+      "https://summerofcode.withgoogle.com/archive/2018/organizations/5431834603159552/"
+    ],
+    "reason": "The official Mixxx site identifies its DJ software. Mixxx DJ Software is the descriptive form of the same project name.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "mlpack",
+    "members": ["mlpack", "mlpack: a scalable C++ machine learning library"],
+    "evidenceUrls": [
+      "https://www.mlpack.org/",
+      "https://summerofcode.withgoogle.com/archive/2024/organizations/mlpack/",
+      "https://summerofcode.withgoogle.com/archive/2016/organizations/5115751115522048/"
+    ],
+    "reason": "The official mlpack site identifies its C++ machine-learning library; the older name appends a description of that same library.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "The Terasology Foundation",
+    "members": ["MovingBlocks", "The Terasology Foundation"],
+    "evidenceUrls": [
+      "https://codein.withgoogle.com/archive/2018/organization/5715161717407744/",
+      "https://terasology.org/programs/",
+      "https://summerofcode.withgoogle.com/archive/2018/organizations/4941292362530816/",
+      "https://summerofcode.withgoogle.com/archive/2021/organizations/4867306789797888/"
+    ],
+    "reason": "The organization’s own Google Code-in profile explicitly says MovingBlocks is its original name and that it is becoming The Terasology Foundation.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "omegaUp",
+    "members": ["omegaUp", "omegaUp.com"],
+    "evidenceUrls": [
+      "https://www.omegaup.org/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/omegaup/",
+      "https://summerofcode.withgoogle.com/archive/2018/organizations/6067192269373440/"
+    ],
+    "reason": "The official omegaUp site uses both omegaUp and omegaUp.com for the same programming-education community.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "OpenAstronomy",
+    "members": ["Open Astronomy", "OpenAstronomy"],
+    "evidenceUrls": [
+      "https://openastronomy.org/",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/5152196847468544/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/openastronomy/"
+    ],
+    "reason": "The official OpenAstronomy collaboration page identifies the same astronomy coalition; its earlier archive name inserts a space in the brand.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Open Bioinformatics Foundation (OBF)",
+    "members": [
+      "Open Bioinformatics Foundation",
+      "Open Bioinformatics Foundation (OBF)"
+    ],
+    "evidenceUrls": [
+      "https://www.open-bio.org/about/",
+      "https://summerofcode.withgoogle.com/archive/2021/organizations/6326136019091456/",
+      "https://summerofcode.withgoogle.com/archive/2022/organizations/open-bioinformatics-foundation-obf/"
+    ],
+    "reason": "The official foundation page explicitly expands OBF as Open Bioinformatics Foundation; both archive labels identify the same foundation.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Open Robotics",
+    "members": ["Open Robotics", "Open Source Robotics Foundation"],
+    "evidenceUrls": [
+      "https://www.osrfoundation.org/welcome-to-open-robotics/",
+      "https://www.openrobotics.org/foundation",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/open-robotics/",
+      "https://summerofcode.withgoogle.com/archive/2020/organizations/5551857973329920/"
+    ],
+    "reason": "Open Robotics explicitly documents its 2017 name change and states that OSRF operates under the Open Robotics brand. These annual records belong to that mentoring organization.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "OSGeo (Open Source Geospatial Foundation)",
+    "members": [
+      "OSGeo",
+      "OSGeo (Open Source Geospatial Foundation)",
+      "OSGeo - Open Source Geospatial Foundation",
+      "OSGeo - The Open Source Geospatial Foundation"
+    ],
+    "evidenceUrls": [
+      "https://www.osgeo.org/about/",
+      "https://summerofcode.withgoogle.com/archive/2020/organizations/5355444958134272/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/osgeo-open-source-geospatial-foundation/",
+      "https://summerofcode.withgoogle.com/archive/2021/organizations/5115040503431168/",
+      "https://summerofcode.withgoogle.com/archive/2016/organizations/6434461499523072/"
+    ],
+    "reason": "OSGeo explicitly expands its name as Open Source Geospatial Foundation. The four annual labels vary the acronym placement, dash, and article.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Plone Foundation",
+    "members": ["Plone", "Plone Foundation"],
+    "evidenceUrls": [
+      "https://plone.org/foundation",
+      "https://summerofcode.withgoogle.com/archive/2018/organizations/5782644243562496/",
+      "https://summerofcode.withgoogle.com/archive/2025/organizations/plone-foundation/"
+    ],
+    "reason": "The Plone Foundation explicitly exists to support Plone and its community. The annual records refer to that same Plone mentoring programme.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Processing Foundation",
+    "members": ["Processing Foundation", "The Processing Foundation"],
+    "evidenceUrls": [
+      "https://processingfoundation.org/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/processing-foundation/",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/5422734538964992/"
+    ],
+    "reason": "The official Processing Foundation site identifies the same nonprofit; the earlier archive label adds only the leading article.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "R project for statistical computing",
+    "members": [
+      "R project for statistical computing",
+      "The R Project for Statistical Computing"
+    ],
+    "evidenceUrls": [
+      "https://www.r-project.org/about.html",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/r-project-for-statistical-computing/",
+      "https://summerofcode.withgoogle.com/archive/2021/organizations/6564346347388928/"
+    ],
+    "reason": "The official R site identifies R as the statistical-computing project. The two archive labels differ by an article and capitalization.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "ReactOS Foundation",
+    "members": ["ReactOS", "ReactOS Foundation"],
+    "evidenceUrls": [
+      "https://reactos.org/",
+      "https://summerofcode.withgoogle.com/archive/2021/organizations/5679527786708992/",
+      "https://summerofcode.withgoogle.com/archive/2022/organizations/reactos-foundation/"
+    ],
+    "reason": "ReactOS identifies its project and governing foundation. The annual records describe the same ReactOS mentoring programme, not a merger with another operating system.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "SageMath",
+    "members": ["Sage Mathematical Software System", "SageMath"],
+    "evidenceUrls": [
+      "https://www.sagemath.org/",
+      "https://summerofcode.withgoogle.com/archive/2018/organizations/5677303661068288/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/sagemath/"
+    ],
+    "reason": "The official SageMath homepage describes its mathematical software system; Sage Mathematical Software System is an expanded descriptive name of the same project.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "SCoRe Lab",
+    "members": [
+      "SCoRe Lab",
+      "SCoRe Lab (Sustainable Computing Research Lab)",
+      "Sustainable Computing Research Group ( SCoRe )",
+      "Sustainable Computing Research Group (SCoRe)"
+    ],
+    "evidenceUrls": [
+      "https://scorelab.org/",
+      "https://summerofcode.withgoogle.com/archive/2023/organizations/score-lab/",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/4922378566500352/",
+      "https://summerofcode.withgoogle.com/archive/2017/organizations/4984473024200704/",
+      "https://summerofcode.withgoogle.com/archive/2018/organizations/5745237494333440/"
+    ],
+    "reason": "SCoRe’s official history identifies its Sustainable Computing research lab. The annual labels vary Group/Lab wording and acronym presentation for that same research community.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Shogun",
+    "members": ["Shogun", "shogun.ml", "Shogun Machine Learning Toolbox"],
+    "evidenceUrls": [
+      "https://github.com/shogun-toolbox/shogun",
+      "https://summerofcode.withgoogle.com/archive/2020/organizations/4722091934351360/",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/5700571963588608/",
+      "https://summerofcode.withgoogle.com/archive/2017/organizations/4704476053110784/"
+    ],
+    "reason": "The official Shogun source README explicitly identifies the SHOGUN machine learning toolbox and its shogun.ml site, connecting all three annual labels.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "SPDX",
+    "members": [
+      "Software Product Data Exchange (SPDX)",
+      "SPDX (Software Product Data Exchange)",
+      "SPDX"
+    ],
+    "evidenceUrls": [
+      "https://spdx.dev/learn/overview/",
+      "https://github.com/spdx/GSoC",
+      "https://summerofcode.withgoogle.com/archive/2017/organizations/6300304437936128/",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/6051311592669184/",
+      "https://summerofcode.withgoogle.com/archive/2023/organizations/spdx/"
+    ],
+    "reason": "The official SPDX project and its mentoring resources identify the same standards community across these abbreviated and expanded archive labels. Original source wording is retained, including Product in the historical labels.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Ste||ar group",
+    "members": ["Ste||ar group", "The STE||AR Group"],
+    "evidenceUrls": [
+      "https://stellar-group.org/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/stear-group/",
+      "https://summerofcode.withgoogle.com/archive/2016/organizations/6112304055713792/"
+    ],
+    "reason": "The official STE||AR Group site identifies the same research team; the earlier archive name adds the leading article and changes capitalization.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Stony Brook University Biomedical Informatics",
+    "members": [
+      "Stony Brook University Biomedical Informatics",
+      "Stony Brook University, Biomedical Informatics"
+    ],
+    "evidenceUrls": [
+      "https://bmi.stonybrookmedicine.edu/",
+      "https://summerofcode.withgoogle.com/archive/2018/organizations/6275038890164224/",
+      "https://summerofcode.withgoogle.com/archive/2017/organizations/6367868836904960/"
+    ],
+    "reason": "The official Stony Brook biomedical-informatics department page corroborates the same department; the annual labels differ only by a comma.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "TARDIS RT Collaboration",
+    "members": ["TARDIS SN", "TARDIS-SN", "TARDIS RT Collaboration"],
+    "evidenceUrls": [
+      "https://tardis-sn.github.io/",
+      "https://summerofcode.withgoogle.com/archive/2021/organizations/4742904236474368/",
+      "https://summerofcode.withgoogle.com/archive/2020/organizations/6024226160508928/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/tardis-rt-collaboration/"
+    ],
+    "reason": "The current TARDIS collaboration site is titled TARDIS-SN and identifies its radiative-transfer code and mentoring programme. The three labels refer to that same collaboration.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "syslog-ng",
+    "members": ["The syslog-ng project", "The syslog-ng project.", "syslog-ng"],
+    "evidenceUrls": [
+      "https://github.com/syslog-ng/syslog-ng",
+      "https://summerofcode.withgoogle.com/archive/2016/organizations/4906518294036480/",
+      "https://summerofcode.withgoogle.com/archive/2018/organizations/5651276360581120/",
+      "https://summerofcode.withgoogle.com/archive/2022/organizations/syslog-ng/"
+    ],
+    "reason": "The official syslog-ng source and the historical Balabit wiki links identify the same logging project. The older labels add an article, Project suffix, and terminal punctuation.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "The Tor Project",
+    "members": ["The Tor Project", "Tor"],
+    "evidenceUrls": [
+      "https://www.torproject.org/about/history/",
+      "https://summerofcode.withgoogle.com/archive/2025/organizations/the-tor-project/",
+      "https://summerofcode.withgoogle.com/archive/2017/organizations/5273949793419264/"
+    ],
+    "reason": "The Tor Project’s official history identifies Tor and its nonprofit organization. The annual names are shorter and expanded labels of that same mentoring community.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "The Vega Project at the University of Washington",
+    "members": [
+      "The Vega Project at the University of Washington",
+      "The Vega Visualization Tools by the UW Interactive Data Lab"
+    ],
+    "evidenceUrls": [
+      "https://vega.github.io/",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/5953843416793088/",
+      "https://summerofcode.withgoogle.com/archive/2018/organizations/4645580374540288/"
+    ],
+    "reason": "Vega identifies its visualization-tool ecosystem, and the annual records name that same University of Washington project with different descriptive qualifications.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "TimVideos.us",
+    "members": ["TimVideos", "TimVideos.us"],
+    "evidenceUrls": [
+      "https://code.timvideos.us/home/",
+      "https://summerofcode.withgoogle.com/archive/2017/organizations/6543856732471296/",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/6213357017759744/"
+    ],
+    "reason": "TimVideos’ official developer page calls the community TimVideos.us and describes its shared mentoring programme; the older label omits the domain suffix.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "XMPP Standards Foundation",
+    "members": ["XMPP Standards Foundation", "XMPP Standards Foundation (XSF)"],
+    "evidenceUrls": [
+      "https://xmpp.org/about/xmpp-standards-foundation/",
+      "https://summerofcode.withgoogle.com/archive/2024/organizations/xmpp-standards-foundation/",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/5008573141090304/"
+    ],
+    "reason": "The XMPP Standards Foundation explicitly identifies XSF as its abbreviation. The parenthesized acronym does not identify another foundation.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "xpra",
+    "members": ["xpra", "xpra.org"],
+    "evidenceUrls": [
+      "https://github.com/Xpra-org/xpra/",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/6320987639906304/",
+      "https://summerofcode.withgoogle.com/archive/2018/organizations/5969765231230976/"
+    ],
+    "reason": "The official Xpra source identifies the same persistent remote-application project; the older archive label adds its website suffix.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Ceph",
+    "members": ["Ceph", "Ceph Foundation"],
+    "evidenceUrls": [
+      "https://ceph.io/en/foundation/",
+      "https://ceph.io/en/developers/google-summer-of-code/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/ceph/",
+      "https://summerofcode.withgoogle.com/archive/2020/organizations/6273779027673088/"
+    ],
+    "reason": "The official foundation page identifies its support of the Ceph community, and both annual archive labels describe the Ceph storage mentoring programme. Consolidating that programme does not assert a legal rename of the software or foundation.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Systers Community",
+    "members": [
+      "Systers Community",
+      "Systers, an Anita Borg Institute community"
+    ],
+    "evidenceUrls": [
+      "https://github.com/systers/systers.github.io/wiki/GSoC-2018",
+      "https://github.com/systers/ossprojects/wiki/GSoC-2017",
+      "https://summerofcode.withgoogle.com/archive/2018/organizations/6321870005600256/",
+      "https://summerofcode.withgoogle.com/archive/2017/organizations/5429781541683200/"
+    ],
+    "reason": "The Systers-owned mentoring resources identify the same Systers community across these annual labels. The qualified label names its Anita Borg Institute affiliation; the broader AnitaB.org Open Source programme is not included.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Apertium",
+    "members": ["Apertium", "The Apertium Project"],
+    "evidenceUrls": [
+      "https://wiki.apertium.org/wiki/Main_Page",
+      "https://wiki.apertium.org/wiki/Ideas_for_Google_Summer_of_Code",
+      "https://summerofcode.withgoogle.com/archive/2024/organizations/apertium/",
+      "https://summerofcode.withgoogle.com/archive/2016/organizations/5377487227846656/"
+    ],
+    "reason": "Apertium’s official wiki and mentoring resource identify the same machine-translation project; the older name adds only the leading article and Project suffix.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "GNU Mailman",
+    "members": ["GNU Mailman", "GNU Mailman Project"],
+    "evidenceUrls": [
+      "https://www.list.org/",
+      "https://wiki.list.org/DEV/Google%20Summer%20of%20Code%202026",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/gnu-mailman/",
+      "https://summerofcode.withgoogle.com/archive/2021/organizations/5211080233582592/"
+    ],
+    "reason": "The official GNU Mailman homepage identifies the mailing-list manager and its mentoring community, linking the same development wiki used by the older Project label.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Global Alliance for Genomics and Health",
+    "members": [
+      "Global Alliance for Genomics and Health",
+      "Global Alliance for Genomics & Health"
+    ],
+    "evidenceUrls": [
+      "https://www.ga4gh.org/about-us/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/global-alliance-for-genomics-and-health/",
+      "https://summerofcode.withgoogle.com/archive/2016/organizations/6536303764045824/"
+    ],
+    "reason": "GA4GH explicitly identifies its full Global Alliance for Genomics and Health name; the earlier label substitutes an ampersand for and.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Xi Editor",
+    "members": ["Xi Editor", "Xi Editor Project"],
+    "evidenceUrls": [
+      "https://xi-editor.io/",
+      "https://github.com/xi-editor/xi-editor",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/4795917817872384/",
+      "https://summerofcode.withgoogle.com/archive/2018/organizations/6530090020110336/"
+    ],
+    "reason": "The official Xi website links its current source; the earlier google/xi-editor address redirects to that same repository. The Project suffix does not identify another editor.",
+    "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "FrameNet Brasil (UFJF)",
+    "members": [
+      "FrameNet Brasil (UFJF)",
+      "FrameNet Brasil at the Federal University of Juiz de Fora"
+    ],
+    "evidenceUrls": [
+      "https://www2.ufjf.br/ppglinguistica-en/history/research-groups/",
+      "https://summerofcode.withgoogle.com/archive/2021/organizations/6046169112772608/",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/5090343328940032/"
+    ],
+    "reason": "The university explicitly identifies FrameNet Brasil as its research group at the Federal University of Juiz de Fora (UFJF). The archive labels use the full university name and its abbreviation for that same group.",
+    "lastChecked": "2026-12-08"
   }
 ]

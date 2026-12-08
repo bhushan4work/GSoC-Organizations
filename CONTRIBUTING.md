@@ -139,8 +139,12 @@ Verify the destination and summarize it in your own words. Guides appear on
 profiles; technology shortlists require a verified repository too.
 
 Identity corrections require a separate evidence review. See
-[profile URL continuity](./docs/profile-url-migrations.md). Do not merge records
-just because they share a website or resemble each other's names.
+[profile URL continuity](./docs/profile-url-migrations.md) and the
+[reviewed identity log](./docs/organization-identity-review.md). Do not merge records
+just because they share a website or resemble each other's names. Existing issue
+numbers and claims remain valid when a profile is consolidated. For new entries,
+use its retained canonical name. An earlier-name repository record can still
+supply a verified destination when that canonical profile has none.
 
 ### 4. Validate the change
 

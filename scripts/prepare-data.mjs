@@ -67,7 +67,7 @@ fs.writeFileSync(
   'src/data/published-routes.json',
   JSON.stringify({
     // Version the projection schema and every input to invalidate cached lists.
-    directoryDataUrl: `/data/organizations-${hash('directory-v1\n' + JSON.stringify(organizations)).slice(0, 16)}.json`,
+    directoryDataUrl: `/data/organizations-${hash('directory-v2\n' + JSON.stringify(organizations)).slice(0, 16)}.json`,
     profileAliases: Object.fromEntries(
       read('data/profile-redirects.json').map(({ from, to }) => [
         from.slice(5, -1),

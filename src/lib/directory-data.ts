@@ -8,6 +8,7 @@ export function summarizeOrganization(org: Organization): OrganizationSummary {
   return {
     slug: org.slug,
     name: org.name,
+    ...(org.historicalNames ? { historicalNames: org.historicalNames } : {}),
     logo: org.logo,
     description: org.description,
     category: org.category,

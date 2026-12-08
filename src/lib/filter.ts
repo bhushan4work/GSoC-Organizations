@@ -85,8 +85,11 @@ function termSearchScore(
   organization: OrganizationSummary,
   term: string,
 ): number {
-  const nameScore = fieldScore(organization.name, term, 0);
-  const fuzzyNameScore = approximatelyMatchesName(organization.name, term)
+  const names = [organization.name, ...(organization.historicalNames ?? [])];
+  const nameScore = Math.min(...names.map((name) => fieldScore(name, term, 0)));
+  const fuzzyNameScore = names.some((name) =>
+    approximatelyMatchesName(name, term),
+  )
     ? 4
     : Number.POSITIVE_INFINITY;
   const taxonomyScore = Math.min(

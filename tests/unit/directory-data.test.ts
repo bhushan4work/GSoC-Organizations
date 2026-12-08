@@ -32,6 +32,7 @@ describe('on-demand directory data', () => {
     expect(merged.years).toEqual(
       Array.from({ length: 11 }, (_, i) => 2026 - i),
     );
+    expect(merged.historicalNames).toContain('52° North GmbH');
     expect(routes.profileAliases['52-north-gmbh-cba9bedacd']).toBe(merged.slug);
     expect(routes.profileAliases['52-north-gmbh-6946708b4d']).toBe(merged.slug);
   });
