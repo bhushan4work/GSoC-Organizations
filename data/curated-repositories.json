@@ -25,6 +25,19 @@
     "organizationProfile": "https://savannah.gnu.org/",
     "source": "manual"
   },
+  "EROFS filesystem": {
+    "repositories": [
+      {
+        "label": "EROFS userspace tools (erofs-utils)",
+        "url": "https://github.com/erofs/erofs-utils",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-09"
+      }
+    ],
+    "organizationProfile": "https://github.com/erofs",
+    "source": "manual"
+  },
   "Classical Language Toolkit": {
     "repositories": [
       {
