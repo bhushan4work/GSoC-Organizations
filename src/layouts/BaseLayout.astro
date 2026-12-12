@@ -5,7 +5,6 @@ import { DIRECTORY_AVAILABLE } from '../lib/site-status.js';
 interface Props {
   title?: string;
   description?: string;
-  image?: string;
   noindex?: boolean;
   pageType?: 'WebPage' | 'CollectionPage' | 'AboutPage';
   pageAboutId?: string;
@@ -15,7 +14,6 @@ interface Props {
 const {
   title = 'GSoC Organizations',
   description = 'A comprehensive directory of Google Summer of Code organizations across every archived program year. Explore organizations, projects, technologies, topics, and participation history.',
-  image = '/brand/gsoc-organizations-logo-1024.png',
   noindex = false,
   pageType = 'WebPage',
   pageAboutId,
@@ -24,7 +22,9 @@ const {
 
 const siteUrl = new URL('/', Astro.site ?? 'https://gsocorganizations.xyz');
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl);
-const socialImageUrl = new URL(image, siteUrl);
+const socialImageUrl = new URL('/brand/gsoc-organizations-social.png', siteUrl);
+const socialImageAlt =
+  'GSoC Organizations. Browse Google Summer of Code projects and technologies.';
 const isHomePage = canonicalUrl.pathname === '/';
 const isDirectoryPage =
   isHomePage || /^\/organizations\/page\/\d+\/$/.test(canonicalUrl.pathname);
@@ -89,14 +89,14 @@ const jsonLd = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={socialImageUrl} />
-    <meta
-      property="og:image:alt"
-      content="GSoC Organizations yellow terminal logo"
-    />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={socialImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageUrl} />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
     <link rel="icon" href="/brand/gsoc-organizations-favicon.ico" />
     <link
       rel="icon"

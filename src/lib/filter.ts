@@ -1,4 +1,5 @@
 import type { FilterState, OrganizationSummary } from '../types';
+import { canonicalTechnologyLabel } from './taxonomy-labels.mjs';
 
 export const defaultFilters: FilterState = {
   query: '',
@@ -92,13 +93,19 @@ function termSearchScore(
   )
     ? 4
     : Number.POSITIVE_INFINITY;
+  const technologyTerm = normalized(canonicalTechnologyLabel(term));
+  const tagScore = (value: string) =>
+    Math.min(
+      fieldScore(value, term, 10),
+      fieldScore(value, technologyTerm, 10),
+    );
   const taxonomyScore = Math.min(
     ...(organization.categories?.length
       ? organization.categories
       : [organization.category]
     ).map((value) => fieldScore(value, term, 10)),
-    ...organization.technologies.map((value) => fieldScore(value, term, 10)),
-    ...organization.topics.map((value) => fieldScore(value, term, 10)),
+    ...organization.technologies.map(tagScore),
+    ...organization.topics.map(tagScore),
   );
 
   // Two-letter fragments are useful for names and tags (for example, "br"

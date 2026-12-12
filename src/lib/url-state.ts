@@ -1,4 +1,5 @@
 import { defaultFilters } from './filter';
+import { canonicalTechnologyLabel } from './taxonomy-labels.mjs';
 import type { FilterState, SortKey } from '../types';
 
 const validSorts = new Set<SortKey>(['recent', 'projects', 'years', 'name']);
@@ -29,8 +30,10 @@ export function parseFilterState(search: string): FilterState {
     firstTime: params.get('firstTime') === '1',
     years: [...new Set(years)],
     categories: [...new Set(list(params, 'category'))],
-    technologies: [...new Set(list(params, 'technology'))],
-    topics: [...new Set(list(params, 'topic'))],
+    technologies: [
+      ...new Set(list(params, 'technology').map(canonicalTechnologyLabel)),
+    ],
+    topics: [...new Set(list(params, 'topic').map(canonicalTechnologyLabel))],
     sort:
       sortValue && validSorts.has(sortValue as SortKey)
         ? (sortValue as SortKey)

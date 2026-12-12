@@ -104,7 +104,7 @@ for missing historical project tags/status. Categories remain source arrays.
 Top-level organization metadata comes from its latest exact-name participation.
 After a reviewed consolidation, the canonical profile supplies its description,
 website, logo and primary category. Explicit technology, topic and category
-labels from reviewed members are combined without synonym expansion. Older
+labels from reviewed members are combined. A small set of reviewed spelling variants is normalized for display. Older
 source labels/metadata remain in the source archive.
 
 The retained manual repository records are matched by exact normalized name.

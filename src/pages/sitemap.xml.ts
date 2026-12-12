@@ -1,7 +1,11 @@
 import type { APIRoute } from 'astro';
 import data from '../data/organizations.json';
 import publication from '../../data/official/publication.json';
-import { buildYearHubs, buildFirstTimeHub } from '../lib/hubs';
+import {
+  buildYearHubs,
+  buildFirstTimeHub,
+  buildPublishedTaxonomyHubs,
+} from '../lib/hubs';
 import { ORGANIZATIONS_PER_BATCH } from '../lib/directory-pagination';
 import type { Organization } from '../types';
 import { archiveModifiedDate } from '../lib/seo';
@@ -18,6 +22,7 @@ export const GET: APIRoute = ({ site }) => {
     '/categories/',
     ...organizations.map((org) => `/org/${org.slug}/`),
     ...buildYearHubs(organizations).map((hub) => `/year/${hub.year}/`),
+    ...buildPublishedTaxonomyHubs(organizations).map((hub) => hub.path),
     `/new-in-${buildFirstTimeHub(organizations).year}/`,
     ...Array.from(
       {
@@ -35,7 +40,9 @@ export const GET: APIRoute = ({ site }) => {
     // Profile links have separate manual curation dates that the archive
     // publication cannot describe. Do not invent lastmod values for them.
     const lastmod =
-      path === '/about/' || path.startsWith('/org/')
+      path === '/about/' ||
+      path.startsWith('/org/') ||
+      /^\/(?:technology|topic|category)\//.test(path)
         ? ''
         : `<lastmod>${modifiedDate}</lastmod>`;
     return `<url><loc>${escape(new URL(path, site ?? 'https://gsocorganizations.xyz').href)}</loc>${lastmod}</url>`;

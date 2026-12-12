@@ -4,8 +4,14 @@ import ContributionAnnouncement from '../../components/ContributionAnnouncement'
 import GitHubStarButton from '../../components/GitHubStarButton';
 import ParticipationChart from '../../components/ParticipationChart.astro';
 import organizationsData from '../../data/organizations.json';
-import { taxonomyFilterUrl } from '../../lib/hubs';
-import { organizationMetaDescription } from '../../lib/seo';
+import {
+  hubSlug,
+  taxonomyFilterUrl,
+  taxonomyPagePath,
+  type TaxonomyHubKind,
+} from '../../lib/hubs';
+import routes from '../../data/published-routes.json';
+import { organizationMetaDescription, organizationTitle } from '../../lib/seo';
 import type { Organization } from '../../types';
 
 export function getStaticPaths() {
@@ -20,6 +26,12 @@ interface Props {
 }
 
 const { organization } = Astro.props;
+const facetUrl = (kind: TaxonomyHubKind, label: string) => {
+  const path = taxonomyPagePath(kind, hubSlug(label));
+  return routes.taxonomyPages.includes(path)
+    ? path
+    : taxonomyFilterUrl(kind, label);
+};
 const primaryRepository = organization.repository.repositories[0];
 const repositoryFallback = organization.repository.organizationProfile;
 const initials = organization.name
@@ -73,7 +85,7 @@ const organizationStructuredData = [
 ---
 
 <BaseLayout
-  title={organization.name}
+  title={organizationTitle(organization)}
   description={organizationMetaDescription(organization)}
   pageAboutId={organizationEntityId}
   structuredData={organizationStructuredData}
@@ -152,10 +164,7 @@ const organizationStructuredData = [
               ? organization.categories
               : [organization.category]
             ).map((category) => (
-              <a
-                class="category-label"
-                href={taxonomyFilterUrl('category', category)}
-              >
+              <a class="category-label" href={facetUrl('category', category)}>
                 {category}
               </a>
             ))
@@ -169,10 +178,7 @@ const organizationStructuredData = [
             <div class="tag-row">
               {
                 organization.technologies.map((technology) => (
-                  <a
-                    class="tag"
-                    href={taxonomyFilterUrl('technology', technology)}
-                  >
+                  <a class="tag" href={facetUrl('technology', technology)}>
                     {technology}
                   </a>
                 ))
@@ -184,7 +190,7 @@ const organizationStructuredData = [
             <div class="tag-row">
               {
                 organization.topics.map((topic) => (
-                  <a class="tag muted" href={taxonomyFilterUrl('topic', topic)}>
+                  <a class="tag muted" href={facetUrl('topic', topic)}>
                     {topic}
                   </a>
                 ))

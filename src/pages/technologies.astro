@@ -1,7 +1,8 @@
 ---
 import HubIndexPage from '../components/HubIndexPage.astro';
 import data from '../data/organizations.json';
-import { buildTaxonomyHubs } from '../lib/hubs';
+import { buildTaxonomyHubs, taxonomyPagePath } from '../lib/hubs';
+import routes from '../data/published-routes.json';
 import type { Organization } from '../types';
 const hubs = buildTaxonomyHubs(data as Organization[], 'technology');
 ---
@@ -11,10 +12,14 @@ const hubs = buildTaxonomyHubs(data as Organization[], 'technology');
   description="Browse Google Summer of Code organizations by technology, using labels from Google’s public archive."
   eyebrow="Browse organizations"
   heading="GSoC technologies"
-  intro={`Select one of ${hubs.length} technologies to filter organizations in the Explorer using labels from Google’s archive.`}
+  intro={`Browse ${hubs.length} technologies from Google’s archive. Select a label to see matching organizations.`}
   hubs={hubs.map((hub) => ({
     label: hub.label,
-    href: hub.filterUrl,
+    href: routes.taxonomyPages.includes(
+      taxonomyPagePath('technology', hub.slug),
+    )
+      ? taxonomyPagePath('technology', hub.slug)
+      : hub.filterUrl,
     count: hub.organizationCount,
     detail: 'organization name records',
   }))}
@@ -23,12 +28,12 @@ const hubs = buildTaxonomyHubs(data as Organization[], 'technology');
     {
       question: 'Where do these labels come from?',
       answer:
-        'Technology, topic, and category labels come from Google’s organization records. Only whitespace and case variants are combined.',
+        'Technology, topic, and category labels come from Google’s organization records. The directory combines reviewed spelling variants and corrects clear typos.',
     },
     {
       question: 'How do I view organizations for a label?',
       answer:
-        'Select a label to open the Explorer with that filter applied. Technology, topic, and category filters can be combined with participation years.',
+        'Select a label to browse its organizations. Use the Explorer to combine technologies, topics, and categories with participation years.',
     },
     {
       question: 'Are these verified unique organizations?',

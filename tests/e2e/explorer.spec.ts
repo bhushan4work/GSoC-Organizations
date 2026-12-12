@@ -20,7 +20,16 @@ async function filters(page: Page, isMobile: boolean) {
 test('publishes canonical discovery metadata', async ({ page, request }) => {
   await page.goto('/?q=python');
   await ready(page);
-  await expect(page).toHaveTitle('GSoC Organizations');
+  await expect(page).toHaveTitle(
+    'GSoC Organizations: Projects & Tech Stacks (2016–2026)',
+  );
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Google Summer of Code Organizations',
+  );
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+    'content',
+    'summary_large_image',
+  );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
     'https://gsocorganizations.xyz/',
@@ -213,7 +222,7 @@ test('opens profile in a new tab by clicking the card body', async ({
   await page.locator('.org-card p').click();
   const popup = await popupPromise;
   await popup.waitForLoadState();
-  await expect(popup).toHaveTitle('NumFOCUS');
+  await expect(popup).toHaveURL(/\/org\/numfocus\/$/);
   await expect(
     popup.getByRole('heading', { level: 1, name: 'NumFOCUS' }),
   ).toBeVisible();

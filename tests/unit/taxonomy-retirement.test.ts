@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
-import redirects from '../../data/taxonomy-page-redirects.json';
+import legacyRedirects from '../../data/taxonomy-page-redirects.json';
+import publishedRoutes from '../../src/data/published-routes.json';
 import { onRequest } from '../../functions/_middleware.js';
 import { buildTaxonomyHubs } from '../../src/lib/hubs';
 import { filterOrganizations } from '../../src/lib/filter';
@@ -12,7 +13,7 @@ const organizations: Organization[] = JSON.parse(
 );
 
 describe('retired taxonomy URLs', () => {
-  it('redirects the 358 retired URLs to equivalent filtered results', async () => {
+  it('routes every legacy URL to its published page or equivalent filter', async () => {
     const hubs = new Map(
       (['technology', 'topic', 'category'] as const).flatMap((kind) =>
         buildTaxonomyHubs(organizations, kind).map(
@@ -20,19 +21,38 @@ describe('retired taxonomy URLs', () => {
         ),
       ),
     );
-    expect(Object.keys(redirects)).toHaveLength(358);
-    const next = vi.fn(async () => new Response('stale taxonomy HTML'));
-    for (const [path, target] of Object.entries(redirects)) {
+    const staticPaths = new Set(publishedRoutes.taxonomyPages);
+    expect(staticPaths).toContain('/technology/python/');
+    for (const [path, target] of Object.entries(legacyRedirects)) {
+      const next = vi.fn(async () => new Response('current taxonomy HTML'));
       const response = await onRequest({
         request: new Request(`https://gsocorganizations.xyz${path}`),
         next,
       });
+      if (staticPaths.has(path)) {
+        expect(response.status).toBe(200);
+        expect(next).toHaveBeenCalledOnce();
+        continue;
+      }
       expect(response.status).toBe(301);
-      expect(response.headers.get('Location')).toBe(
-        `https://gsocorganizations.xyz${target}`,
-      );
-      const url = new URL(target, 'https://gsocorganizations.xyz');
-      expect(url.pathname).toBe('/');
+      expect(next).not.toHaveBeenCalled();
+      const url = new URL(response.headers.get('Location')!);
+      expect(url.origin).toBe('https://gsocorganizations.xyz');
+      if (url.pathname !== '/') {
+        expect(staticPaths).toContain(url.pathname);
+        const matched = filterOrganizations(
+          organizations,
+          parseFilterState(new URL(target, url.origin).search),
+        );
+        expect(matched.map((org) => org.slug).sort()).toEqual(
+          hubs
+            .get(url.pathname)
+            ?.organizations.map((org) => org.slug)
+            .sort(),
+        );
+        continue;
+      }
+      expect(url.pathname + url.search).toBe(target);
       // Archive labels may change in later publications; retain old redirects.
       const hub = hubs.get(path);
       if (hub) {
@@ -45,19 +65,18 @@ describe('retired taxonomy URLs', () => {
         );
       }
     }
-    expect(next).not.toHaveBeenCalled();
   });
 
   it('combines canonical-host and taxonomy redirects without trusting incoming filter parameters', async () => {
     const response = await onRequest({
       request: new Request(
-        'https://gsoc-organizations-ael.pages.dev/technology/cpp?technology=JavaScript',
+        'https://gsoc-organizations-ael.pages.dev/technology/golang?technology=JavaScript',
       ),
       next: vi.fn(),
     });
     expect(response.status).toBe(301);
     expect(response.headers.get('Location')).toBe(
-      `https://gsocorganizations.xyz${redirects['/technology/cpp/']}`,
+      'https://gsocorganizations.xyz/technology/go/',
     );
   });
 

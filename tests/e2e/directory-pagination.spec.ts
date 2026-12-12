@@ -33,6 +33,9 @@ test('the full directory is reachable through links without JavaScript', async (
       visitedPages.add(path);
       const response = await page.goto(path);
       expect(response?.status()).toBe(200);
+      await expect(page.locator('.results-toolbar strong').first()).toHaveText(
+        organizations.length.toLocaleString('en-US'),
+      );
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
         'href',
         `https://gsocorganizations.xyz${path}`,

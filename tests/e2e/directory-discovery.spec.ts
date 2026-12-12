@@ -172,36 +172,55 @@ test('finds a reviewed organization by its earlier name and deduplicates its sav
   }
 });
 
-test('taxonomy indexes open matching Explorer filters with the homepage canonical', async ({
+test('taxonomy indexes link to canonical static pages and keep other labels filterable', async ({
   page,
 }) => {
   const cases = [
-    ['technology', '/technologies/', 'cpp'],
-    ['topic', '/topics/', 'ai'],
-    ['category', '/categories/', undefined],
-  ] as const;
-  for (const [kind, index, slug] of cases) {
-    const hubs = buildTaxonomyHubs(organizations as Organization[], kind);
-    const hub = (slug ? hubs.find((entry) => entry.slug === slug) : hubs[0])!;
+    ['/technologies/', 'Python', '/technology/python/'],
+    ['/topics/', 'machine learning', '/topic/machine-learning/'],
+    ['/categories/', 'Science and medicine', '/category/science-and-medicine/'],
+  ];
+  for (const [index, label, path] of cases) {
     await page.goto(index);
     await page
       .locator('.hub-index-grid a')
-      .filter({ has: page.getByText(hub.label, { exact: true }) })
+      .filter({ has: page.getByText(label, { exact: true }) })
       .click();
-    await expect(page).toHaveURL(new URL(hub.filterUrl, page.url()).href);
-    await expect(page.getByTestId('explorer')).toHaveAttribute(
-      'data-ready',
-      'true',
-    );
-    await expect(page.locator('.results-toolbar').first()).toContainText(
-      String(hub.organizationCount),
-    );
-    await expect(page.locator('.org-card')).toHaveCount(
-      Math.min(48, hub.organizationCount),
-    );
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
-      'https://gsocorganizations.xyz/',
+      `https://gsocorganizations.xyz${path}`,
+    );
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(label);
+    await expect(page.locator('.hub-org-grid a').first()).toHaveAttribute(
+      'href',
+      /^\/org\//,
     );
   }
+
+  await page.goto('/org/numfocus/');
+  await expect(page).toHaveTitle(
+    'NumFOCUS GSoC Projects (2016–2026) | GSoC Organizations',
+  );
+  await expect(
+    page
+      .locator('.hero-taxonomy')
+      .getByRole('link', { name: 'Python', exact: true }),
+  ).toHaveAttribute('href', '/technology/python/');
+
+  const hub = buildTaxonomyHubs(organizations as Organization[], 'topic').find(
+    (entry) => entry.slug === 'ai',
+  )!;
+  await page.goto('/topics/');
+  await page
+    .locator('.hub-index-grid a')
+    .filter({ has: page.getByText(hub.label, { exact: true }) })
+    .click();
+  await expect(page).toHaveURL(new URL(hub.filterUrl, page.url()).href);
+  await expect(page.locator('.org-card')).toHaveCount(
+    Math.min(48, hub.organizationCount),
+  );
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://gsocorganizations.xyz/',
+  );
 });

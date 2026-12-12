@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { identityName, sourceUrl } from './official-records.mjs';
 import { applyIdentityReviews } from './identity-reviews.mjs';
 import { applyContributionGuides } from './contribution-guides.mjs';
+import { canonicalTechnologyLabel } from '../../src/lib/taxonomy-labels.mjs';
 
 export const hash = (value) => createHash('sha256').update(value).digest('hex');
 const baseSlug = (name) =>
@@ -31,10 +32,17 @@ export function runtimeSlugs(groups) {
   );
 }
 
+function displayFacetLabel(field, label) {
+  return field === 'technologies' || field === 'topics'
+    ? canonicalTechnologyLabel(label)
+    : label;
+}
+
 function facetLabels(groups, field) {
   const labels = new Map();
   for (const group of groups)
-    for (const label of group[field]) {
+    for (const rawLabel of group[field]) {
+      const label = displayFacetLabel(field, rawLabel);
       const key = identityName(label);
       const variants = labels.get(key) ?? new Map();
       variants.set(label, (variants.get(label) ?? 0) + 1);
@@ -110,7 +118,9 @@ export function buildRuntime(
     }));
     const tags = (field) => [
       ...new Set(
-        group[field].map((label) => facets[field].get(identityName(label))),
+        group[field].map((label) =>
+          facets[field].get(identityName(displayFacetLabel(field, label))),
+        ),
       ),
     ];
     const categories = tags('categories');

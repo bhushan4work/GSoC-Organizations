@@ -1,0 +1,89 @@
+---
+import HubPage from '../../components/HubPage.astro';
+import data from '../../data/organizations.json';
+import {
+  buildPublishedTaxonomyHubs,
+  relatedTaxonomyHubs,
+  taxonomyPagePath,
+  type TaxonomyHub,
+} from '../../lib/hubs';
+import type { Organization } from '../../types';
+
+export function getStaticPaths() {
+  const hubs = buildPublishedTaxonomyHubs(data as Organization[]);
+  return hubs.map((hub) => ({
+    params: { kind: hub.kind, slug: hub.slug },
+    props: {
+      hub,
+      related: relatedTaxonomyHubs(
+        hub,
+        hubs.filter((candidate) => candidate.kind === hub.kind),
+        3,
+      ),
+    },
+  }));
+}
+
+interface Props {
+  hub: ReturnType<typeof buildPublishedTaxonomyHubs>[number];
+  related: TaxonomyHub[];
+}
+
+const { hub, related } = Astro.props;
+const sections = {
+  technology: { label: 'Technologies', path: '/technologies/' },
+  topic: { label: 'Topics', path: '/topics/' },
+  category: { label: 'Categories', path: '/categories/' },
+} as const;
+const section = sections[hub.kind];
+const subject =
+  hub.kind === 'technology' ? `using ${hub.label}` : `in ${hub.label}`;
+const heading = `GSoC Organizations ${subject}`;
+const description = `Explore ${hub.organizationCount} Google Summer of Code organizations ${subject}. Find past projects, repositories, and contribution guides.`;
+const featuredOrganizations = hub.organizations
+  .filter(
+    (organization) =>
+      organization.contributionGuide &&
+      organization.contributionHint &&
+      organization.repository.repositories[0]?.verified,
+  )
+  .slice(0, 3);
+---
+
+<HubPage
+  title={heading}
+  description={description}
+  eyebrow={section.label}
+  heading={heading}
+  intro={hub.guide}
+  listHeading={`${hub.label} organizations`}
+  organizations={hub.organizations}
+  featuredOrganizations={featuredOrganizations}
+  breadcrumbs={[
+    { label: 'Organizations', href: '/' },
+    { label: section.label, href: section.path },
+    { label: hub.label },
+  ]}
+  stats={[
+    { label: 'Organizations', value: hub.organizationCount.toLocaleString() },
+    {
+      label: 'Project records across these organizations',
+      value: hub.totalProjects.toLocaleString(),
+    },
+    { label: 'Program years', value: hub.years.length.toLocaleString() },
+  ]}
+  faqs={[
+    {
+      question: 'What does this list include?',
+      answer: `These organizations list ${hub.label} in Google’s GSoC archive. Check the organization’s own project ideas and contribution guide for current opportunities.`,
+    },
+  ]}
+  relatedLinks={[
+    { label: 'Combine filters in the Explorer', href: hub.filterUrl },
+    ...related.map((candidate) => ({
+      label: candidate.label,
+      href: taxonomyPagePath(candidate.kind, candidate.slug),
+    })),
+    { label: `All ${section.label.toLowerCase()}`, href: section.path },
+  ]}
+/>

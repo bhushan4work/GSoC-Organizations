@@ -516,5 +516,5 @@ Repository coverage and the missing-repository checklist below are a publication
 - Historical project status and project-level tags are often absent. No successful/failed status or technology is guessed.
 - A participation with no public projects is shown as having no public project records; it is not described as a failed program.
 - “Names first seen” means first seen under that name within 2016 onward coverage, not confirmed first participation in GSoC.
-- The canonical profile supplies current descriptive metadata; explicit labels from reviewed members are retained without synonym expansion.
+- The canonical profile supplies current descriptive metadata; explicit labels from reviewed members are retained, with reviewed spelling variants normalized for display.
 - Repository destinations come from the separately curated file; 407 input entries are retained. Only an explicit identity review can preserve an existing manually verified member destination on a canonical profile that has none; verification flags and dates are not changed.

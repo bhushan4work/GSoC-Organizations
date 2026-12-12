@@ -1,5 +1,20 @@
 import type { Organization } from '../types';
 
+export function yearRange(years: readonly number[]) {
+  const first = Math.min(...years);
+  const last = Math.max(...years);
+  return first === last ? String(first) : `${first}–${last}`;
+}
+
+export function organizationTitle(
+  organization: Pick<Organization, 'name' | 'years'>,
+) {
+  const period = organization.years.length
+    ? ` (${yearRange(organization.years)})`
+    : '';
+  return `${organization.name} GSoC Projects${period} | GSoC Organizations`;
+}
+
 export function organizationMetaDescription(
   organization: Pick<Organization, 'name' | 'years' | 'totalProjects'>,
 ) {

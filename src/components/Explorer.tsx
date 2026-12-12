@@ -32,6 +32,7 @@ export default function Explorer({
   profileAliases = {},
   shortlistOnly = false,
   initialPage = 1,
+  heading = 'GSoC Organizations',
 }: {
   initialOrganizations: OrganizationSummary[];
   options: DirectoryFilterOptions;
@@ -40,6 +41,7 @@ export default function Explorer({
   profileAliases?: Record<string, string>;
   shortlistOnly?: boolean;
   initialPage?: number;
+  heading?: string;
 }) {
   const [state, setState] = useState<FilterState>(defaultFilters);
   const [bookmarks, setBookmarks] = useState<string[]>([]);
@@ -214,7 +216,7 @@ export default function Explorer({
                 height="512"
               />
               <div className="directory-title">
-                <h1>GSoC Organizations</h1>
+                <h1>{heading}</h1>
               </div>
             </a>
           </div>

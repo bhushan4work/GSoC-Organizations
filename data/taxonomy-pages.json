@@ -1,0 +1,25 @@
+{
+  "technology": {
+    "python": "Python work spans scientific libraries, web applications, and developer tools. Start with a project whose setup and tests you can run locally. For umbrella organizations, choose a participating subproject before looking for an issue.",
+    "javascript": "Look for browser tools, web interfaces, and server applications. Check the project’s package manager and test commands before taking on a change that spans several parts of the application.",
+    "cpp": "C++ projects range from compilers and graphics tools to scientific software. Pick a component you can build and test locally, then check its supported compiler and platform requirements.",
+    "java": "Java projects can involve build tools, data processing, or applications. Check the required JDK version and try the project’s Maven or Gradle tests before choosing an issue.",
+    "rust": "Explore Rust projects in systems software, tooling, and data infrastructure. Check the repository’s toolchain and feature flags, then start with tests for a single crate.",
+    "typescript": "TypeScript appears in web applications, libraries, and tooling. Find the package that owns the code you want to change, and run its type checks and tests.",
+    "node-js": "Explore Node.js command-line tools, web services, and JavaScript build tooling. Use the Node version and package manager specified by each repository.",
+    "react": "Explore React interfaces for developer tools, dashboards, and user applications. Look for a focused component or accessibility issue you can verify in a local browser.",
+    "go": "Go projects often include network services, Kubernetes tools, and command-line programs. Run the tests for the relevant Go module and read its contribution guide before proposing a change.",
+    "vue-js": "Explore Vue interfaces for web applications and developer tools. Check the project’s Vue version, then run the development server and verify a small change in the browser."
+  },
+  "topic": {
+    "machine-learning": "Compare projects in model tooling, data preparation, and applied machine learning. Check which examples and tests work with public datasets and the hardware you have.",
+    "compilers": "Explore projects involving language front ends, intermediate representations, and code generation. Start with a small compiler test case you can reproduce and explain.",
+    "security": "Browse projects working on security tools and software protections. Use each project’s contribution or disclosure process when you encounter a security issue."
+  },
+  "category": {
+    "science-and-medicine": "Explore software for scientific computing, research, and healthcare. Start with a documented example or public test dataset so you can verify your changes without needing access to private data.",
+    "programming-languages": "Compare language implementations, runtimes, and tooling. Check which implementation or subproject the organization mentors before choosing an issue.",
+    "development-tools": "Explore software for building, testing, and maintaining other projects. Try a real workflow with the tool first so you can describe the problem and verify your fix.",
+    "infrastructure-and-cloud": "Compare cloud platforms, deployment tools, and infrastructure projects. Look for a documented local environment or test harness before taking on a change that needs a cluster."
+  }
+}

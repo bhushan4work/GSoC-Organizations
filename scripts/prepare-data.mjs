@@ -1,5 +1,11 @@
 import fs from 'node:fs';
 import { hash, buildRuntime } from './lib/runtime-data.mjs';
+import {
+  buildPublishedTaxonomyHubs,
+  hubSlug,
+  taxonomyPagePath,
+} from '../src/lib/hubs.ts';
+import { canonicalTechnologyLabel } from '../src/lib/taxonomy-labels.mjs';
 
 const read = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 if (
@@ -56,6 +62,37 @@ for (const redirect of read('data/profile-redirects.json')) {
     throw new Error(`Invalid profile redirect: ${redirect.from}`);
   redirectSources.add(redirect.from);
 }
+const taxonomyPages = new Set(
+  buildPublishedTaxonomyHubs(organizations).map((hub) => hub.path),
+);
+const taxonomyRedirects = Object.fromEntries(
+  Object.entries(read('data/taxonomy-page-redirects.json'))
+    .filter(([from]) => !taxonomyPages.has(from))
+    .map(([from, target]) => {
+      const kind = from.split('/')[1];
+      const labels = new URL(
+        target,
+        'https://gsocorganizations.xyz',
+      ).searchParams.getAll(kind);
+      const destinations = new Set(
+        labels.map((label) =>
+          taxonomyPagePath(
+            kind,
+            hubSlug(
+              kind === 'category' ? label : canonicalTechnologyLabel(label),
+            ),
+          ),
+        ),
+      );
+      const [destination] = destinations;
+      return [
+        from,
+        destinations.size === 1 && taxonomyPages.has(destination)
+          ? destination
+          : target,
+      ];
+    }),
+);
 fs.mkdirSync('src/data', { recursive: true });
 fs.mkdirSync('api', { recursive: true });
 fs.writeFileSync(
@@ -75,6 +112,8 @@ fs.writeFileSync(
       ]),
     ),
     profiles: organizations.map((organization) => `/org/${organization.slug}/`),
+    taxonomyPages: [...taxonomyPages],
+    taxonomyRedirects,
     logos: organizations
       .map((organization) => organization.logo)
       .filter(Boolean),

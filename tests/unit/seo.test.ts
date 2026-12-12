@@ -140,6 +140,15 @@ describe('search metadata and sitemap', () => {
       expect(urls).not.toContain(
         `https://gsocorganizations.xyz${redirect.from}`,
       );
+    for (const path of [
+      '/technology/python/',
+      '/topic/machine-learning/',
+      '/category/science-and-medicine/',
+    ])
+      expect(urls).toContain(`https://gsocorganizations.xyz${path}`);
+    expect(urls).not.toContain(
+      'https://gsocorganizations.xyz/technology/golang/',
+    );
     expect(urls).not.toContain('https://gsocorganizations.xyz/shortlist/');
     expect(urls).not.toContain('https://gsocorganizations.xyz/privacy/');
     const year = entries.find(
