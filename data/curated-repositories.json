@@ -28,7 +28,14 @@
   "EROFS filesystem": {
     "repositories": [
       {
-        "label": "EROFS userspace tools (erofs-utils)",
+        "label": "EROFS filesystem project repositories",
+        "url": "https://github.com/erofs",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-12"
+      },
+      {
+        "label": "EROFS userspace tools community development",
         "url": "https://github.com/erofs/erofs-utils",
         "host": "GitHub",
         "verified": true,
