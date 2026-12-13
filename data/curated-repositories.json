@@ -6319,11 +6319,25 @@
   "Intel Video and Audio for Linux": {
     "repositories": [
       {
-        "label": "Intel libXCam source",
+        "label": "libXCam (official GitHub repository)",
         "url": "https://github.com/intel/libxcam",
         "host": "GitHub",
         "verified": true,
-        "lastChecked": "2026-12-12"
+        "lastChecked": "2026-12-13"
+      },
+      {
+        "label": "GStreamer (official freedesktop.org GitLab)",
+        "url": "https://gitlab.freedesktop.org/gstreamer/gstreamer",
+        "host": "GitLab",
+        "verified": true,
+        "lastChecked": "2026-12-13"
+      },
+      {
+        "label": "FFmpeg (official Git repository)",
+        "url": "https://git.ffmpeg.org/ffmpeg.git",
+        "host": "Self-hosted Git",
+        "verified": true,
+        "lastChecked": "2026-12-13"
       }
     ],
     "organizationProfile": "https://github.com/intel",
