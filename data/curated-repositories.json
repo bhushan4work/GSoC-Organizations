@@ -5769,6 +5769,19 @@
     "organizationProfile": "https://github.com/NetBSD",
     "source": "manual"
   },
+  "Canadian Centre for Computational Genomics": {
+    "repositories": [
+      {
+        "label": "Official repositories",
+        "url": "https://github.com/c3g",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-09"
+      }
+    ],
+    "organizationProfile": "https://github.com/c3g",
+    "source": "manual"
+  },
   "UC OSPO": {
     "repositories": [
       {
