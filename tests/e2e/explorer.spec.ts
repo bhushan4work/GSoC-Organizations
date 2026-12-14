@@ -742,8 +742,18 @@ test('mobile has no horizontal overflow and metrics remain centered', async ({
       'center',
     );
     await page.getByRole('button', { name: /^Filters/ }).click();
-    await expect(
-      page.getByRole('button', { name: 'Close filters' }).locator('svg'),
-    ).toBeVisible();
+    const closeButton = page.getByRole('button', { name: 'Close filters' });
+    const closeIcon = closeButton.locator('svg');
+    await expect(closeIcon).toBeVisible();
+    const [buttonBox, iconBox] = await Promise.all([
+      closeButton.boundingBox(),
+      closeIcon.boundingBox(),
+    ]);
+    expect(iconBox!.x + iconBox!.width / 2).toBeCloseTo(
+      buttonBox!.x + buttonBox!.width / 2,
+    );
+    expect(iconBox!.y + iconBox!.height / 2).toBeCloseTo(
+      buttonBox!.y + buttonBox!.height / 2,
+    );
   }
 });

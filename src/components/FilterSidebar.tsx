@@ -192,7 +192,7 @@ export default function FilterSidebar({
           )}
           {onClose && (
             <button
-              className="icon-button filter-close-button mobile-only"
+              className="icon-button filter-close-button"
               type="button"
               aria-label="Close filters"
               onClick={onClose}

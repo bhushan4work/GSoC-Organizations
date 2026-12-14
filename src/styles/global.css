@@ -1435,7 +1435,7 @@ a.category-label:hover {
   }
 }
 
-.mobile-only {
+.filter-close-button {
   display: none;
 }
 
@@ -2468,9 +2468,12 @@ a.category-label:hover {
     display: none;
   }
 
-  .filter-trigger,
-  .mobile-only {
+  .filter-trigger {
     display: inline-flex;
+  }
+
+  .filter-close-button {
+    display: grid;
   }
 
   .hub-link-grid {
