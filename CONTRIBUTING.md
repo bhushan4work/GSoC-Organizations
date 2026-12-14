@@ -261,17 +261,10 @@ acceptance. If the CLA status remains missing after you sign, ask a maintainer
 to recheck it through **Actions → CLA → Run workflow**. You do not need to sign
 again if your CLA v1.0 acceptance is already recorded.
 
-## Contributor milestones
+## First merged contribution
 
 The project posts a thank-you message after a contributor's first merged pull
-request. After five meaningful merged pull requests, the contributor is invited
-to apply to the [collaborator program](./COLLABORATOR_PROGRAM.md).
-
-Five merged pull requests establish eligibility; they do not automatically
-grant repository or write access. Applications are reviewed for contribution
-quality, reliability, community conduct, review experience, and current project
-needs. Accepted applicants begin in the moderation stage. Write access requires
-a separate request and explicit approval from the Project Owner.
+request.
 
 ## Getting help
 

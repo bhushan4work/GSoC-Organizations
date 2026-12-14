@@ -9,8 +9,6 @@ All notable project changes are documented in this file.
 - Replaced the custom community-source license with the standard GNU Affero
   General Public License v3.0 for the project's original source code, with a
   separate notice for branding and third-party materials.
-- Defined a staged collaborator program: limited moderation comes first, while
-  write access requires a separate request and explicit Project Owner approval.
 
 ### Added
 
@@ -55,8 +53,8 @@ The first public release of GSoC Organizations.
 - Browser-local saved organizations and responsive desktop and mobile layouts.
 - Static SEO hub pages for years, technologies, topics, and categories.
 - Curated repository-link workflow with validation and contributor guidance.
-- Automated quality checks, CLA verification, issue claiming, contributor
-  milestones, and collaborator applications.
+- Automated quality checks, CLA verification, issue claiming, and first-merge
+  recognition.
 
 [1.0.0]: https://github.com/rohanmalhotracodes/GSoC-Organizations/releases/tag/v1.0.0
 [1.1.0]: https://github.com/rohanmalhotracodes/GSoC-Organizations/releases/tag/v1.1.0

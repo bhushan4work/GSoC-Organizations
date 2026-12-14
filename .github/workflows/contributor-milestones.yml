@@ -1,4 +1,4 @@
-name: Contributor milestones
+name: First merged contribution
 
 on:
   pull_request_target:
@@ -14,7 +14,7 @@ jobs:
     if: github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     steps:
-      - name: Recognize contributor milestones
+      - name: Congratulate first-time contributors
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         with:
           script: |
@@ -35,6 +35,9 @@ jobs:
               ({ user, merged_at }) => user?.login === contributor && merged_at,
             ).length;
 
+            if (mergedCount !== 1) return;
+
+            const marker = '<!-- gsoc-organizations-first-merge -->';
             const comments = await github.paginate(github.rest.issues.listComments, {
               owner,
               repo,
@@ -42,27 +45,11 @@ jobs:
               per_page: 100,
             });
 
-            const postOnce = async (marker, body) => {
-              if (comments.some(({ body: comment }) => comment?.includes(marker))) return;
-              await github.rest.issues.createComment({
-                owner,
-                repo,
-                issue_number: pull.number,
-                body: `${marker}\n${body}`,
-              });
-            };
+            if (comments.some(({ body }) => body?.includes(marker))) return;
 
-            if (mergedCount === 1) {
-              await postOnce(
-                '<!-- gsoc-organizations-first-merge -->',
-                `🎉 Congratulations @${contributor} on your first merged contribution to GSoC Organizations! Thank you for helping make the directory more useful for future open-source contributors.`,
-              );
-            }
-
-            if (mergedCount === 5) {
-              const applicationUrl = `https://github.com/${owner}/${repo}/issues/new?template=collaborator-application.yml`;
-              await postOnce(
-                '<!-- gsoc-organizations-fifth-merge -->',
-                `🌟 Congratulations @${contributor} on five merged contributions! You are now eligible to [apply for the collaborator program's moderation stage](${applicationUrl}). Eligibility starts the review process and does not grant repository or write access. Write access requires a separate request and explicit Project Owner approval.`,
-              );
-            }
+            await github.rest.issues.createComment({
+              owner,
+              repo,
+              issue_number: pull.number,
+              body: `${marker}\n🎉 Congratulations @${contributor} on your first merged contribution to GSoC Organizations! Thank you for helping make the directory more useful for future open-source contributors.`,
+            });
