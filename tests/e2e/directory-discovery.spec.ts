@@ -80,24 +80,32 @@ test('links to project pages, support, and the creator’s profiles from the foo
   await expect(creator.getByRole('link')).toHaveCount(3);
 
   const destinations = [
-    ['About', '/project/', 'About'],
-    ['Getting started', '/getting-started/', 'Getting started'],
+    ['About', '/project/', 'About', 'About'],
+    [
+      'Getting started',
+      '/getting-started/',
+      'Getting started',
+      'Getting Started',
+    ],
     [
       'Data sources & methodology',
       '/about/',
       'Data sources and acknowledgment',
+      'Data Sources & Methodology',
     ],
-    ['Privacy policy', '/privacy/', 'Privacy policy'],
+    ['Privacy policy', '/privacy/', 'Privacy policy', 'Privacy Policy'],
   ];
-  for (const [label, path, heading] of destinations) {
+  for (const [label, path, heading, title] of destinations) {
     await project.getByRole('link', { name: label, exact: true }).click();
     await expect(page).toHaveURL(path);
+    await expect(page).toHaveTitle(`${title} | GSoC Organizations`);
     await expect(
       page.getByRole('heading', { name: heading, level: 1 }),
     ).toBeVisible();
   }
   await help.getByRole('link', { name: 'Contact us' }).click();
   await expect(page).toHaveURL('/contact/');
+  await expect(page).toHaveTitle('Contact Us | GSoC Organizations');
   await expect(
     page.getByRole('heading', { name: 'Contact us', level: 1 }),
   ).toBeVisible();
