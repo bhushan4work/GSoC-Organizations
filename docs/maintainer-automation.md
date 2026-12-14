@@ -1,9 +1,10 @@
 # Maintainer automation
 
-The organization archive is currently withdrawn. Deployment publishes the
-unavailable page, the acknowledgment, and empty runtime data placeholders.
-It does not rebuild the removed archive. Curated repository destinations are
-validated separately in `data/curated-repositories.json`.
+Production builds generate the directory from the
+[published Google archive](./official-data-import.md#publication-and-refresh)
+and checked-in curation files, including `data/curated-repositories.json`.
+Deployments use the committed archive snapshot. Refreshing the source archive
+is a separate maintainer task.
 
 ## Pull-request auto-merge
 

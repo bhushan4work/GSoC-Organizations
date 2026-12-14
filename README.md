@@ -38,24 +38,27 @@ website. Historical participation does not confirm selection for a future progra
 |  **2016–2026**   |         **645**          |       **2,135**       |       **12,047**       |
 
 Counts describe the [published source archive](./data/official/publication.json).
-The source has **645 exact-name groups**, not a verified count of distinct
-communities. The directory currently shows **532 profiles** after
-[87 documented identity reviews](./docs/organization-identity-review.md).
-Confirmed historical names share a profile; uncertain identities remain separate.
+The archive groups records by organization name. Confirmed historical names
+share a directory profile after [manual review](./docs/organization-identity-review.md).
+The [live directory](https://gsocorganizations.xyz/) shows the current profile count.
 
 ## What you can do
 
-- **Search and filter:** narrow the directory by participation year, category,
+- **Search and filter.** Narrow the directory by participation year, category,
   technology, and topic, with sorting options to compare results.
-- **Explore organization profiles:** see descriptions, technologies, topics,
+- **Explore organization profiles.** See descriptions, technologies, topics,
   participation years, and archived project counts.
-- **Read project histories:** switch between years to find project descriptions,
+- **Read project histories.** Switch between years to find project descriptions,
   contributor names, official GSoC pages, and available code-submission links.
-- **Follow verified repository links:** reach manually curated source-code
-  destinations where contributors have verified them.
-- **Save a shortlist:** bookmark organizations in your browser without creating
-  an account. Saved organizations stay on that browser and device.
-- **Browse on desktop or mobile:** use a responsive directory with accessible
+- **Find official websites and repositories.** Open an organization profile to
+  follow links to its website and verified source-code destination, when available.
+- **Save and share a shortlist.** Bookmark organizations in your browser and use
+  **Copy share link** in **Saved organizations** to share the list. Anyone with
+  the link can open it, and their own bookmarks stay intact.
+- **Compare organizations side by side.** Compare up to ten organizations by
+  participation, technologies, project counts, and links. Use **Copy share link**
+  to send the comparison.
+- **Browse on desktop or mobile.** Use a responsive directory with accessible
   controls and keyboard navigation.
 
 ## Interface
@@ -79,7 +82,8 @@ GSoC and code-submission pages.
 
 ![NumFOCUS historical projects with 2017 selected](./docs/screenshots/project-history.png)
 
-Screenshots show the current local interface using the replacement Google archive.
+The illustrated [Getting Started guide](https://gsocorganizations.xyz/getting-started/)
+shows how to save, compare, and share organizations, and find code from past projects.
 
 ## Data provenance and acknowledgment
 
@@ -108,10 +112,10 @@ receipts. It does not use the withdrawn third-party dataset, rename mappings, or
 technology/topic normalization tables. Contributor display names are preserved
 as supplied by Google.
 
-Different organization names are kept separate rather than automatically treated
-as renames. Google's public record counts sometimes differ from its program
-headline totals, and some historical fields are missing. These gaps are disclosed
-in the [manual review checklist](./docs/data-discrepancies.md).
+The directory combines historical names when a manual identity review confirms
+they belong to the same community. Google's public record counts sometimes differ
+from its program headline totals, and some historical fields are missing. These
+gaps are disclosed in the [manual review checklist](./docs/data-discrepancies.md).
 
 Builds use the tracked source archive and cached logos; they do not depend on a
 live API. Verified repository destinations and project-link corrections are kept
@@ -195,8 +199,4 @@ owners' rights and are not relicensed by this project.
 
 <p align="center">
   If this project helps you, consider giving it a star and helping improve the directory.
-</p>
-
-<p align="center">
-  <sub>The README views badge counts badge loads, not website visitors.</sub>
 </p>
