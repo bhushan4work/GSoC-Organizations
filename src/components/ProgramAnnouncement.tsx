@@ -1,28 +1,15 @@
-import { defaultFilters } from '../lib/filter';
-import { serializeFilterState } from '../lib/url-state';
-
-export default function ProgramAnnouncement({
-  latestYear,
-  embedded = false,
-  compact = false,
-}: {
-  latestYear: number;
-  embedded?: boolean;
-  compact?: boolean;
-}) {
-  const years = Array.from({ length: 8 }, (_, index) => latestYear - index);
-  const legacyUrl = `/${serializeFilterState({ ...defaultFilters, years })}`;
-
+export default function ProgramAnnouncement() {
   return (
     <aside
-      className={`program-announcement${embedded ? ' is-embedded' : ''}${compact ? ' is-compact' : ''}`}
+      className="notice-banner program-announcement"
       aria-label="GSoC 2027 announcement"
     >
       <p>
-        <strong>GSoC 2027 has been announced.</strong> Explore organizations
-        that participated every year from {years.at(-1)} to {latestYear}.
+        <strong>GSoC 2027 has been announced.</strong>{' '}
+        <a href="https://opensource.googleblog.com/2026/12/collaborate-code-create-gsoc-2027-is-here.html">
+          Read Google’s announcement
+        </a>
       </p>
-      <a href={legacyUrl}>Browse legacy organizations</a>
     </aside>
   );
 }

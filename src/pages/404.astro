@@ -1,12 +1,16 @@
 ---
+import DirectoryHeader from '../components/DirectoryHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Page not found | GSoC Organizations" noindex>
-  <main class="empty-page">
-    <span class="eyebrow">404</span>
-    <h1>That page is not in the archive.</h1>
-    <p>The link may be old, or the organization name may have changed.</p>
-    <a class="button primary-button" href="/">Browse organizations</a>
+  <main class="prose-page">
+    <DirectoryHeader />
+    <section class="empty-page">
+      <span class="eyebrow">404</span>
+      <h1>That page is not in the archive.</h1>
+      <p>The link may be old, or the organization name may have changed.</p>
+      <a class="button primary-button" href="/">Browse organizations</a>
+    </section>
   </main>
 </BaseLayout>

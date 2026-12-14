@@ -8,7 +8,7 @@ export function isDirectoryPath(pathname) {
     /^\/(?:org|organization-logos|organizations|year|technology|topic|category)(?:\/|$)/.test(
       pathname,
     ) ||
-    /^\/(?:years|technologies|topics|categories|shortlist)\/?$/.test(
+    /^\/(?:years|technologies|topics|categories|shortlist|compare)\/?$/.test(
       pathname,
     ) ||
     /^\/new-in-\d+\/?$/.test(pathname)

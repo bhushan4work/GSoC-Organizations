@@ -30,6 +30,18 @@ All notable project changes are documented in this file.
 - Added daily claim-inactivity maintenance with a seven-day reminder and
   automatic release after fourteen days without contributor progress.
 
+## [1.1.0]
+
+- Compare up to ten organizations side by side and share the comparison by link.
+- Save organizations from cards and profiles, and share a shortlist that others
+  can open without changing their own bookmarks.
+- Find official websites, repositories, project charts, and available code
+  submissions from organization profiles.
+- Follow the new illustrated Getting started guide and use the updated About,
+  privacy, and contact pages.
+- Consolidated verified historical organization names and redirected former
+  profile URLs to the combined records.
+
 ## [1.0.0] — 2026-11-09
 
 The first public release of GSoC Organizations.
@@ -47,3 +59,4 @@ The first public release of GSoC Organizations.
   milestones, and collaborator applications.
 
 [1.0.0]: https://github.com/rohanmalhotracodes/GSoC-Organizations/releases/tag/v1.0.0
+[1.1.0]: https://github.com/rohanmalhotracodes/GSoC-Organizations/releases/tag/v1.1.0

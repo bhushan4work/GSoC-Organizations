@@ -1,4 +1,5 @@
 ---
+import DirectoryHeader from '../components/DirectoryHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
@@ -7,26 +8,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   noindex
 >
   <main class="prose-page">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="/">Organizations</a><span>/</span><span aria-current="page"
-        >Privacy policy</span
-      >
-    </nav>
+    <DirectoryHeader />
     <div class="page-intro">
-      <span class="eyebrow">Privacy by default</span>
       <h1>Privacy policy</h1>
-      <p>
-        GSoC Organizations is designed to work without accounts, advertising, or
-        behavioral tracking. Last updated 6 November 2026.
-      </p>
     </div>
     <div class="prose-grid">
       <article class="detail-card prose-card">
         <h2>Information we collect</h2>
         <p>
-          The site does not collect personal information, create user profiles,
-          run analytics, or serve advertising. There are no account, payment, or
-          newsletter forms.
+          If you use the <a href="/contact/">contact form</a>, we receive your
+          email address, message, and optional name to respond to your inquiry.
+          <a href="https://formsubmit.co/privacy.pdf">FormSubmit</a> processes submissions
+          and forwards them to the maintainer by email.
         </p>
       </article>
       <article class="detail-card prose-card">
@@ -42,12 +35,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <article class="detail-card prose-card">
         <h2>External websites</h2>
         <p>
-          Organization websites, source repositories, LinkedIn, GitHub, and the
-          official GSoC website are third-party services with their own privacy
-          practices. To display the current repository star count, your browser
-          requests public repository metadata from GitHub without an account
-          token. GitHub may process connection data under its own privacy terms.
-          Following an external link leaves this site.
+          Links to organization websites, code repositories, social profiles,
+          and Google’s Summer of Code website take you to sites with their own
+          privacy practices.
+        </p>
+        <p>
+          Your browser requests the public repository star count directly from
+          GitHub. GitHub may process connection details when it receives that
+          request.
         </p>
       </article>
       <article class="detail-card prose-card">
@@ -58,12 +53,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             href="https://github.com/rohanmalhotracodes/GSoC-Organizations"
             target="_blank"
             rel="noreferrer">GitHub repository ↗</a
-          >. Privacy questions can be raised through the repository or sent to
-          <a
-            href="https://www.linkedin.com/in/rohanmalhotracodes/"
-            target="_blank"
-            rel="noreferrer">Rohan Malhotra on LinkedIn ↗</a
-          >.
+          >. Use the <a href="/contact/">contact form</a> for privacy questions.
         </p>
       </article>
     </div>

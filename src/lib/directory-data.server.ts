@@ -1,6 +1,6 @@
 import data from '../data/organizations.json';
 import publishedRoutes from '../data/published-routes.json';
-import type { Organization } from '../types';
+import type { ComparisonOrganization, Organization } from '../types';
 import {
   directoryFilterOptions,
   summarizeOrganization,
@@ -8,11 +8,16 @@ import {
 import { ORGANIZATIONS_PER_BATCH } from './directory-pagination';
 import { sortOrganizations } from './filter';
 
+const records = new Map((data as Organization[]).map((org) => [org.slug, org]));
 const organizations = sortOrganizations(
-  (data as Organization[]).map(summarizeOrganization),
+  [...records.values()].map(summarizeOrganization),
   'recent',
 );
-export const directoryJson = JSON.stringify(organizations);
+const directoryRecords: ComparisonOrganization[] = organizations.map((org) => ({
+  ...org,
+  website: records.get(org.slug)!.website,
+}));
+export const directoryJson = JSON.stringify(directoryRecords);
 export const directoryDataUrl = publishedRoutes.directoryDataUrl;
 export const directoryDataFile = directoryDataUrl
   .split('/')

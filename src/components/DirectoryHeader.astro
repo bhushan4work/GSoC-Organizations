@@ -1,44 +1,17 @@
 ---
-import { directoryOptions } from '../lib/directory-data.server';
 import GitHubStarButton from './GitHubStarButton';
-import ProgramAnnouncement from './ProgramAnnouncement';
 ---
 
-<header class="directory-header hub-directory-header">
-  <div class="directory-brand">
-    <a
-      class="directory-brand-link"
-      href="/"
-      aria-label="GSoC Organizations home"
-    >
-      <img
-        class="gsoc-mark"
-        src="/brand/gsoc-organizations-logo.svg"
-        alt=""
-        width="512"
-        height="512"
-      />
-      <div class="directory-title">
-        <span class="directory-site-title">GSoC Organizations</span>
-      </div>
-    </a>
-  </div>
-  <form class="global-search" role="search" action="/" method="get">
-    <label class="sr-only" for="hub-organization-search"
-      >Search organizations</label
-    >
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="10.75" cy="10.75" r="6.75"></circle>
-      <path d="m15.75 15.75 4.25 4.25"></path>
-    </svg>
-    <input
-      id="hub-organization-search"
-      name="q"
-      type="search"
-      placeholder="Search organizations, technologies, topics…"
-      autocomplete="off"
+<header class="secondary-header">
+  <a class="directory-brand-link" href="/" aria-label="GSoC Organizations home">
+    <img
+      class="gsoc-mark"
+      src="/brand/gsoc-organizations-logo.svg"
+      alt=""
+      width="46"
+      height="46"
     />
-  </form>
+    <span class="directory-site-title">GSoC Organizations</span>
+  </a>
   <GitHubStarButton />
 </header>
-<ProgramAnnouncement latestYear={directoryOptions.latestYear} embedded />

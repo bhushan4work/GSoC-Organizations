@@ -17,7 +17,100 @@ const latestYear = Math.max(
 const legacyYears = Array.from({ length: 8 }, (_, index) => latestYear - index);
 const legacyUrl = `/?${legacyYears.map((year) => `year=${year}`).join('&')}`;
 
-test('exposes the legacy filter link without JavaScript and sends only 48 records', async ({
+test('leaves a consistent gap between page content and the footer', async ({
+  page,
+}) => {
+  const layouts = [
+    ['/', '.explorer-layout'],
+    ['/organizations/page/2/', '.explorer-layout'],
+    ['/shortlist/', '.explorer-layout'],
+    ['/org/numfocus/', '.detail-layout'],
+    ['/year/2026/', '.hub-page > .hub-section:last-child'],
+    ['/about/', '.prose-grid'],
+    ['/404.html', '.empty-page'],
+  ];
+
+  for (const [path, selector] of layouts) {
+    await test.step(path, async () => {
+      await page.goto(path);
+      const [content, footer] = await Promise.all([
+        page.locator(selector).boundingBox(),
+        page.locator('.site-footer').boundingBox(),
+      ]);
+      expect(footer!.y - (content!.y + content!.height)).toBeCloseTo(24);
+    });
+  }
+});
+
+test('links to project pages, support, and the creator’s profiles from the footer', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/');
+  const footer = page.getByRole('contentinfo');
+  const project = footer.getByRole('navigation', {
+    name: 'Project',
+    exact: true,
+  });
+  const help = footer.getByRole('navigation', { name: 'Help' });
+  const creator = footer.getByRole('navigation', { name: 'Created by' });
+  const repository = 'https://github.com/rohanmalhotracodes/GSoC-Organizations';
+
+  await expect(footer.getByRole('navigation', { name: 'Explore' })).toHaveCount(
+    0,
+  );
+  await expect(project.getByRole('link')).toHaveText([
+    'About',
+    'Getting started',
+    'Data sources & methodology',
+    'Privacy policy',
+    'GitHub',
+  ]);
+  await expect(
+    project.getByRole('link', { name: 'GitHub', exact: true }),
+  ).toHaveAttribute('href', repository);
+  await expect(
+    help.getByRole('link', { name: 'Report an issue' }),
+  ).toHaveAttribute('href', `${repository}/issues`);
+  await expect(help.getByRole('link', { name: 'Contact us' })).toHaveAttribute(
+    'href',
+    '/contact/',
+  );
+  await expect(creator.getByText('Rohan Malhotra')).toBeVisible();
+  await expect(creator.getByRole('link')).toHaveCount(3);
+
+  const destinations = [
+    ['About', '/project/', 'About'],
+    ['Getting started', '/getting-started/', 'Getting started'],
+    [
+      'Data sources & methodology',
+      '/about/',
+      'Data sources and acknowledgment',
+    ],
+    ['Privacy policy', '/privacy/', 'Privacy policy'],
+  ];
+  for (const [label, path, heading] of destinations) {
+    await project.getByRole('link', { name: label, exact: true }).click();
+    await expect(page).toHaveURL(path);
+    await expect(
+      page.getByRole('heading', { name: heading, level: 1 }),
+    ).toBeVisible();
+  }
+  await help.getByRole('link', { name: 'Contact us' }).click();
+  await expect(page).toHaveURL('/contact/');
+  await expect(
+    page.getByRole('heading', { name: 'Contact us', level: 1 }),
+  ).toBeVisible();
+
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  for (const path of ['/project/', '/getting-started/']) {
+    expect(sitemap).toContain(
+      `<loc>https://gsocorganizations.xyz${path}</loc>`,
+    );
+  }
+});
+
+test('links to Google’s announcement without JavaScript and sends only 48 records', async ({
   browser,
   baseURL,
 }) => {
@@ -29,8 +122,11 @@ test('exposes the legacy filter link without JavaScript and sends only 48 record
     const page = await context.newPage();
     await page.goto('/');
     await expect(
-      page.getByRole('link', { name: 'Browse legacy organizations' }),
-    ).toHaveAttribute('href', legacyUrl);
+      page.getByRole('link', { name: 'Read Google’s announcement' }),
+    ).toHaveAttribute(
+      'href',
+      'https://opensource.googleblog.com/2026/12/collaborate-code-create-gsoc-2027-is-here.html',
+    );
     await expect(
       page.getByRole('navigation', { name: 'Browse GSoC archives' }),
     ).toHaveCount(0);
@@ -59,15 +155,13 @@ test('shows legacy organizations that participated in all eight consecutive year
     ),
     'recent',
   );
-  await page.goto('/org/videolan-vlmc-project/');
-  await page.getByRole('link', { name: 'Browse legacy organizations' }).click();
-  await expect(page).toHaveURL(new URL(legacyUrl, page.url()).href);
+  await page.goto(legacyUrl);
   await expect(page.getByTestId('explorer')).toHaveAttribute(
     'data-ready',
     'true',
   );
   await expect(page.locator('.results-toolbar')).toContainText(
-    `${legacyOrganizations.length.toLocaleString()} organization name records`,
+    `${legacyOrganizations.length.toLocaleString()} organizations`,
   );
   await expect(page.locator('.org-card h2 a')).toHaveText(
     legacyOrganizations.slice(0, 48).map(({ name }) => name),
@@ -139,16 +233,27 @@ test('preserves saved profiles after a reviewed identity merge', async ({
   );
 });
 
-test('keeps verified contribution guides and historical names on consolidated profiles', async ({
+test('shows repositories and historical names on consolidated profiles', async ({
   page,
 }) => {
   await page.goto('/org/llvm-compiler-infrastructure/');
+  const repository = page.getByRole('link', {
+    name: 'Repository',
+    exact: true,
+  });
+  await expect(repository).toHaveAttribute(
+    'href',
+    'https://github.com/llvm/llvm-project',
+  );
+  await expect(repository.locator('svg')).toBeVisible();
   await expect(
-    page.getByRole('link', { name: 'Repository', exact: true }),
-  ).toHaveAttribute('href', 'https://github.com/llvm/llvm-project');
+    page
+      .getByRole('link', { name: 'Official website', exact: true })
+      .locator('svg'),
+  ).toBeVisible();
   await expect(
-    page.getByRole('link', { name: 'Read the contribution guide ↗' }),
-  ).toHaveAttribute('href', 'https://llvm.org/docs/Contributing.html');
+    page.getByRole('heading', { name: 'Start contributing' }),
+  ).toHaveCount(0);
   await page.goto('/org/52-north-spatial-information-research-gmbh/');
   await expect(page.getByRole('tab')).toHaveCount(11);
   await page.getByRole('tab', { name: '2020', exact: true }).click();
@@ -194,6 +299,7 @@ test('finds a reviewed organization by its earlier name and deduplicates its sav
     page.locator('.org-card h2 a').click(),
   ]);
   try {
+    await profile.waitForLoadState('domcontentloaded');
     await expect(
       profile.getByRole('tab', { name: '2020', exact: true }),
     ).toBeVisible();

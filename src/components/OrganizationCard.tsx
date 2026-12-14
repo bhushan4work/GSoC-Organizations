@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { OrganizationSummary } from '../types';
+import { ComparisonToggle } from './ComparisonControls';
 import OrganizationTaxonomy from './OrganizationTaxonomy';
 
 const prefetchedProfiles = new Set<string>();
@@ -62,6 +63,7 @@ export default function OrganizationCard({
       }}
     >
       <div className="org-card-topline">
+        <ComparisonToggle organization={organization} compact />
         <div className={`org-logo is-${logoStatus}`} aria-hidden="true">
           {organization.logo && (
             <img
@@ -116,7 +118,7 @@ export default function OrganizationCard({
         </div>
         <OrganizationTaxonomy
           organization={organization}
-          moreTopicsHref={`${profileUrl}#${organization.slug}-topic`}
+          cardProfileHref={profileUrl}
         />
       </div>
       <dl className="card-metrics">

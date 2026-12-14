@@ -45,6 +45,8 @@ jobs:
         run: npm test
 
       - name: Build the production site
+        env:
+          CONTACT_FORM_ID: ${{ vars.CONTACT_FORM_ID }}
         run: npm run build
 
       - name: Record the deployed commit

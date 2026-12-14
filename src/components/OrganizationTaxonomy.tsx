@@ -1,36 +1,19 @@
 import type { TaxonomyHubKind } from '../lib/hubs';
 import type { OrganizationSummary } from '../types';
+import FilterIcon from './FilterIcon';
 
 export const taxonomyPresentation = {
   category: {
     title: 'Categories',
     badgeClass: 'category-label',
-    icon: (
-      <>
-        <path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z" />
-        <path d="m3 12 9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" />
-      </>
-    ),
   },
   technology: {
     title: 'Technologies',
     badgeClass: 'tag',
-    icon: (
-      <>
-        <rect x="3" y="4" width="18" height="16" rx="2" />
-        <path d="M3 8h18m-11 3-3 3 3 3m4-6 3 3-3 3" />
-      </>
-    ),
   },
   topic: {
     title: 'Topics',
     badgeClass: 'tag muted',
-    icon: (
-      <>
-        <path d="M3 5a2 2 0 0 1 2-2h6a2 2 0 0 1 1.4.6l8 8a2 2 0 0 1 0 2.8l-6 6a2 2 0 0 1-2.8 0l-8-8A2 2 0 0 1 3 11Z" />
-        <circle cx="7.5" cy="7.5" r="1" />
-      </>
-    ),
   },
 };
 
@@ -41,17 +24,10 @@ export function TaxonomyLabel({
   kind: TaxonomyHubKind;
   id?: string;
 }) {
-  const { title, icon } = taxonomyPresentation[kind];
+  const { title } = taxonomyPresentation[kind];
   return (
     <span className="taxonomy-label" id={id}>
-      <svg
-        className="taxonomy-icon"
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-        focusable="false"
-      >
-        {icon}
-      </svg>
+      <FilterIcon className="taxonomy-icon" name={kind} />
       {title}
     </span>
   );
@@ -60,11 +36,11 @@ export function TaxonomyLabel({
 export default function OrganizationTaxonomy({
   organization,
   facetHref,
-  moreTopicsHref,
+  cardProfileHref,
 }: {
   organization: OrganizationSummary;
   facetHref?: (kind: TaxonomyHubKind, value: string) => string;
-  moreTopicsHref?: string;
+  cardProfileHref?: string;
 }) {
   const groups = [
     {
@@ -81,10 +57,10 @@ export default function OrganizationTaxonomy({
     <div className="organization-taxonomy">
       {groups.map(({ kind, values }) => {
         if (!values.length) return null;
-        const { badgeClass } = taxonomyPresentation[kind];
+        const { badgeClass, title } = taxonomyPresentation[kind];
         const groupId = `${organization.slug}-${kind}`;
         const visibleValues =
-          kind === 'topic' && moreTopicsHref ? values.slice(0, 3) : values;
+          cardProfileHref && kind !== 'category' ? values.slice(0, 3) : values;
         const hiddenCount = values.length - visibleValues.length;
 
         return (
@@ -112,13 +88,13 @@ export default function OrganizationTaxonomy({
                   </span>
                 ),
               )}
-              {hiddenCount > 0 && (
+              {cardProfileHref && hiddenCount > 0 && (
                 <a
                   className="taxonomy-more"
-                  href={moreTopicsHref}
+                  href={`${cardProfileHref}#${groupId}`}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={`See all topics for ${organization.name}`}
+                  aria-label={`See all ${title.toLowerCase()} for ${organization.name}`}
                 >
                   +{hiddenCount} more
                 </a>

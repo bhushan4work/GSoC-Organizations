@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   filterAndSortOptions,
   type FilterOption as Option,
@@ -6,6 +6,7 @@ import {
 } from '../lib/filter-options';
 import type { TaxonomyHubKind } from '../lib/hubs';
 import type { FilterState } from '../types';
+import FilterIcon from './FilterIcon';
 import { TaxonomyLabel, taxonomyPresentation } from './OrganizationTaxonomy';
 
 type Props = {
@@ -22,41 +23,12 @@ type Props = {
   onClose?: () => void;
 };
 
+const previewOptionCount = 6;
+
 function toggle<T>(values: T[], value: T): T[] {
   return values.includes(value)
     ? values.filter((item) => item !== value)
     : [...values, value];
-}
-
-const filterIcons = {
-  filters: (
-    <path d="M4 4h16a1 1 0 0 1 .8 1.6L14 14v5l-4 2v-7L3.2 5.6A1 1 0 0 1 4 4Z" />
-  ),
-  quick: (
-    <>
-      <path d="m10 4 1.8 5.2L17 11l-5.2 1.8L10 18l-1.8-5.2L3 11l5.2-1.8L10 4Z" />
-      <path d="M19 3v4m-2-2h4m-3 11v4m-2-2h4" />
-    </>
-  ),
-  year: (
-    <>
-      <rect x="3" y="5" width="18" height="16" rx="2" />
-      <path d="M7 3v4m10-4v4M3 10h18m-13 4h1m6 0h1m-8 3h1m6 0h1" />
-    </>
-  ),
-};
-
-function FilterIcon({ name }: { name: keyof typeof filterIcons }) {
-  return (
-    <svg
-      className="filter-section-icon"
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      focusable="false"
-    >
-      {filterIcons[name]}
-    </svg>
-  );
 }
 
 function FilterGroup({
@@ -76,19 +48,36 @@ function FilterGroup({
 }) {
   const [query, setQuery] = useState('');
   const [expanded, setExpanded] = useState(false);
+  const optionsRef = useRef<HTMLDivElement>(null);
+  const pendingToggle = useRef<HTMLButtonElement>(null);
   const { title, badgeClass } = taxonomyPresentation[kind];
-  const headingId = `filter-${kind}`;
+  const groupId = useId();
+  const headingId = `${groupId}-heading`;
+  const optionsId = `${groupId}-options`;
+  const searching = Boolean(query.trim());
 
   const matchingOptions = useMemo(
     () => filterAndSortOptions(options, query, sortBy),
     [options, query, sortBy],
   );
+  const previewOptions = matchingOptions.filter(
+    (option, index) =>
+      index < previewOptionCount || values.includes(option.value),
+  );
+  const canExpand = previewOptions.length < matchingOptions.length;
   const visibleOptions =
-    expanded || query.trim()
-      ? matchingOptions
-      : matchingOptions.filter(
-          (option, index) => index < 32 || values.includes(option.value),
-        );
+    expanded || searching ? matchingOptions : previewOptions;
+  const optionsClass = searching
+    ? 'filter-options'
+    : `filter-options ${expanded ? 'is-expanded' : 'is-preview'}`;
+
+  useLayoutEffect(() => {
+    pendingToggle.current?.scrollIntoView({
+      block: 'nearest',
+      behavior: 'instant',
+    });
+    pendingToggle.current = null;
+  }, [expanded]);
 
   return (
     <section className="filter-group" aria-labelledby={headingId}>
@@ -121,7 +110,7 @@ function FilterGroup({
         </label>
       )}
 
-      <div className="filter-options">
+      <div className={optionsClass} id={optionsId} ref={optionsRef}>
         {visibleOptions.map((option) => (
           <label className="check-row taxonomy-option" key={option.value}>
             <input
@@ -140,14 +129,21 @@ function FilterGroup({
           <p className="filter-no-results">No matching options</p>
         )}
       </div>
-      {!query.trim() && matchingOptions.length > 32 && (
+      {!searching && (canExpand || expanded) && (
         <button
           className="show-options-button"
           type="button"
           aria-expanded={expanded}
-          onClick={() => setExpanded((value) => !value)}
+          aria-controls={optionsId}
+          onClick={(event) => {
+            pendingToggle.current = event.currentTarget;
+            if (optionsRef.current) optionsRef.current.scrollTop = 0;
+            setExpanded((value) => !value);
+          }}
         >
-          {expanded ? 'Show fewer' : `Show all ${matchingOptions.length}`}
+          {expanded
+            ? 'Show fewer'
+            : `Show all ${matchingOptions.length.toLocaleString()}`}
         </button>
       )}
     </section>
