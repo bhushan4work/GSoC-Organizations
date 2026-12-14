@@ -20,29 +20,6 @@ A comprehensive directory of all Google Summer of Code (GSoC) organizations, hel
 
 [Explore GSoC Organizations](https://gsocorganizations.xyz/)
 
-### Data sources and acknowledgment
-
-GSoC Organizations is an independent project. The current directory is built from
-Google’s public GSoC archive. Historical organization names are combined after
-manual verification. [Data sources & methodology](https://gsocorganizations.xyz/about/) ·
-[Importer guide](./docs/official-data-import.md)
-
-#### Earlier reuse and withdrawal
-
-Earlier versions reused the 2016–2026 archive snapshots, organization-rename
-mappings, and technology/topic normalization rules from
-[Nishant Mittal’s gsoc-organizations repository](https://github.com/nishantwrp/gsoc-organizations),
-the project behind [gsocorganizations.dev](https://gsocorganizations.dev/).
-It was also a reference for the directory’s layout and behavior. The earlier
-research-note references did not clearly disclose the extent of reuse. We
-apologize for that incomplete acknowledgment and the incorrect changes to two
-historical contributor records.
-
-See [the withdrawal record](./docs/data-withdrawal.md) and
-[historical research notes](./docs/product-research.md). The acknowledgment
-remains even though the imported material is removed from the current version.
-Git history has not been rewritten.
-
 ## Getting started
 
 [Open the illustrated guide on the website](https://gsocorganizations.xyz/getting-started/)
