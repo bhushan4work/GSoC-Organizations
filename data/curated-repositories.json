@@ -7385,5 +7385,31 @@
     ],
     "organizationProfile": "https://git.ow2.org/explore/projects/active",
     "source": "manual"
+  },
+  "Computational Science and Engineering at TU Wien": {
+    "repositories": [
+      {
+        "label": "Carbon Footprint source",
+        "url": "https://github.com/OiWorld/CarbonFootprint",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-17"
+      },
+      {
+        "label": "Mind the Word source",
+        "url": "https://github.com/OiWorld/MindTheWord",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-17"
+      },
+      {
+        "label": "Colibri source",
+        "url": "https://github.com/dschachinger/colibri",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-17"
+      }
+    ],
+    "source": "manual"
   }
 }
