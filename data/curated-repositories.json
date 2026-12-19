@@ -6475,11 +6475,53 @@
   "Intel Media And Audio For Linux": {
     "repositories": [
       {
+        "label": "Intel GitHub organization",
+        "url": "https://github.com/intel",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-15"
+      },
+      {
         "label": "Intel media-driver source",
         "url": "https://github.com/intel/media-driver",
         "host": "GitHub",
         "verified": true,
-        "lastChecked": "2026-12-12"
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "label": "Intel libVA",
+        "url": "https://github.com/intel/libva",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "label": "Intel libXCam",
+        "url": "https://github.com/intel/libxcam",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "label": "Sound Open Firmware (SOF)",
+        "url": "https://github.com/thesofproject/sof",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "label": "FFmpeg (upstream)",
+        "url": "https://github.com/FFmpeg/FFmpeg",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "label": "GStreamer (upstream monorepo)",
+        "url": "https://gitlab.freedesktop.org/gstreamer/gstreamer",
+        "host": "Self-hosted Git",
+        "verified": true,
+        "lastChecked": "2026-12-15"
       }
     ],
     "organizationProfile": "https://github.com/intel",
