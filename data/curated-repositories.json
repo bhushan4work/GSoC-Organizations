@@ -6350,6 +6350,20 @@
         "host": "GitHub",
         "verified": true,
         "lastChecked": "2026-12-12"
+      },
+      {
+        "label": "Data Cards Playbook source",
+        "url": "https://github.com/PAIR-code/datacardsplaybook",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-18"
+      },
+      {
+        "label": "TensorFlow Model Remediation source",
+        "url": "https://github.com/tensorflow/model-remediation",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-18"
       }
     ],
     "organizationProfile": "https://github.com/PAIR-code",
