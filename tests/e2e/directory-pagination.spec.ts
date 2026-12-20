@@ -99,7 +99,7 @@ test('pagination keeps incremental loading and searches the whole directory', as
   await expect(
     page.getByText(`Showing 49–144 of ${organizations.length}`),
   ).toBeVisible();
-  await expect(page.locator('.site-loading')).toBeHidden();
+  await expect(page.locator('.site-loading')).toHaveCount(0);
 
   await page
     .getByRole('searchbox', { name: 'Search organizations' })

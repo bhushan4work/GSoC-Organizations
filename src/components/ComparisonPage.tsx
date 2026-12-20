@@ -28,9 +28,10 @@ export default function ComparisonPage({
   const [directory, setDirectory] = useState<ComparisonOrganization[]>();
   const [loadError, setLoadError] = useState(false);
   const [retry, setRetry] = useState(0);
-  const [selected, setSelected] = useState<readonly ComparisonOrganization[]>(
-    [],
-  );
+  const [selection, setSelected] = useState<
+    readonly ComparisonOrganization[] | null
+  >(null);
+  const selected = selection ?? [];
   const [announcement, setAnnouncement] = useState('');
   const { bookmarks, toggleBookmark } = useSavedOrganizations(profileAliases);
   const browseButton = useRef<HTMLAnchorElement>(null);
@@ -141,11 +142,11 @@ export default function ComparisonPage({
     );
   }
 
-  if (!directory)
+  if (!directory || selection === null)
     return (
       <>
         {toolbar}
-        <p className="comparison-loading" role="status">
+        <p className="comparison-loading loading-indicator" role="status">
           Loading organizations…
         </p>
       </>
