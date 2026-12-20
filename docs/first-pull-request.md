@@ -38,20 +38,16 @@ Do not use a guessed repository, an unrelated contributor fork, or a generic sea
 
 ## 4. Make one focused change
 
-Open `data/curated-repositories.json` and add the verified destination under the
-organization name shown in your issue. The directory is currently withdrawn;
-this file preserves verified link research without publishing archive records.
-Validate your entry:
+Open [`data/curated-repositories.json`](../data/curated-repositories.json) and add
+the verified destination under the organization's exact archive name. If older
+names have been combined into one profile, use the retained name from the
+[identity review](./organization-identity-review.md). Use an accepted host value,
+the UTC date you checked the link for `lastChecked`, and set `verified` to `true`
+after verifying the destination.
 
-```sh
-npm run validate
-```
-
-Leave `api/repository-links.json` and `src/data/organizations.json` empty while
-the directory is withdrawn. Do not restore the old imported snapshots or alias
-tables from repository history.
-
-Use the supported host value, a real `lastChecked` UTC date, and `verified: true` **only after verification**. Do not create duplicate entries or reformat unrelated records.
+Keep your edit in the curated file. The build regenerates
+`api/repository-links.json` and `src/data/organizations.json` from the source
+archive and curated records.
 
 ## 5. Run the project checks
 

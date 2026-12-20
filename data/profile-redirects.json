@@ -845,5 +845,110 @@
     "organizationName": "FrameNet Brasil (UFJF)",
     "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2019/organizations/5090343328940032/",
     "lastChecked": "2026-12-08"
+  },
+  {
+    "from": "/org/zulip-open-source-project/",
+    "to": "/org/zulip/",
+    "organizationName": "Zulip",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2019/organizations/4652389204754432/",
+    "lastChecked": "2026-12-14"
+  },
+  {
+    "from": "/org/dbpediaspotlight/",
+    "to": "/org/dbpedia/",
+    "organizationName": "DBpedia",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2016/organizations/6313893177589760/",
+    "lastChecked": "2026-12-14"
+  },
+  {
+    "from": "/org/mayor-s-office-of-new-urban-mechanics/",
+    "to": "/org/city-of-boston/",
+    "organizationName": "City of Boston",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2023/organizations/mayors-office-of-new-urban-mechanics/",
+    "lastChecked": "2026-12-14"
+  },
+  {
+    "from": "/org/mayor-s-office-of-new-urban-mechanics-city-of-boston/",
+    "to": "/org/city-of-boston/",
+    "organizationName": "City of Boston",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2021/organizations/5504645576785920/",
+    "lastChecked": "2026-12-14"
+  },
+  {
+    "from": "/org/canadian-center-for-computational-genomics/",
+    "to": "/org/canadian-centre-for-computational-genomics/",
+    "organizationName": "Canadian Centre for Computational Genomics",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2019/organizations/5152322794029056/",
+    "lastChecked": "2026-12-14"
+  },
+  {
+    "from": "/org/canadian-centre-for-computational-genomics-c3g-montreal-node/",
+    "to": "/org/canadian-centre-for-computational-genomics/",
+    "organizationName": "Canadian Centre for Computational Genomics",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2016/organizations/5630110493310976/",
+    "lastChecked": "2026-12-14"
+  },
+  {
+    "from": "/org/opensuse/",
+    "to": "/org/opensuse-project/",
+    "organizationName": "openSUSE Project",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2018/organizations/5250379281334272/",
+    "lastChecked": "2026-12-14"
+  },
+  {
+    "from": "/org/open-roberta-lab/",
+    "to": "/org/open-roberta/",
+    "organizationName": "Open Roberta",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2018/organizations/5792235979276288/",
+    "lastChecked": "2026-12-14"
+  },
+  {
+    "from": "/org/openms/",
+    "to": "/org/openms-inc/",
+    "organizationName": "OpenMS Inc",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2025/organizations/openms/",
+    "lastChecked": "2026-12-14"
+  },
+  {
+    "from": "/org/python-hydra/",
+    "to": "/org/hydra-ecosystem/",
+    "organizationName": "Hydra Ecosystem",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2018/organizations/5331740188999680/",
+    "lastChecked": "2026-12-14"
+  },
+  {
+    "from": "/org/radare2/",
+    "to": "/org/radare/",
+    "organizationName": "Radare",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2017/organizations/4795019735072768/",
+    "lastChecked": "2026-12-14"
+  },
+  {
+    "from": "/org/scilab-enterprises/",
+    "to": "/org/scilab/",
+    "organizationName": "Scilab",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2016/organizations/5960176045654016/",
+    "lastChecked": "2026-12-14"
+  },
+  {
+    "from": "/org/mit-media-lab/",
+    "to": "/org/mit-app-inventor/",
+    "organizationName": "MIT App Inventor",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2016/organizations/5954860486754304/",
+    "lastChecked": "2026-12-14"
+  },
+  {
+    "from": "/org/worldbrain-verifying-the-internet-with-science/",
+    "to": "/org/worldbrain-io-verifying-the-internet/",
+    "organizationName": "WorldBrain.io - Verifying the Internet",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2017/organizations/6393325913374720/",
+    "lastChecked": "2026-12-14"
+  },
+  {
+    "from": "/org/scala/",
+    "to": "/org/scala-center/",
+    "organizationName": "Scala Center",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2018/organizations/5122715136557056/",
+    "lastChecked": "2026-12-14"
   }
 ]

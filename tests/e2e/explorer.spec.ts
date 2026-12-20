@@ -1,5 +1,6 @@
 import { expect, test, type Page, type Route } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { directoryFilterOptions } from '../../src/lib/directory-data';
 import type { Organization } from '../../src/types';
 const organizations: Organization[] = JSON.parse(
   readFileSync(
@@ -179,6 +180,9 @@ test('searches the complete directory, ranks names, and clears cleanly', async (
   await expect(page.locator('.org-card h2').first()).toContainText(/br/i);
   await search.fill('NumFOCUS');
   await expect(page.locator('.org-card')).toHaveCount(1);
+  await expect(page.locator('.results-toolbar > div').first()).toHaveText(
+    '1 organization',
+  );
   await expect(
     page.getByRole('heading', { name: 'NumFOCUS', exact: true }),
   ).toBeVisible();
@@ -189,7 +193,7 @@ test('searches the complete directory, ranks names, and clears cleanly', async (
   await expect(page.locator('.org-card')).toHaveCount(48);
 });
 
-test('uses fresh cached logos and shows all years and technology labels', async ({
+test('uses cached logos, shows years, and labels the three card filter groups', async ({
   page,
 }) => {
   await page.goto('/?q=NumFOCUS');
@@ -203,13 +207,46 @@ test('uses fresh cached logos and shows all years and technology labels', async 
   await expect(card.locator('.year-row span')).toHaveText(
     numfocus.years.map(String),
   );
-  await expect(card.locator('[aria-label="Technologies"] .tag')).toHaveText(
-    numfocus.technologies,
+  await expect(
+    card.getByRole('group', { name: 'Categories' }).locator('.category-label'),
+  ).toHaveText(numfocus.categories);
+  const technologies = card.getByRole('group', { name: 'Technologies' });
+  await expect(technologies.locator('.tag')).toHaveText(
+    numfocus.technologies.slice(0, 3),
   );
+  const moreTechnologies = technologies.getByRole('link', {
+    name: 'See all technologies for NumFOCUS',
+  });
+  await expect(moreTechnologies).toHaveText(
+    `+${numfocus.technologies.length - 3} more`,
+  );
+  await expect(moreTechnologies).toHaveAttribute(
+    'href',
+    '/org/numfocus/#numfocus-technology',
+  );
+  const topics = card.getByRole('group', { name: 'Topics' });
+  await expect(topics.locator('.tag')).toHaveText(numfocus.topics.slice(0, 3));
+  await expect(
+    topics.getByRole('link', { name: 'See all topics for NumFOCUS' }),
+  ).toHaveAttribute('href', '/org/numfocus/#numfocus-topic');
   expect(await card.locator('.card-metrics dd').allTextContents()).toEqual([
     String(numfocus.totalProjects),
     String(numfocus.participationCount),
   ]);
+  const [profile] = await Promise.all([
+    page.waitForEvent('popup'),
+    moreTechnologies.click(),
+  ]);
+  try {
+    await expect(
+      profile.getByRole('group', { name: 'Technologies' }).getByRole('link'),
+    ).toHaveText(numfocus.technologies);
+    await expect(
+      profile.getByRole('group', { name: 'Topics' }).getByRole('link'),
+    ).toHaveText(numfocus.topics);
+  } finally {
+    await profile.close();
+  }
 });
 
 test('opens profile in a new tab by clicking the card body', async ({
@@ -230,25 +267,196 @@ test('opens profile in a new tab by clicking the card body', async ({
   await popup.close();
 });
 
-test('saved organizations persist across reloads and use a separate all-organizations icon', async ({
+test('saved organizations sync between the directory and profile and persist across reloads', async ({
   page,
 }) => {
   await page.goto('/?q=NumFOCUS');
   await ready(page);
-  await page
-    .getByRole('button', { name: 'Save NumFOCUS', exact: true })
-    .click();
-  await page.getByRole('link', { name: /Saved organizations/ }).click();
+  const saveCard = page.getByRole('button', {
+    name: 'Save NumFOCUS',
+    exact: true,
+  });
+  const removeCard = page.getByRole('button', {
+    name: 'Remove NumFOCUS from saved organizations',
+  });
+  await saveCard.click();
+  const [profile] = await Promise.all([
+    page.waitForEvent('popup'),
+    page.locator('.org-card p').click(),
+  ]);
+  try {
+    const save = profile.getByRole('button', {
+      name: 'Save organization',
+      exact: true,
+    });
+    const savedList = profile.getByRole('link', {
+      name: /^Saved organizations/,
+    });
+    const savedCount = savedList.locator('.organization-count-badge');
+    await expect(save).toHaveAttribute('aria-pressed', 'true');
+    await expect(savedCount).toHaveText('1');
+
+    const compare = profile.getByRole('button', {
+      name: 'Compare organization',
+      exact: true,
+    });
+    await expect(compare).toBeVisible();
+    const [saveBox, compareBox] = await Promise.all([
+      save.boundingBox(),
+      compare.boundingBox(),
+    ]);
+    expect(saveBox!.y).toBeCloseTo(compareBox!.y);
+    expect(saveBox!.width).toBeCloseTo(compareBox!.width);
+
+    await save.click();
+    await expect(save).toHaveAttribute('aria-pressed', 'false');
+    await expect(savedCount).toHaveCount(0);
+    await expect(saveCard).toBeVisible();
+
+    await save.click();
+    await expect(save).toHaveAttribute('aria-pressed', 'true');
+    await expect(savedCount).toHaveText('1');
+    await expect(removeCard).toBeVisible();
+
+    await savedList.click();
+    await expect(profile).toHaveURL('/shortlist/');
+    await ready(profile);
+    await expect(profile.locator('.org-card')).toHaveCount(1);
+    await expect(profile.locator('.all-organizations-icon rect')).toHaveCount(
+      4,
+    );
+    await profile.reload();
+    await ready(profile);
+    await expect(
+      profile.getByRole('button', {
+        name: 'Remove NumFOCUS from saved organizations',
+      }),
+    ).toBeVisible();
+  } finally {
+    await profile.close();
+  }
+});
+
+test('shares the organization profile directly from its card', async ({
+  page,
+  baseURL,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        async writeText(url: string) {
+          document.documentElement.dataset.copiedLink = url;
+        },
+      },
+    });
+  });
+
+  const path = '/org/numfocus/';
+  await page.goto(`${path}?ref=directory`);
+  const card = page.locator('.organization-hero');
+  const actions = card.getByRole('group', { name: 'Organization actions' });
+  const buttons = actions.getByRole('button');
+  await expect(buttons).toHaveText(['', '', '']);
+  await expect(buttons.nth(0)).toHaveAccessibleName('Copy share link');
+  await expect(buttons.nth(1)).toHaveAccessibleName('Compare organization');
+  await expect(buttons.nth(2)).toHaveAccessibleName('Save organization');
+  await buttons.nth(0).click();
+  await expect(page.locator('html')).toHaveAttribute(
+    'data-copied-link',
+    new URL(path, baseURL).href,
+  );
+  await expect(card.getByRole('status')).toHaveText('Share link copied.');
+});
+
+test('shares the full saved list without changing the recipient’s bookmarks', async ({
+  browser,
+  page,
+  baseURL,
+}) => {
+  const sharedPath = '/shortlist/?orgs=numfocus,python-software-foundation';
+  const sharedUrl = new URL(sharedPath, baseURL).href;
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'gsoc-explorer-bookmarks-v1',
+      JSON.stringify(['numfocus', 'python-software-foundation']),
+    );
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        async writeText(url: string) {
+          document.documentElement.dataset.copiedLink = url;
+        },
+      },
+    });
+  });
+
+  await page.goto('/shortlist/?q=NumFOCUS');
   await ready(page);
   await expect(page.locator('.org-card')).toHaveCount(1);
-  await expect(page.locator('.all-organizations-icon rect')).toHaveCount(4);
-  await page.reload();
-  await ready(page);
-  await expect(
-    page.getByRole('button', {
-      name: 'Remove NumFOCUS from saved organizations',
-    }),
-  ).toBeVisible();
+  const toolbarButtons = page.locator(
+    '.results-toolbar .toolbar-actions > .button',
+  );
+  await expect(toolbarButtons.nth(0)).toHaveText('Copy share link');
+  await expect(toolbarButtons.nth(1)).toHaveText('Compare organizations');
+  await expect(toolbarButtons.nth(2)).toHaveText('All organizations');
+  await page.getByRole('button', { name: 'Copy share link' }).click();
+  await expect(page.locator('html')).toHaveAttribute(
+    'data-copied-link',
+    sharedUrl,
+  );
+  await expect(page.getByRole('status').locator('.notice-banner')).toHaveText(
+    'Share link copied.',
+  );
+
+  const recipient = await browser.newContext({ baseURL });
+  try {
+    await recipient.addInitScript(() => {
+      if (!localStorage.getItem('gsoc-explorer-bookmarks-v1')) {
+        localStorage.setItem(
+          'gsoc-explorer-bookmarks-v1',
+          JSON.stringify(['apache-software-foundation']),
+        );
+      }
+    });
+    const sharedPage = await recipient.newPage();
+    await sharedPage.goto(sharedUrl);
+    await ready(sharedPage);
+    await expect(sharedPage.locator('.results-toolbar')).toContainText(
+      '2 shared organizations',
+    );
+    await expect(sharedPage.locator('.org-card')).toHaveCount(2);
+    await expect(sharedPage.locator('meta[name="robots"]')).toHaveAttribute(
+      'content',
+      'noindex,follow',
+    );
+
+    await sharedPage
+      .getByRole('searchbox', { name: 'Search organizations' })
+      .fill('NumFOCUS');
+    await expect(sharedPage).toHaveURL(`${sharedUrl}&q=NumFOCUS`);
+    await expect(sharedPage.locator('.org-card h2')).toHaveText('NumFOCUS');
+    await sharedPage.reload();
+    await ready(sharedPage);
+    await expect(sharedPage.locator('.org-card h2')).toHaveText('NumFOCUS');
+
+    await sharedPage
+      .getByRole('link', { name: 'My saved organizations' })
+      .click();
+    await ready(sharedPage);
+    await expect(sharedPage).toHaveURL(new URL('/shortlist/', baseURL).href);
+    await expect(sharedPage.locator('.org-card h2')).toHaveText(
+      'Apache Software Foundation',
+    );
+
+    await sharedPage.goto('/shortlist/?orgs=missing,%2Fbad');
+    await expect(
+      sharedPage.getByRole('heading', {
+        name: 'No shared organizations found',
+      }),
+    ).toBeVisible();
+    await expect(sharedPage.locator('.org-card')).toHaveCount(0);
+  } finally {
+    await recipient.close();
+  }
 });
 
 test('keeps the loading screen visible when switching saved and all organizations on slow connections', async ({
@@ -371,6 +579,55 @@ test('filters annual participation with source-derived counts and clears without
   await expect(page.locator('.org-card')).toHaveCount(48);
 });
 
+test('expands filter lists and keeps selected options visible when collapsed', async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto('/');
+  await ready(page);
+  const panel = await filters(page, isMobile);
+  const categories = panel.getByRole('region', { name: 'Categories' });
+  const categoryOptions = categories.getByRole('checkbox');
+  const categoryToggle = categories.getByRole('button', {
+    name: /Show all|Show fewer/,
+  });
+  await expect(categoryOptions).toHaveCount(6);
+  await categoryToggle.click();
+  await expect(categoryToggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(categoryToggle).toBeInViewport();
+  await expect(categoryOptions).toHaveCount(
+    directoryFilterOptions(organizations).categories.length,
+  );
+  await categoryToggle.click();
+  await expect(categoryOptions).toHaveCount(6);
+
+  const technologies = panel.getByRole('region', { name: /^Technologies/ });
+  const technologyOptions = technologies.getByRole('checkbox');
+  const list = technologies.locator('.filter-options');
+  const technologyToggle = technologies.getByRole('button', {
+    name: /Show all|Show fewer/,
+  });
+  await expect(technologyOptions).toHaveCount(6);
+  const previewHeight = await list.evaluate((element) => element.clientHeight);
+  await technologyToggle.click();
+  await expect(technologyToggle).toHaveText('Show fewer');
+  await expect(technologyToggle).toBeInViewport();
+  expect(
+    await list.evaluate((element) => element.clientHeight),
+  ).toBeGreaterThan(previewHeight);
+
+  const extraOption = technologyOptions.nth(10);
+  const name = (await extraOption.getAttribute('aria-label'))!;
+  await extraOption.check();
+  await technologyToggle.click();
+  await expect(technologyToggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(technologyOptions).toHaveCount(7);
+  await expect(
+    technologies.getByRole('checkbox', { name, exact: true }),
+  ).toBeChecked();
+  expect(await list.evaluate((element) => element.scrollTop)).toBe(0);
+});
+
 test('facet search ranks prefixes and retains selected options while filtering', async ({
   page,
   isMobile,
@@ -485,8 +742,18 @@ test('mobile has no horizontal overflow and metrics remain centered', async ({
       'center',
     );
     await page.getByRole('button', { name: /^Filters/ }).click();
-    await expect(
-      page.getByRole('button', { name: 'Close filters' }).locator('svg'),
-    ).toBeVisible();
+    const closeButton = page.getByRole('button', { name: 'Close filters' });
+    const closeIcon = closeButton.locator('svg');
+    await expect(closeIcon).toBeVisible();
+    const [buttonBox, iconBox] = await Promise.all([
+      closeButton.boundingBox(),
+      closeIcon.boundingBox(),
+    ]);
+    expect(iconBox!.x + iconBox!.width / 2).toBeCloseTo(
+      buttonBox!.x + buttonBox!.width / 2,
+    );
+    expect(iconBox!.y + iconBox!.height / 2).toBeCloseTo(
+      buttonBox!.y + buttonBox!.height / 2,
+    );
   }
 });

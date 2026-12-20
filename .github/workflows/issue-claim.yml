@@ -16,7 +16,8 @@ jobs:
   claim:
     if: >-
       !github.event.issue.pull_request &&
-      (github.event.comment.body == '/claim' || github.event.comment.body == '/unclaim')
+      github.event.comment.user.type != 'Bot' &&
+      (contains(github.event.comment.body, '/claim') || contains(github.event.comment.body, '/unclaim'))
     runs-on: ubuntu-latest
     steps:
       - name: Process issue claim
@@ -27,7 +28,8 @@ jobs:
             const repo = context.repo.repo;
             const issue = context.payload.issue;
             const contributor = context.actor;
-            const command = context.payload.comment.body.trim();
+            const command = context.payload.comment.body.trim().toLowerCase();
+            if (command !== '/claim' && command !== '/unclaim') return;
             const maxActiveClaims = 2;
 
             const reply = (body) => github.rest.issues.createComment({
@@ -101,12 +103,16 @@ jobs:
             }
 
             try {
-              await github.rest.issues.addAssignees({
+              const { data: assignedIssue } = await github.rest.issues.addAssignees({
                 owner,
                 repo,
                 issue_number: issue.number,
                 assignees: [contributor],
               });
+              if (!assignedIssue.assignees.some(({ login }) => login === contributor)) {
+                await reply(`@${contributor}, GitHub could not assign this issue automatically. A maintainer will need to assign it manually.`);
+                return;
+              }
               await github.rest.issues.addLabels({
                 owner,
                 repo,

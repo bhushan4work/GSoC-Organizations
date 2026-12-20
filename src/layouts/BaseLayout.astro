@@ -1,10 +1,16 @@
 ---
 import '../styles/global.css';
+import '../styles/comparison.css';
+import ComparisonControls from '../components/ComparisonControls';
+import { COMPARISON_PATH } from '../lib/comparison';
+import { GITHUB_REPOSITORY_URL } from '../lib/github';
+import { SITE_DESCRIPTION } from '../lib/site';
 import { DIRECTORY_AVAILABLE } from '../lib/site-status.js';
 
 interface Props {
   title?: string;
   description?: string;
+  showFooterDescription?: boolean;
   noindex?: boolean;
   pageType?: 'WebPage' | 'CollectionPage' | 'AboutPage';
   pageAboutId?: string;
@@ -14,6 +20,7 @@ interface Props {
 const {
   title = 'GSoC Organizations',
   description = 'A comprehensive directory of Google Summer of Code organizations across every archived program year. Explore organizations, projects, technologies, topics, and participation history.',
+  showFooterDescription = true,
   noindex = false,
   pageType = 'WebPage',
   pageAboutId,
@@ -25,9 +32,8 @@ const canonicalUrl = new URL(Astro.url.pathname, siteUrl);
 const socialImageUrl = new URL('/brand/gsoc-organizations-social.png', siteUrl);
 const socialImageAlt =
   'GSoC Organizations. Browse Google Summer of Code projects and technologies.';
+const creatorLinkedInUrl = 'https://www.linkedin.com/in/rohanmalhotracodes/';
 const isHomePage = canonicalUrl.pathname === '/';
-const isDirectoryPage =
-  isHomePage || /^\/organizations\/page\/\d+\/$/.test(canonicalUrl.pathname);
 const additionalStructuredData = Array.isArray(structuredData)
   ? structuredData
   : [structuredData];
@@ -157,7 +163,7 @@ const jsonLd = {
       } catch {}
     </script>
   </head>
-  <body class:list={{ 'directory-page': isDirectoryPage }}>
+  <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="site-loading" role="status" aria-live="polite">
       <div class="site-loading-mark" aria-hidden="true">
@@ -181,6 +187,11 @@ const jsonLd = {
     <div id="main-content">
       <slot />
     </div>
+    {
+      DIRECTORY_AVAILABLE && canonicalUrl.pathname !== COMPARISON_PATH && (
+        <ComparisonControls client:load />
+      )
+    }
     <footer class="site-footer">
       <div class="footer-inner">
         <div class="footer-brand">
@@ -197,43 +208,35 @@ const jsonLd = {
             />
             <span>GSoC Organizations</span>
           </a>
-          <p>
-            {
-              DIRECTORY_AVAILABLE
-                ? 'Explore Google Summer of Code organizations and browse past projects. Follow repository links from organization profiles to find the source code.'
-                : 'The directory is temporarily unavailable while imported data and curation rules are removed.'
-            }
-          </p>
-        </div>
-        <div class="footer-link-grid">
           {
-            DIRECTORY_AVAILABLE && (
-              <nav
-                class="footer-column"
-                aria-labelledby="footer-explore-heading"
-              >
-                <h2 id="footer-explore-heading">Explore</h2>
-                <a href="/years/">Program years</a>
-                <a href="/technologies/">Technologies</a>
-                <a href="/topics/">Topics</a>
-                <a href="/categories/">Categories</a>
-              </nav>
+            showFooterDescription && (
+              <p>
+                {DIRECTORY_AVAILABLE
+                  ? SITE_DESCRIPTION
+                  : 'The directory is temporarily unavailable while imported data and curation rules are removed.'}
+              </p>
             )
           }
+        </div>
+        <div class="footer-link-grid">
           <nav class="footer-column" aria-labelledby="footer-project-heading">
             <h2 id="footer-project-heading">Project</h2>
-            <a href="/about/">About the data</a>
+            <a href="/project/">About</a>
+            <a href="/getting-started/">Getting started</a>
+            <a href="/about/">Data sources &amp; methodology</a>
             <a href="/privacy/">Privacy policy</a>
-            <a
-              href="https://github.com/rohanmalhotracodes/GSoC-Organizations"
-              target="_blank"
-              rel="noreferrer">GitHub repository</a
+            <a href={GITHUB_REPOSITORY_URL} target="_blank" rel="noreferrer"
+              >GitHub</a
             >
+          </nav>
+          <nav class="footer-column" aria-labelledby="footer-help-heading">
+            <h2 id="footer-help-heading">Help</h2>
             <a
-              href="https://summerofcode.withgoogle.com/"
+              href={`${GITHUB_REPOSITORY_URL}/issues`}
               target="_blank"
-              rel="noreferrer">Official GSoC</a
+              rel="noreferrer">Report an issue</a
             >
+            <a href="/contact/">Contact us</a>
           </nav>
           <nav class="footer-column" aria-labelledby="footer-creator-heading">
             <h2 id="footer-creator-heading">Created by</h2>
@@ -241,7 +244,7 @@ const jsonLd = {
             <div class="footer-social-links" aria-label="Social profiles">
               <a
                 class="social-icon-link"
-                href="https://www.linkedin.com/in/rohanmalhotracodes/"
+                href={creatorLinkedInUrl}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn profile"

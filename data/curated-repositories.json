@@ -5769,6 +5769,19 @@
     "organizationProfile": "https://github.com/NetBSD",
     "source": "manual"
   },
+  "Canadian Centre for Computational Genomics": {
+    "repositories": [
+      {
+        "label": "Official repositories",
+        "url": "https://github.com/c3g",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-09"
+      }
+    ],
+    "organizationProfile": "https://github.com/c3g",
+    "source": "manual"
+  },
   "UC OSPO": {
     "repositories": [
       {
@@ -6351,6 +6364,20 @@
         "host": "GitHub",
         "verified": true,
         "lastChecked": "2026-12-12"
+      },
+      {
+        "label": "Data Cards Playbook source",
+        "url": "https://github.com/PAIR-code/datacardsplaybook",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-18"
+      },
+      {
+        "label": "TensorFlow Model Remediation source",
+        "url": "https://github.com/tensorflow/model-remediation",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-18"
       }
     ],
     "organizationProfile": "https://github.com/PAIR-code",
@@ -6476,11 +6503,53 @@
   "Intel Media And Audio For Linux": {
     "repositories": [
       {
+        "label": "Intel GitHub organization",
+        "url": "https://github.com/intel",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-15"
+      },
+      {
         "label": "Intel media-driver source",
         "url": "https://github.com/intel/media-driver",
         "host": "GitHub",
         "verified": true,
-        "lastChecked": "2026-12-12"
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "label": "Intel libVA",
+        "url": "https://github.com/intel/libva",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "label": "Intel libXCam",
+        "url": "https://github.com/intel/libxcam",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "label": "Sound Open Firmware (SOF)",
+        "url": "https://github.com/thesofproject/sof",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "label": "FFmpeg (upstream)",
+        "url": "https://github.com/FFmpeg/FFmpeg",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-15"
+      },
+      {
+        "label": "GStreamer (upstream monorepo)",
+        "url": "https://gitlab.freedesktop.org/gstreamer/gstreamer",
+        "host": "Self-hosted Git",
+        "verified": true,
+        "lastChecked": "2026-12-15"
       }
     ],
     "organizationProfile": "https://github.com/intel",
@@ -7343,6 +7412,32 @@
       }
     ],
     "organizationProfile": "https://git.ow2.org/explore/projects/active",
+    "source": "manual"
+  },
+  "Computational Science and Engineering at TU Wien": {
+    "repositories": [
+      {
+        "label": "Carbon Footprint source",
+        "url": "https://github.com/OiWorld/CarbonFootprint",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-17"
+      },
+      {
+        "label": "Mind the Word source",
+        "url": "https://github.com/OiWorld/MindTheWord",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-17"
+      },
+      {
+        "label": "Colibri source",
+        "url": "https://github.com/dschachinger/colibri",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-12-17"
+      }
+    ],
     "source": "manual"
   }
 }

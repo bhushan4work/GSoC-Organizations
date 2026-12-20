@@ -50,14 +50,23 @@ describe('runtime archive integration', () => {
     ).toEqual([]);
     expect(records[0].categories).toEqual(['Science', 'Education']);
   });
-  it('combines case variants only and keeps C, C++, and C# distinct', () => {
+  it('normalizes reviewed spellings and keeps C, C++, and C# distinct', () => {
     const records = buildRuntime(
-      [group('A', ['Python', 'C++', 'C#', 'C']), group('B', ['python'])],
+      [
+        group('A', ['Python', 'C++', 'C#', 'C', 'cpp', 'postgres']),
+        group('B', ['python', 'cpp', 'postgresql']),
+      ],
       {},
       {},
     );
-    expect(records[0].technologies[0]).toBe(records[1].technologies[0]);
-    expect(records[0].technologies).toHaveLength(4);
+    expect(records[0].technologies).toEqual([
+      'Python',
+      'C++',
+      'C#',
+      'C',
+      'PostgreSQL',
+    ]);
+    expect(records[1].technologies).toEqual(['Python', 'C++', 'PostgreSQL']);
   });
   it('gives colliding names deterministic distinct URLs', () => {
     const groups = [group('A+B'), group('A B')];

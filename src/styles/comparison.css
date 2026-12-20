@@ -1,0 +1,347 @@
+.toolbar-actions {
+  flex-wrap: wrap;
+}
+
+html:not(.js)
+  :is(.comparison-toggle, .comparison-loading, .profile-action-buttons) {
+  display: none;
+}
+
+.comparison-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.comparison-card-toggle {
+  position: absolute;
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--blue-dark);
+  cursor: pointer;
+}
+
+.comparison-toggle:hover,
+.comparison-toggle[aria-pressed='true'] {
+  border-color: var(--blue);
+  background: var(--blue-pale);
+}
+
+.comparison-toggle[aria-pressed='true'] .comparison-icon rect {
+  fill: currentColor;
+}
+
+.comparison-toggle[aria-pressed='true'] .comparison-icon path {
+  stroke: var(--blue-pale);
+}
+
+.comparison-toggle[aria-disabled='true'] {
+  border-color: var(--border);
+  background: var(--card);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+}
+
+.comparison-floating {
+  position: sticky;
+  z-index: 45;
+  bottom: 0;
+  width: 100%;
+  max-width: var(--content);
+  max-height: 45vh;
+  margin: 0 auto;
+  padding: 4px var(--content-gutter) 10px;
+  overflow: auto;
+}
+
+html:has(.comparison-floating) {
+  scroll-padding-block-end: min(45vh, 16rem);
+}
+
+.comparison-tray {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.625rem 1.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.comparison-tray-content {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 24rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.comparison-tray-heading {
+  display: grid;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.comparison-tray-heading span,
+.comparison-loading,
+.comparison-missing,
+.comparison-scroll-hint {
+  color: var(--text-secondary);
+}
+
+.comparison-selection-list,
+.comparison-tray-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.comparison-selection-list {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.comparison-selection-list li {
+  display: flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.125rem;
+  padding-inline-start: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--page);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.comparison-more[open] {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+.comparison-more-button {
+  min-height: 34px;
+}
+
+.comparison-more-button::-webkit-details-marker {
+  display: none;
+}
+
+.comparison-more:not([open]) .comparison-show-fewer,
+.comparison-more[open] .comparison-more-count {
+  display: none;
+}
+
+.comparison-overflow-list {
+  max-block-size: min(8rem, 24vh);
+  margin-top: 0.375rem;
+  padding: 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.comparison-remove {
+  display: grid;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: var(--blue-dark);
+  cursor: pointer;
+}
+
+.comparison-remove:hover {
+  background: var(--blue-pale);
+}
+
+.comparison-page {
+  min-height: 65vh;
+}
+
+.comparison-page:has(.comparison-results) {
+  min-height: 0;
+}
+
+body:has(.comparison-page) {
+  min-width: 0;
+}
+
+.comparison-toolbar h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.75rem, 4vw, 2.625rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.comparison-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.comparison-panel p {
+  margin: 0;
+}
+
+.comparison-panel :is(a, button) {
+  justify-self: start;
+}
+
+.comparison-results {
+  margin-top: 1.5rem;
+}
+
+.comparison-results-heading {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.comparison-scroll-hint {
+  margin: 0.5rem 0;
+  font-size: 0.875rem;
+}
+
+.comparison-table-scroll {
+  --comparison-label-width: 8rem;
+  position: relative;
+  max-width: 100%;
+  margin-top: 0.75rem;
+  overflow-x: auto;
+  scroll-padding-inline-start: var(--comparison-label-width);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+}
+
+.comparison-table :is(th, td) {
+  padding: 0.75rem;
+  border-block-end: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.comparison-table tr > :not(:last-child) {
+  border-inline-end: 1px solid var(--border);
+}
+
+.comparison-table tr > :first-child {
+  position: sticky;
+  z-index: 1;
+  inset-inline-start: 0;
+  width: var(--comparison-label-width);
+  background: var(--page);
+}
+
+.comparison-table thead th {
+  background: var(--blue-pale);
+}
+
+.comparison-profile-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.5rem;
+}
+
+.comparison-profile-link {
+  display: inline-flex;
+  max-width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.comparison-profile-logo {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  width: 5.5rem;
+  height: 3.75rem;
+  max-width: 100%;
+  place-items: center;
+  padding: 0.375rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  font-size: 1.125rem;
+}
+
+.comparison-profile-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.comparison-profile-name {
+  text-decoration: underline;
+}
+
+.comparison-table tbody tr:last-child > * {
+  border-block-end: 0;
+}
+
+.comparison-table .organization-link-button {
+  inline-size: 100%;
+  max-inline-size: 12rem;
+}
+
+.comparison-table .tag-row {
+  margin: 0;
+}
+
+.comparison-table .tag-row > span {
+  max-width: 100%;
+  white-space: normal;
+}
+
+.comparison-page :is(a, button, summary, input, [tabindex]):focus-visible,
+.comparison-floating :is(a, button, summary):focus-visible,
+.comparison-entry:focus-visible,
+.comparison-toggle:focus-visible {
+  outline: 2px solid var(--orange-deep);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .comparison-tray {
+    padding: 0.625rem;
+  }
+
+  .comparison-table-scroll {
+    --comparison-label-width: 7rem;
+  }
+}

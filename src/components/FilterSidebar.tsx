@@ -1,10 +1,13 @@
-import { useMemo, useState } from 'react';
+import { useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   filterAndSortOptions,
   type FilterOption as Option,
   type FilterOptionSort as OptionSort,
 } from '../lib/filter-options';
+import type { TaxonomyHubKind } from '../lib/hubs';
 import type { FilterState } from '../types';
+import FilterIcon from './FilterIcon';
+import { TaxonomyLabel, taxonomyPresentation } from './OrganizationTaxonomy';
 
 type Props = {
   state: FilterState;
@@ -20,72 +23,23 @@ type Props = {
   onClose?: () => void;
 };
 
+const previewOptionCount = 6;
+
 function toggle<T>(values: T[], value: T): T[] {
   return values.includes(value)
     ? values.filter((item) => item !== value)
     : [...values, value];
 }
 
-const filterIcons = {
-  filters: (
-    <path d="M4 4h16a1 1 0 0 1 .8 1.6L14 14v5l-4 2v-7L3.2 5.6A1 1 0 0 1 4 4Z" />
-  ),
-  quick: (
-    <>
-      <path d="m10 4 1.8 5.2L17 11l-5.2 1.8L10 18l-1.8-5.2L3 11l5.2-1.8L10 4Z" />
-      <path d="M19 3v4m-2-2h4m-3 11v4m-2-2h4" />
-    </>
-  ),
-  year: (
-    <>
-      <rect x="3" y="5" width="18" height="16" rx="2" />
-      <path d="M7 3v4m10-4v4M3 10h18m-13 4h1m6 0h1m-8 3h1m6 0h1" />
-    </>
-  ),
-  categories: (
-    <>
-      <path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z" />
-      <path d="m3 12 9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" />
-    </>
-  ),
-  technologies: (
-    <>
-      <rect x="3" y="4" width="18" height="16" rx="2" />
-      <path d="M3 8h18m-11 3-3 3 3 3m4-6 3 3-3 3" />
-    </>
-  ),
-  topics: (
-    <>
-      <path d="M3 5a2 2 0 0 1 2-2h6a2 2 0 0 1 1.4.6l8 8a2 2 0 0 1 0 2.8l-6 6a2 2 0 0 1-2.8 0l-8-8A2 2 0 0 1 3 11Z" />
-      <circle cx="7.5" cy="7.5" r="1" />
-    </>
-  ),
-};
-
-function FilterIcon({ name }: { name: keyof typeof filterIcons }) {
-  return (
-    <svg
-      className="filter-section-icon"
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      focusable="false"
-    >
-      {filterIcons[name]}
-    </svg>
-  );
-}
-
 function FilterGroup({
-  title,
-  icon,
+  kind,
   values,
   options,
   onToggle,
   onReset,
   sortBy = 'frequency',
 }: {
-  title: string;
-  icon: keyof typeof filterIcons;
+  kind: TaxonomyHubKind;
   values: string[];
   options: Option[];
   onToggle: (value: string) => void;
@@ -94,25 +48,42 @@ function FilterGroup({
 }) {
   const [query, setQuery] = useState('');
   const [expanded, setExpanded] = useState(false);
-  const headingId = `filter-${title.replaceAll(' ', '-').toLowerCase()}`;
+  const optionsRef = useRef<HTMLDivElement>(null);
+  const pendingToggle = useRef<HTMLButtonElement>(null);
+  const { title, badgeClass } = taxonomyPresentation[kind];
+  const groupId = useId();
+  const headingId = `${groupId}-heading`;
+  const optionsId = `${groupId}-options`;
+  const searching = Boolean(query.trim());
 
   const matchingOptions = useMemo(
     () => filterAndSortOptions(options, query, sortBy),
     [options, query, sortBy],
   );
+  const previewOptions = matchingOptions.filter(
+    (option, index) =>
+      index < previewOptionCount || values.includes(option.value),
+  );
+  const canExpand = previewOptions.length < matchingOptions.length;
   const visibleOptions =
-    expanded || query.trim()
-      ? matchingOptions
-      : matchingOptions.filter(
-          (option, index) => index < 32 || values.includes(option.value),
-        );
+    expanded || searching ? matchingOptions : previewOptions;
+  const optionsClass = searching
+    ? 'filter-options'
+    : `filter-options ${expanded ? 'is-expanded' : 'is-preview'}`;
+
+  useLayoutEffect(() => {
+    pendingToggle.current?.scrollIntoView({
+      block: 'nearest',
+      behavior: 'instant',
+    });
+    pendingToggle.current = null;
+  }, [expanded]);
 
   return (
     <section className="filter-group" aria-labelledby={headingId}>
       <div className="filter-heading">
         <h3 id={headingId}>
-          <FilterIcon name={icon} />
-          {title}
+          <TaxonomyLabel kind={kind} />
           {values.length > 0 && (
             <span className="filter-selected-count">{values.length}</span>
           )}
@@ -139,16 +110,18 @@ function FilterGroup({
         </label>
       )}
 
-      <div className="filter-options">
+      <div className={optionsClass} id={optionsId} ref={optionsRef}>
         {visibleOptions.map((option) => (
-          <label className="check-row" key={option.value}>
+          <label className="check-row taxonomy-option" key={option.value}>
             <input
               type="checkbox"
               aria-label={option.value}
               checked={values.includes(option.value)}
               onChange={() => onToggle(option.value)}
             />
-            <span title={option.value}>{option.value}</span>
+            <span className={badgeClass} title={option.value}>
+              {option.value}
+            </span>
             <small>{option.count.toLocaleString()}</small>
           </label>
         ))}
@@ -156,14 +129,21 @@ function FilterGroup({
           <p className="filter-no-results">No matching options</p>
         )}
       </div>
-      {!query.trim() && matchingOptions.length > 32 && (
+      {!searching && (canExpand || expanded) && (
         <button
           className="show-options-button"
           type="button"
           aria-expanded={expanded}
-          onClick={() => setExpanded((value) => !value)}
+          aria-controls={optionsId}
+          onClick={(event) => {
+            pendingToggle.current = event.currentTarget;
+            if (optionsRef.current) optionsRef.current.scrollTop = 0;
+            setExpanded((value) => !value);
+          }}
         >
-          {expanded ? 'Show fewer' : `Show all ${matchingOptions.length}`}
+          {expanded
+            ? 'Show fewer'
+            : `Show all ${matchingOptions.length.toLocaleString()}`}
         </button>
       )}
     </section>
@@ -212,7 +192,7 @@ export default function FilterSidebar({
           )}
           {onClose && (
             <button
-              className="icon-button filter-close-button mobile-only"
+              className="icon-button filter-close-button"
               type="button"
               aria-label="Close filters"
               onClick={onClose}
@@ -296,8 +276,7 @@ export default function FilterSidebar({
       </section>
 
       <FilterGroup
-        title="Categories"
-        icon="categories"
+        kind="category"
         values={state.categories}
         options={options.categories}
         sortBy="name"
@@ -307,8 +286,7 @@ export default function FilterSidebar({
         onReset={() => onChange({ ...state, categories: [] })}
       />
       <FilterGroup
-        title="Technologies"
-        icon="technologies"
+        kind="technology"
         values={state.technologies}
         options={options.technologies}
         onToggle={(value) =>
@@ -320,8 +298,7 @@ export default function FilterSidebar({
         onReset={() => onChange({ ...state, technologies: [] })}
       />
       <FilterGroup
-        title="Topics"
-        icon="topics"
+        kind="topic"
         values={state.topics}
         options={options.topics}
         onToggle={(value) =>

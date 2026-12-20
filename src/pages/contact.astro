@@ -1,0 +1,221 @@
+---
+import DirectoryHeader from '../components/DirectoryHeader.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { GITHUB_REPOSITORY_URL } from '../lib/github';
+
+const formId = import.meta.env.CONTACT_FORM_ID?.trim();
+const verificationEmail = import.meta.env.DEV
+  ? import.meta.env.CONTACT_FORM_VERIFICATION_EMAIL?.trim()
+  : undefined;
+const recipient =
+  formId && /^[a-z0-9_-]+$/i.test(formId) ? formId : verificationEmail;
+const submitUrl = recipient
+  ? `https://formsubmit.co/${encodeURIComponent(recipient).replace('%40', '@')}`
+  : undefined;
+const contactUrl = new URL('/contact/', Astro.site ?? Astro.url).href;
+const confirmationUrl = new URL('#message-sent', contactUrl).href;
+---
+
+<BaseLayout
+  title="Contact Us | GSoC Organizations"
+  description="Send a message to the GSoC Organizations maintainers."
+  noindex
+>
+  <main class="prose-page">
+    <DirectoryHeader />
+    <div class="contact-panel detail-card">
+      <header class="page-intro">
+        <h1>Contact us</h1>
+        <p>
+          Send us a question or feedback. For a public bug report, <a
+            href={`${GITHUB_REPOSITORY_URL}/issues`}>raise an issue on GitHub</a
+          >.
+        </p>
+      </header>
+
+      {
+        submitUrl ? (
+          <>
+            <p id="message-sent" class="contact-status">
+              Thanks, your message was submitted.
+            </p>
+            <form id="contact-form" action={submitUrl} method="post">
+              <input
+                type="hidden"
+                name="_subject"
+                value="GSoC Organizations contact form"
+              />
+              <input type="hidden" name="_url" value={contactUrl} />
+              <input type="hidden" name="_next" value={confirmationUrl} />
+              <label>
+                <span>
+                  Name <small>(optional)</small>
+                </span>
+                <input
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  maxlength="100"
+                />
+              </label>
+              <label>
+                <span>Email</span>
+                <input
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  maxlength="254"
+                  required
+                />
+              </label>
+              <label>
+                <span>Message</span>
+                <textarea
+                  name="message"
+                  rows="6"
+                  minlength="10"
+                  maxlength="4000"
+                  required
+                />
+              </label>
+              <div>
+                <div class="contact-actions">
+                  <button class="button primary-button" type="submit">
+                    Send message
+                  </button>
+                  <a href="/privacy/">Privacy policy</a>
+                </div>
+                <p
+                  id="contact-feedback"
+                  class="contact-feedback"
+                  role="status"
+                />
+              </div>
+            </form>
+          </>
+        ) : (
+          <p class="contact-status">
+            The contact form is temporarily unavailable.
+          </p>
+        )
+      }
+    </div>
+  </main>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+  const button = form?.querySelector<HTMLButtonElement>(
+    'button[type="submit"]',
+  );
+  const feedback = document.querySelector('#contact-feedback');
+
+  if (form && button && feedback) {
+    let slowResponseTimer: number | undefined;
+
+    form.addEventListener('submit', (event) => {
+      if (button.disabled) {
+        event.preventDefault();
+        return;
+      }
+
+      button.disabled = true;
+      feedback.textContent = 'Sending your message…';
+      slowResponseTimer = window.setTimeout(() => {
+        feedback.textContent =
+          'This is taking longer than usual. Please wait for confirmation before sending again.';
+      }, 10_000);
+    });
+
+    window.addEventListener('pageshow', () => {
+      window.clearTimeout(slowResponseTimer);
+      button.disabled = false;
+      feedback.textContent = '';
+    });
+  }
+</script>
+
+<style>
+  .contact-panel {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: clamp(20px, 4vw, 36px);
+  }
+
+  .page-intro {
+    padding: 0 0 22px;
+  }
+
+  .page-intro p {
+    margin-top: 10px;
+    font-size: 15px;
+  }
+
+  form {
+    display: grid;
+    gap: 16px;
+  }
+
+  label {
+    display: grid;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  label small {
+    color: var(--text-secondary);
+    font-size: inherit;
+    font-weight: 400;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  .contact-status {
+    margin: 0;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--page);
+    font-size: 14px;
+  }
+
+  #message-sent {
+    margin-bottom: 16px;
+  }
+
+  #message-sent:not(:target) {
+    display: none;
+  }
+
+  .contact-feedback {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+  }
+
+  .contact-feedback:not(:empty) {
+    margin-top: 8px;
+  }
+
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+  }
+</style>

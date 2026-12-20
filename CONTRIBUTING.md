@@ -3,12 +3,12 @@
 Thank you for helping improve GSoC Organizations. Contributions from first-time
 and experienced open-source contributors are welcome.
 
-The directory uses an independently collected Google archive. See
-[the importer guide](./docs/official-data-import.md) and
-[the withdrawal record](./docs/data-withdrawal.md). Do not restore the old
-snapshots, rename mappings, or normalization tables from repository history.
-Verified repository-link research can be retained in the curated file described
-below; it will not appear in a live directory until independent data is ready.
+The directory uses records collected directly from Google's public GSoC archive.
+Verified repository destinations go in
+[`data/curated-repositories.json`](./data/curated-repositories.json) and are
+included in the next production build after the change merges. See the
+[importer guide](./docs/official-data-import.md) and
+[withdrawal record](./docs/data-withdrawal.md) for the data history.
 
 ## Start here
 
@@ -136,8 +136,8 @@ are importer output; keep corrections separate so refreshes preserve them.
 For an official contribution guide, edit `data/contribution-guides.json` under
 its exact organization name. Include the HTTPS `url`, an organization-controlled
 `evidenceUrl`, an original `startingPoint` summary, and `lastChecked` (YYYY-MM-DD).
-Verify the destination and summarize it in your own words. Guides appear on
-profiles; technology shortlists require a verified repository too.
+Verify the destination and summarize it in your own words. Technology shortlists
+use these guides for organizations that also have a verified repository.
 
 Identity corrections require a separate evidence review. See
 [profile URL continuity](./docs/profile-url-migrations.md) and the
@@ -261,17 +261,10 @@ acceptance. If the CLA status remains missing after you sign, ask a maintainer
 to recheck it through **Actions → CLA → Run workflow**. You do not need to sign
 again if your CLA v1.0 acceptance is already recorded.
 
-## Contributor milestones
+## First merged contribution
 
 The project posts a thank-you message after a contributor's first merged pull
-request. After five meaningful merged pull requests, the contributor is invited
-to apply to the [collaborator program](./COLLABORATOR_PROGRAM.md).
-
-Five merged pull requests establish eligibility; they do not automatically
-grant repository or write access. Applications are reviewed for contribution
-quality, reliability, community conduct, review experience, and current project
-needs. Accepted applicants begin in the moderation stage. Write access requires
-a separate request and explicit approval from the Project Owner.
+request.
 
 ## Getting help
 
