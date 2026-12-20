@@ -6348,7 +6348,7 @@
       {
         "label": "GStreamer (official freedesktop.org GitLab)",
         "url": "https://gitlab.freedesktop.org/gstreamer/gstreamer",
-        "host": "GitLab",
+        "host": "Self-hosted Git",
         "verified": true,
         "lastChecked": "2026-12-13"
       },
