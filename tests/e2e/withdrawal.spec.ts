@@ -12,6 +12,15 @@ test('documents primary sourcing and data limitations on the About page', async 
   ).toBeVisible();
   const dataSourcing = page.getByRole('region', { name: 'Data sourcing' });
   await expect(dataSourcing).toBeVisible();
+  const bodyTypography = await page
+    .locator('.about-sections p')
+    .evaluateAll((paragraphs) =>
+      paragraphs.map((paragraph) => {
+        const { fontSize, lineHeight } = getComputedStyle(paragraph);
+        return `${fontSize}/${lineHeight}`;
+      }),
+    );
+  expect([...new Set(bodyTypography)]).toEqual(['16px/26.4px']);
   await expect(page.locator('a[href*="gsocorganizations.dev"]')).toHaveCount(0);
   await expect(
     page.locator('a[href*="github.com/nishantwrp/gsoc-organizations"]'),
