@@ -10,7 +10,7 @@ import { ORGANIZATIONS_PER_BATCH } from '../lib/directory-pagination';
 import type { Organization } from '../types';
 import { archiveModifiedDate } from '../lib/seo';
 
-const informationalPaths = ['/about/', '/project/', '/getting-started/'];
+const informationalPaths = ['/project/', '/getting-started/'];
 export const prerender = true;
 export const GET: APIRoute = ({ site }) => {
   const organizations = data as Organization[];

@@ -26,7 +26,7 @@ test('leaves a consistent gap between page content and the footer', async ({
     ['/shortlist/', '.explorer-layout'],
     ['/org/numfocus/', '.detail-layout'],
     ['/year/2026/', '.hub-page > .hub-section:last-child'],
-    ['/about/', '.prose-grid'],
+    ['/project/', '.about-sections'],
     ['/404.html', '.empty-page'],
   ];
 
@@ -62,7 +62,6 @@ test('links to project pages, support, and the creator’s profiles from the foo
   await expect(project.getByRole('link')).toHaveText([
     'About',
     'Getting started',
-    'Data sources & methodology',
     'Privacy policy',
     'GitHub',
   ]);
@@ -87,12 +86,6 @@ test('links to project pages, support, and the creator’s profiles from the foo
       'Getting started',
       'Getting Started',
     ],
-    [
-      'Data sources & methodology',
-      '/about/',
-      'Data sources and acknowledgment',
-      'Data Sources & Methodology',
-    ],
     ['Privacy policy', '/privacy/', 'Privacy policy', 'Privacy Policy'],
   ];
   for (const [label, path, heading, title] of destinations) {
@@ -116,6 +109,9 @@ test('links to project pages, support, and the creator’s profiles from the foo
       `<loc>https://gsocorganizations.xyz${path}</loc>`,
     );
   }
+  expect(sitemap).not.toContain(
+    '<loc>https://gsocorganizations.xyz/about/</loc>',
+  );
 });
 
 test('links to Google’s announcement without JavaScript and sends only 48 records', async ({

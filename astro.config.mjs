@@ -7,5 +7,8 @@ export default defineConfig({
   // Preserve the existing whitespace behavior when upgrading Astro.
   compressHTML: true,
   build: { format: 'directory' },
+  redirects: {
+    '/about': { status: 301, destination: '/project/#data-sourcing' },
+  },
   site: 'https://gsocorganizations.xyz',
 });

@@ -15,19 +15,57 @@ import { SITE_DESCRIPTION } from '../lib/site';
     <div class="page-intro">
       <h1>About</h1>
     </div>
-    <div class="detail-card about-card">
-      <p>{SITE_DESCRIPTION}</p>
-      <img
-        src="/brand/gsoc-organizations-logo.svg"
-        alt=""
-        width="144"
-        height="144"
-      />
+    <div class="about-sections">
+      <div class="detail-card about-card">
+        <p>{SITE_DESCRIPTION}</p>
+        <img
+          src="/brand/gsoc-organizations-logo.svg"
+          alt=""
+          width="144"
+          height="144"
+        />
+      </div>
+      <section
+        id="data-sourcing"
+        class="detail-card prose-card"
+        aria-labelledby="data-sourcing-heading"
+      >
+        <h2 id="data-sourcing-heading">Data sourcing</h2>
+        <p>
+          The directory’s data is collected independently from <a
+            href="https://summerofcode.withgoogle.com/"
+            >Google’s official GSoC website</a
+          >. Each participation and project has a source URL, retrieval
+          timestamp, and response checksum in the published archive. Verified
+          repository links are curated separately and attached to matching
+          organization records.
+        </p>
+        <p>
+          Different historical organization names remain separate unless
+          primary-source evidence supports a reviewed identity merge. The source
+          count describes name groups, and Google’s public project lists may
+          differ from its headline totals. We publish the listed records.
+        </p>
+        <p>
+          <a
+            href="https://github.com/rohanmalhotracodes/GSoC-Organizations/blob/main/docs/data-discrepancies.md"
+            >Manual review checklist and count discrepancies</a
+          > · <a
+            href="https://github.com/rohanmalhotracodes/GSoC-Organizations/blob/main/docs/official-data-import.md"
+            >Importer methodology and source endpoints</a
+          >
+        </p>
+      </section>
     </div>
   </main>
 </BaseLayout>
 
 <style>
+  .about-sections {
+    display: grid;
+    gap: 18px;
+  }
+
   .about-card {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;

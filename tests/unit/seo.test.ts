@@ -66,6 +66,24 @@ describe('published URL continuity', () => {
     );
   });
 
+  it.each(['/about', '/about/', '/about/index.html'])(
+    'redirects the former data page %s to the About page section',
+    async (path) => {
+      const next = vi.fn();
+      const response = await onRequest({
+        request: new Request(
+          `https://www.gsocorganizations.xyz${path}?ref=test`,
+        ),
+        next,
+      });
+      expect(response.status).toBe(301);
+      expect(response.headers.get('location')).toBe(
+        'https://gsocorganizations.xyz/project/?ref=test#data-sourcing',
+      );
+      expect(next).not.toHaveBeenCalled();
+    },
+  );
+
   it.each([
     '/org/semi-technologies/',
     '/org/missing/index.html',
@@ -151,6 +169,8 @@ describe('search metadata and sitemap', () => {
     );
     expect(urls).not.toContain('https://gsocorganizations.xyz/shortlist/');
     expect(urls).not.toContain('https://gsocorganizations.xyz/privacy/');
+    expect(urls).not.toContain('https://gsocorganizations.xyz/about/');
+    expect(urls).toContain('https://gsocorganizations.xyz/project/');
     const year = entries.find(
       (entry) => entry[1] === 'https://gsocorganizations.xyz/year/2026/',
     );

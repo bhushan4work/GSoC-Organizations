@@ -8,7 +8,7 @@ participation counts reflect Google’s public lists, which may differ from its
 separate headline totals. Contributor names and project links are preserved.
 
 - [Directory](https://gsocorganizations.xyz/)
-- [Data sources and limitations](https://gsocorganizations.xyz/about/)
+- [Data sourcing](https://gsocorganizations.xyz/project/#data-sourcing)
 - [Program years](https://gsocorganizations.xyz/years/)
 - [Technologies](https://gsocorganizations.xyz/technologies/)
 - [Topics](https://gsocorganizations.xyz/topics/)
