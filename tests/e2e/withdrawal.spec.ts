@@ -1,20 +1,19 @@
 import { expect, test } from '@playwright/test';
 
-test('retains explicit historical acknowledgment alongside new primary sourcing', async ({
+test('documents primary sourcing and data limitations on the About page', async ({
   page,
 }) => {
   await page.goto('/about/');
   await expect(
     page.getByRole('heading', {
       level: 1,
-      name: 'Data sources and acknowledgment',
+      name: 'Data sources and limitations',
     }),
   ).toBeVisible();
+  await expect(page.locator('a[href*="gsocorganizations.dev"]')).toHaveCount(0);
   await expect(
-    page.getByRole('link', {
-      name: 'Nishant Mittal’s gsoc-organizations repository',
-    }),
-  ).toHaveAttribute('href', 'https://github.com/nishantwrp/gsoc-organizations');
+    page.locator('a[href*="github.com/nishantwrp/gsoc-organizations"]'),
+  ).toHaveCount(0);
   await expect(
     page.getByText(
       /Two contributor names and project links were incorrectly changed/,

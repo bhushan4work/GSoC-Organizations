@@ -92,6 +92,24 @@ npm run dev
 Open the address printed by Astro, usually `http://localhost:4321`. Use
 `npm run validate` to check data changes and `npm test` to run unit tests.
 
+## Data provenance and acknowledgment
+
+### Earlier reuse and withdrawal
+
+Earlier versions reused the 2016–2026 archive snapshots, organization-rename
+mappings, and technology/topic normalization rules from
+[Nishant Mittal’s gsoc-organizations repository](https://github.com/nishantwrp/gsoc-organizations),
+the project behind [gsocorganizations.dev](https://gsocorganizations.dev/).
+It was also a reference for the directory’s layout and behavior. The earlier
+research-note references did not clearly disclose the extent of reuse. We
+apologize for that incomplete acknowledgment and the incorrect changes to two
+historical contributor records.
+
+See [the withdrawal record](./docs/data-withdrawal.md) and
+[historical research notes](./docs/product-research.md). The acknowledgment
+remains even though the imported material is removed from the current version.
+Git history has not been rewritten.
+
 ## License
 
 The project’s original source code is licensed under [AGPL-3.0-only](./LICENSE).
