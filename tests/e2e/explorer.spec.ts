@@ -82,7 +82,35 @@ test('loads 48 cards and then 48 more without navigation', async ({ page }) => {
   await expect(
     page.getByText(`Showing 48 of ${organizations.length}`),
   ).toBeVisible();
-  await page.getByRole('link', { name: 'Load more organizations' }).click();
+  let releaseRequest = () => {};
+  const gate = new Promise<void>((resolve) => {
+    releaseRequest = resolve;
+  });
+  await page.route(
+    '**/data/organizations-*.json',
+    async (route) => {
+      await gate;
+      await route.abort();
+    },
+    { times: 1 },
+  );
+  try {
+    await page.getByRole('link', { name: 'Load more organizations' }).click();
+    await expect(
+      page.getByRole('button', { name: 'Loading more organizations…' }),
+    ).toBeDisabled();
+    await expect(page.locator('.org-card')).toHaveCount(48);
+    await expect(
+      page.getByText(`Showing 48 of ${organizations.length}`),
+    ).toBeVisible();
+  } finally {
+    releaseRequest();
+  }
+  await expect(page.getByRole('alert')).toHaveText(
+    "Couldn't load more organizations.",
+  );
+  await expect(page.locator('.org-card')).toHaveCount(48);
+  await page.getByRole('button', { name: 'Try again' }).click();
   await expect(page.locator('.org-card')).toHaveCount(96);
   await expect(
     page.getByText(`Showing 96 of ${organizations.length}`),
@@ -459,10 +487,9 @@ test('shares the full saved list without changing the recipient’s bookmarks', 
   }
 });
 
-test('keeps the loading screen visible when switching saved and all organizations on slow connections', async ({
+test('keeps navigation visible and shows a local loader while the saved list initializes', async ({
   page,
 }) => {
-  test.setTimeout(45000);
   await page.addInitScript((slug) => {
     localStorage.setItem('gsoc-explorer-bookmarks-v1', JSON.stringify([slug]));
   }, numfocus.slug);
@@ -488,57 +515,34 @@ test('keeps the loading screen visible when switching saved and all organization
     };
     await page.route('**/*', handler);
     try {
-      // Let the app's capture listener show the outgoing screen, then hold the
-      // default navigation so Playwright can inspect that document reliably.
-      await page.evaluate(() => {
-        document.addEventListener(
-          'click',
-          (event) => {
-            if (
-              event.target instanceof Element &&
-              event.target.closest('a[data-organization-view]')
-            )
-              event.preventDefault();
-          },
-          { once: true },
-        );
+      const link = page.getByRole('link', {
+        name: view === 'saved' ? /Saved organizations/ : 'All organizations',
       });
-      await page
-        .getByRole('link', {
-          name: view === 'saved' ? /Saved organizations/ : 'All organizations',
-        })
-        .click();
-      await expect(page.locator('.site-loading')).toBeVisible();
-      await expect(page.locator('[data-loading-message]')).toHaveText(
-        `Loading ${view} organizations…`,
-      );
+      await expect(link).toHaveAttribute('href', path);
       await page.goto(path, { waitUntil: 'commit' });
       await waitingForHydration;
-      await expect(page).toHaveURL(new RegExp(`${path}$`));
       await expect(page.getByTestId('explorer')).toHaveAttribute(
         'data-ready',
         'false',
       );
-      await expect(page.locator('.site-loading')).toBeVisible();
-      await expect(page.locator('#main-content')).toHaveAttribute(
-        'aria-busy',
-        'true',
-      );
+      await expect(page.locator('.site-loading')).toHaveCount(0);
+      await expect(page.locator('.directory-brand-link')).toBeVisible();
       if (view === 'saved') {
+        await expect(page.locator('.directory-loading')).toHaveText(
+          'Loading saved organizations…',
+        );
         await expect(
-          page.getByRole('button', { name: 'Reload page' }),
-        ).toBeVisible({ timeout: 11000 });
-        await expect(page.locator('.site-loading')).toBeVisible();
+          page.getByRole('heading', { name: 'Your shortlist is empty' }),
+        ).toHaveCount(0);
+      } else {
+        await expect(page.locator('.org-card')).toHaveCount(48);
+        await expect(page.locator('.directory-loading')).toHaveCount(0);
       }
       releaseHydration();
       await ready(page);
-      await expect(page.locator('.site-loading')).toBeHidden();
+      await expect(page.locator('.directory-loading')).toHaveCount(0);
       await expect(page.locator('.org-card')).toHaveCount(
         view === 'saved' ? 1 : 48,
-      );
-      await expect(page.locator('#main-content')).not.toHaveAttribute(
-        'aria-busy',
-        'true',
       );
     } finally {
       releaseHydration();
@@ -547,7 +551,6 @@ test('keeps the loading screen visible when switching saved and all organization
   }
   await page.goBack();
   await ready(page);
-  await expect(page.locator('.site-loading')).toBeHidden();
   await expect(page.locator('.org-card')).toHaveCount(1);
 });
 

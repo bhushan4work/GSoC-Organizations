@@ -347,10 +347,7 @@ test('shows a temporary share link confirmation and offers a keyboard-accessible
   const copy = actions.getByRole('button', { name: 'Copy share link' });
   await expect(controls.nth(0)).toHaveText('Copy share link');
   await expect(controls.nth(1)).toHaveText('All organizations');
-  await expect(controls.nth(1)).toHaveAttribute(
-    'data-organization-view',
-    'all',
-  );
+  await expect(controls.nth(1)).toHaveAttribute('href', '/');
   const saved = actions.getByRole('link', { name: /^Saved organizations/ });
   await expect(controls.nth(2)).toHaveAttribute('href', '/shortlist/');
   await expect(saved.locator('.organization-count-badge')).toHaveText('2');

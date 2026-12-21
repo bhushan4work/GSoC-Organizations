@@ -82,8 +82,7 @@ export default function Explorer({
     filterCount > 0 ||
     state.sort !== 'recent' ||
     visibleLimit > ORGANIZATIONS_PER_BATCH;
-  const loading =
-    initialized && needsFullDirectory && !organizations && !loadError;
+  const loading = needsFullDirectory && !organizations && !loadError;
   const ready =
     initialized && (!needsFullDirectory || organizations !== null || loadError);
   const isSharedShortlist = sharedSlugs !== null;
@@ -138,12 +137,6 @@ export default function Explorer({
       cancelled = true;
     };
   }, [initialized, needsFullDirectory, organizations, dataUrl, retry]);
-
-  useEffect(() => {
-    if (!ready) return;
-    document.documentElement.classList.add('page-ready');
-    window.dispatchEvent(new CustomEvent('gsoc:explorer-ready'));
-  }, [ready]);
 
   useEffect(() => {
     if (!ready) return;
@@ -222,6 +215,8 @@ export default function Explorer({
 
   const isDirectoryPage =
     !shortlistOnly && filterCount === 0 && state.sort === 'recent';
+  const moreRequested =
+    isDirectoryPage && !organizations && visibleLimit > ORGANIZATIONS_PER_BATCH;
   const pageStart = isDirectoryPage
     ? (initialPage - 1) * ORGANIZATIONS_PER_BATCH
     : 0;
@@ -230,7 +225,10 @@ export default function Explorer({
     : shortlistOnly
       ? 0
       : totalCount;
-  const visibleEnd = Math.min(pageStart + visibleLimit, resultCount);
+  const visibleEnd = Math.min(
+    pageStart + (organizations ? visibleLimit : initialOrganizations.length),
+    resultCount,
+  );
   const visibleOrganizations = organizations
     ? results.slice(pageStart, visibleEnd)
     : initialOrganizations;
@@ -334,7 +332,11 @@ export default function Explorer({
         >
           <div className="results-toolbar">
             <div>
-              <strong>{resultCount.toLocaleString()}</strong>{' '}
+              <strong>
+                {loading && !isDirectoryPage
+                  ? '—'
+                  : resultCount.toLocaleString()}
+              </strong>{' '}
               {isSharedShortlist && 'shared '}
               {resultCount === 1 ? 'organization' : 'organizations'}
             </div>
@@ -347,11 +349,7 @@ export default function Explorer({
                 <SavedOrganizationsLink count={bookmarks.length} />
               )}
               {isSharedShortlist && (
-                <a
-                  className="button secondary-button"
-                  href={SHORTLIST_PATH}
-                  data-organization-view="saved"
-                >
+                <a className="button secondary-button" href={SHORTLIST_PATH}>
                   <OrganizationViewIcon
                     name="bookmark"
                     className="view-action-icon"
@@ -376,7 +374,7 @@ export default function Explorer({
           {showProgramAnnouncement && <ProgramAnnouncement />}
           {shortlistOnly && <ShareLinkNotice result={copyResult} />}
 
-          {loadError && needsFullDirectory ? (
+          {loadError && needsFullDirectory && !moreRequested ? (
             <div className="empty-state" role="alert">
               <h2>Couldn't load organizations</h2>
               <p>Check your connection and try again.</p>
@@ -388,9 +386,11 @@ export default function Explorer({
                 Try again
               </button>
             </div>
-          ) : loading ? (
-            <p className="directory-loading" role="status">
-              Loading organizations…
+          ) : loading && !moreRequested ? (
+            <p className="directory-loading loading-indicator" role="status">
+              {shortlistOnly
+                ? 'Loading saved organizations…'
+                : 'Loading organizations…'}
             </p>
           ) : visibleOrganizations.length ? (
             <>
@@ -417,12 +417,20 @@ export default function Explorer({
                     </a>
                   )}
                   {hasMore &&
-                    (isDirectoryPage ? (
+                    (moreRequested ? (
+                      <button
+                        className={`button secondary-button${loading ? ' loading-indicator' : ''}`}
+                        type="button"
+                        disabled={loading}
+                        onClick={() => setRetry((value) => value + 1)}
+                      >
+                        {loading ? 'Loading more organizations…' : 'Try again'}
+                      </button>
+                    ) : isDirectoryPage ? (
                       <a
                         className="button secondary-button"
                         href={directoryPageUrl(nextPage)}
                         rel="next"
-                        data-load-more
                         onClick={(event) => {
                           if (
                             event.button !== 0 ||
@@ -458,6 +466,9 @@ export default function Explorer({
                     {visibleEnd.toLocaleString()} of{' '}
                     {resultCount.toLocaleString()}
                   </span>
+                  {moreRequested && loadError && (
+                    <span role="alert">Couldn't load more organizations.</span>
+                  )}
                 </div>
               )}
             </>

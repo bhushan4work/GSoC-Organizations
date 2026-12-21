@@ -3,11 +3,7 @@ import OrganizationViewIcon from './OrganizationViewIcon';
 
 export function AllOrganizationsLink() {
   return (
-    <a
-      className="button secondary-button organization-list-link"
-      href="/"
-      data-organization-view="all"
-    >
+    <a className="button secondary-button organization-list-link" href="/">
       <OrganizationViewIcon
         name="browse"
         className="save-icon all-organizations-icon"
@@ -22,7 +18,6 @@ export function SavedOrganizationsLink({ count }: { count: number }) {
     <a
       className="button secondary-button organization-list-link"
       href={SHORTLIST_PATH}
-      data-organization-view="saved"
     >
       <OrganizationViewIcon name="bookmark" className="save-icon" />
       Saved organizations
