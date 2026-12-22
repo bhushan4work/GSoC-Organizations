@@ -1,0 +1,103 @@
+---
+import DirectoryHeader from '../components/DirectoryHeader.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_DESCRIPTION } from '../lib/site';
+---
+
+<BaseLayout
+  title="About | GSoC Organizations"
+  description={SITE_DESCRIPTION}
+  pageType="AboutPage"
+  showFooterDescription={false}
+>
+  <main class="prose-page">
+    <DirectoryHeader />
+    <div class="page-intro">
+      <h1>About</h1>
+    </div>
+    <div class="about-sections">
+      <div class="detail-card about-card">
+        <p>{SITE_DESCRIPTION}</p>
+        <img
+          src="/brand/gsoc-organizations-logo.svg"
+          alt=""
+          width="144"
+          height="144"
+        />
+      </div>
+      <section
+        id="data-sourcing"
+        class="detail-card prose-card"
+        aria-labelledby="data-sourcing-heading"
+      >
+        <h2 id="data-sourcing-heading">Data sourcing</h2>
+        <p>
+          The directory’s data is collected independently from <a
+            href="https://summerofcode.withgoogle.com/"
+            >Google’s official GSoC website</a
+          >. Each participation and project has a source URL, retrieval
+          timestamp, and response checksum in the published archive. Verified
+          repository links are curated separately and attached to matching
+          organization records.
+        </p>
+        <p>
+          Different historical organization names remain separate unless
+          primary-source evidence supports a reviewed identity merge. The source
+          count describes name groups, and Google’s public project lists may
+          differ from its headline totals. We publish the listed records.
+        </p>
+        <p>
+          <a
+            href="https://github.com/rohanmalhotracodes/GSoC-Organizations/blob/main/docs/data-discrepancies.md"
+            >Manual review checklist and count discrepancies</a
+          > · <a
+            href="https://github.com/rohanmalhotracodes/GSoC-Organizations/blob/main/docs/official-data-import.md"
+            >Importer methodology and source endpoints</a
+          >
+        </p>
+      </section>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .about-sections {
+    display: grid;
+    gap: 18px;
+  }
+
+  .about-sections p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .about-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(20px, 5vw, 64px);
+    padding: clamp(24px, 5vw, 56px);
+  }
+
+  .about-card p {
+    max-width: 62ch;
+    margin: 0;
+  }
+
+  .about-card img {
+    display: block;
+    width: clamp(88px, 11vw, 144px);
+    height: auto;
+  }
+
+  @media (max-width: 600px) {
+    .about-card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about-card img {
+      grid-row: 1;
+    }
+  }
+</style>

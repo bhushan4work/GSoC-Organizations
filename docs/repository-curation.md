@@ -1,6 +1,7 @@
 # Repository curation workflow
 
-Every organization must end in one of three states: manually verified repository records, explicitly inferred repository records, or a clearly labeled search fallback. Never upgrade an inferred or search-derived record to verified without manual evidence.
+Publish a repository link when an official source verifies the destination.
+Profiles with an unresolved destination omit the **Repository** button.
 
 ## Schema
 
@@ -39,8 +40,9 @@ the retired compiler or generated files; the curated JSON is the current input.
 
 ## Primary destination
 
-The organization profile page uses `repositories[0]` for its visible
-**Repository** button. Order repository records deliberately:
+The profile's **Repository** button opens `repositories[0].url` when available.
+It uses `organizationProfile` if the repository list has no URL. The order of
+entries determines which destination visitors see.
 
 - For a single project, put its exact canonical source repository first.
 - For an umbrella organization or a community spanning multiple projects, put
@@ -66,26 +68,12 @@ The organization profile page uses `repositories[0]` for its visible
 8. Run the offline validator and the opt-in network validator.
 9. Open each changed link in a normal browser and confirm the final destination. Some hosts block `HEAD` requests, so a successful browser check remains necessary.
 
-## Inferred links
+## Unresolved destinations
 
-The previous compiler has been removed. Any future independently implemented
-derivation must keep candidates distinct from manually verified destinations:
-
-```json
-{
-  "verified": false,
-  "source": "derived"
-}
-```
-
-An inferred candidate is not a verification claim. Do not mark it as a manually verified destination.
-
-## Search fallback
-
-If no official destination can be established, leave `repositories` empty with
-`source: "search"`. Do not put a search-results URL in `organizationProfile` or
-publish it as a verified repository. An unresolved destination should remain
-unresolved until primary-source evidence is available.
+If the official sources do not establish a destination, leave the link
+unresolved. The build handles missing entries in the curated file automatically.
+If you find a possible match, record it in the issue for further review and
+add it to the curated file once you have primary-source evidence.
 
 ## Validation
 
@@ -108,10 +96,11 @@ The network mode intentionally fails on redirects, non-success HTTP responses, a
 
 Review in this order:
 
-1. Current-year organizations with a search fallback.
-2. Current-year inferred links.
-3. Current-year verified links whose `lastChecked` is older than 90 days.
-4. Historical organizations, most recent participation first.
-5. Entries sharing the same repository URL across different organization names; these may be legitimate renames or an identity-merge candidate.
+1. Current-year organizations without a verified repository destination.
+2. Current-year verified links whose `lastChecked` is older than 90 days.
+3. Historical organizations, most recent participation first.
+4. Entries sharing a repository URL across different organization names. Check
+   whether the names represent the same community or distinct communities
+   sharing an umbrella repository.
 
 Do not delete historical records solely because their website or repository is unavailable. Preserve the archive fact and downgrade the link state when evidence is no longer sufficient.

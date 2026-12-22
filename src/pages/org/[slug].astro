@@ -1,7 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ContributionAnnouncement from '../../components/ContributionAnnouncement';
 import GitHubStarButton from '../../components/GitHubStarButton';
+import OrganizationLinkButton from '../../components/OrganizationLinkButton';
+import {
+  ProfileOrganizationHeading,
+  ProfileOrganizationLinks,
+} from '../../components/OrganizationProfileActions';
+import OrganizationTaxonomy from '../../components/OrganizationTaxonomy';
 import ParticipationChart from '../../components/ParticipationChart.astro';
 import organizationsData from '../../data/organizations.json';
 import {
@@ -32,8 +37,9 @@ const facetUrl = (kind: TaxonomyHubKind, label: string) => {
     ? path
     : taxonomyFilterUrl(kind, label);
 };
-const primaryRepository = organization.repository.repositories[0];
-const repositoryFallback = organization.repository.organizationProfile;
+const repositoryUrl =
+  organization.repository.repositories[0]?.url ??
+  organization.repository.organizationProfile;
 const initials = organization.name
   .split(/\s+/)
   .slice(0, 2)
@@ -128,12 +134,14 @@ const organizationStructuredData = [
       </form>
       <GitHubStarButton />
     </header>
-    <ContributionAnnouncement embedded />
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="/">Organizations</a><span>/</span><span aria-current="page"
-        >{organization.name}</span
-      >
-    </nav>
+    <div class="profile-navigation">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Organizations</a><span>/</span><span aria-current="page"
+          >{organization.name}</span
+        >
+      </nav>
+      <ProfileOrganizationLinks client:load />
+    </div>
     <section class="organization-hero">
       <div
         class:list={[
@@ -158,46 +166,15 @@ const organizationStructuredData = [
         <span>{initials}</span>
       </div>
       <div class="organization-heading">
-        <div class="tag-row">
-          {
-            (organization.categories?.length
-              ? organization.categories
-              : [organization.category]
-            ).map((category) => (
-              <a class="category-label" href={facetUrl('category', category)}>
-                {category}
-              </a>
-            ))
-          }
-        </div>
-        <h1>{organization.name}</h1>
+        <ProfileOrganizationHeading
+          organization={{ slug: organization.slug, name: organization.name }}
+          client:load
+        />
         <p>{organization.description}</p>
-        <div class="hero-taxonomy">
-          <div class="taxonomy-group">
-            <span class="taxonomy-label">Technologies</span>
-            <div class="tag-row">
-              {
-                organization.technologies.map((technology) => (
-                  <a class="tag" href={facetUrl('technology', technology)}>
-                    {technology}
-                  </a>
-                ))
-              }
-            </div>
-          </div>
-          <div class="taxonomy-group">
-            <span class="taxonomy-label">Topics</span>
-            <div class="tag-row">
-              {
-                organization.topics.map((topic) => (
-                  <a class="tag muted" href={facetUrl('topic', topic)}>
-                    {topic}
-                  </a>
-                ))
-              }
-            </div>
-          </div>
-        </div>
+        <OrganizationTaxonomy
+          organization={organization}
+          facetHref={facetUrl}
+        />
       </div>
       <div class="hero-summary">
         <dl class="hero-metrics">
@@ -214,36 +191,16 @@ const organizationStructuredData = [
         <div class="hero-actions">
           {
             organization.website && (
-              <a
-                class="button secondary-button"
+              <OrganizationLinkButton
+                kind="website"
                 href={organization.website}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Official website
-              </a>
+              />
             )
           }
           {
-            primaryRepository ? (
-              <a
-                class="button primary-button"
-                href={primaryRepository.url}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Repository
-              </a>
-            ) : repositoryFallback ? (
-              <a
-                class="button primary-button"
-                href={repositoryFallback}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Repository
-              </a>
-            ) : null
+            repositoryUrl && (
+              <OrganizationLinkButton kind="repository" href={repositoryUrl} />
+            )
           }
         </div>
       </div>
@@ -251,27 +208,6 @@ const organizationStructuredData = [
 
     <div class="detail-layout">
       <div class="detail-main">
-        {
-          organization.contributionGuide && (
-            <section
-              class="detail-card contribution-guide-card"
-              aria-labelledby="contribution-heading"
-            >
-              <div class="section-heading">
-                <h2 id="contribution-heading">Start contributing</h2>
-              </div>
-              <p>{organization.contributionHint}</p>
-              <a
-                class="button secondary-button"
-                href={organization.contributionGuide}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Read the contribution guide ↗
-              </a>
-            </section>
-          )
-        }
         <section
           class="detail-card participation-card"
           aria-labelledby="participation-heading"

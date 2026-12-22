@@ -1,4 +1,5 @@
 import type {
+  ComparisonOrganization,
   DirectoryFilterOptions,
   Organization,
   OrganizationSummary,
@@ -56,9 +57,9 @@ export function directoryFilterOptions(
   };
 }
 
-const requests = new Map<string, Promise<OrganizationSummary[]>>();
+const requests = new Map<string, Promise<ComparisonOrganization[]>>();
 
-export function loadDirectory(url: string): Promise<OrganizationSummary[]> {
+export function loadDirectory(url: string): Promise<ComparisonOrganization[]> {
   let request = requests.get(url);
   if (!request) {
     request = fetch(url)
@@ -66,7 +67,7 @@ export function loadDirectory(url: string): Promise<OrganizationSummary[]> {
         if (!response.ok) throw new Error('Directory request failed');
         const data = await response.json();
         if (!Array.isArray(data)) throw new Error('Invalid directory response');
-        return data as OrganizationSummary[];
+        return data as ComparisonOrganization[];
       })
       .catch((error) => {
         requests.delete(url);

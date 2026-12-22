@@ -6,6 +6,10 @@ The directory changes from **641 to 532 profiles**. Together with the
 earlier 52°North review, **87 identity reviews** now consolidate the
 645 independently collected source name groups.
 
+On 2026-12-14, 13 additional reviews, including Zulip, combined 15 historical
+profiles into their current counterparts and brought the directory to **517
+profiles**. The identity records below link to the evidence for each review.
+
 All **2,135 annual participations** and **12,047 public projects** are retained.
 Each annual record keeps its original organization name, contributors, project
 descriptions, code-submission links, and Google archive URL. The checksummed
@@ -137,24 +141,13 @@ are recorded in [data/profile-redirects.json](../data/profile-redirects.json).
 
 ## Kept separate
 
-These cases were not merged in this review:
-
-| Candidates                                                 | Reason                                                                                                                          |
-| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| DBpedia / dbpediaspotlight                                 | A parent project and a distinct subproject; a shared website is insufficient.                                                   |
-| German Center for Open Source AI / sktime                  | An organization and a software project; sharing a domain does not prove a rename.                                               |
-| City of Boston / Mayor's Office of New Urban Mechanics     | A city and a department; programme continuity needs separate evidence.                                                          |
-| Canadian Centre for Computational Genomics / Montreal node | The narrower node label requires confirmation before consolidating the institution's histories.                                 |
-| MIT Media Lab / MIT App Inventor                           | A wider research institution and one project; the common programme website alone is insufficient.                               |
-| Scala / Scala Center                                       | Language community and a support institution; an explicit mentoring-programme identity review is still needed.                  |
-| Scilab / Scilab Enterprises                                | Software and a commercial entity; corporate/project succession has not been established here.                                   |
-| Radare / radare2                                           | Broader group versus a specific tool; the programme scope needs confirmation.                                                   |
-| Python HYDRA / Hydra Ecosystem                             | The old programme identity could not be independently verified from the available primary history.                              |
-| WorldBrain's two tagged names                              | The historical site now redirects to a product page; a primary bridge between the older programme labels remains pending.       |
-| Systers / AnitaB.org Open Source                           | The two Systers labels are joined, but the later broader AnitaB.org programme is not automatically equated with that community. |
-| GENIVI Development Platform / GENIVI Alliance              | Project and umbrella organization; not treated as a rename.                                                                     |
-| CERN SFT / CERN-HSF                                        | Distinct institutional units; not treated as name variants.                                                                     |
-| Intel Media and Audio / Intel Video and Audio              | A plausible programme rename, but no explicit primary bridge was verified in this review.                                       |
+| Candidates                                    | Reason                                                                                                                          |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| German Center for Open Source AI / sktime     | An organization and a software project; sharing a domain does not prove a rename.                                               |
+| Systers / AnitaB.org Open Source              | The two Systers labels are joined, but the later broader AnitaB.org programme is not automatically equated with that community. |
+| GENIVI Development Platform / GENIVI Alliance | Project and umbrella organization; not treated as a rename.                                                                     |
+| CERN SFT / CERN-HSF                           | Distinct institutional units; not treated as name variants.                                                                     |
+| Intel Media and Audio / Intel Video and Audio | A plausible programme rename, but no explicit primary bridge was verified in this review.                                       |
 
 The remaining profile count is still not a certified count of distinct legal
 organizations. Further consolidations require their own primary evidence.

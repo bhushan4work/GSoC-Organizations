@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { OrganizationSummary } from '../types';
+import { ComparisonToggle } from './ComparisonControls';
+import OrganizationTaxonomy from './OrganizationTaxonomy';
 
 const prefetchedProfiles = new Set<string>();
 
@@ -61,6 +63,7 @@ export default function OrganizationCard({
       }}
     >
       <div className="org-card-topline">
+        <ComparisonToggle organization={organization} compact />
         <div className={`org-logo is-${logoStatus}`} aria-hidden="true">
           {organization.logo && (
             <img
@@ -99,16 +102,6 @@ export default function OrganizationCard({
         </button>
       </div>
       <div className="org-card-body">
-        <div className="tag-row">
-          {(organization.categories?.length
-            ? organization.categories
-            : [organization.category]
-          ).map((category) => (
-            <span className="category-label" key={category}>
-              {category}
-            </span>
-          ))}
-        </div>
         <h2>
           <a href={profileUrl} target="_blank" rel="noreferrer">
             {organization.name}
@@ -123,13 +116,10 @@ export default function OrganizationCard({
             <span key={year}>{year}</span>
           ))}
         </div>
-        <div className="tag-row" aria-label="Technologies">
-          {organization.technologies.map((technology) => (
-            <span className="tag" key={technology}>
-              {technology}
-            </span>
-          ))}
-        </div>
+        <OrganizationTaxonomy
+          organization={organization}
+          cardProfileHref={profileUrl}
+        />
       </div>
       <dl className="card-metrics">
         <div>

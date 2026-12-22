@@ -1097,5 +1097,175 @@
     ],
     "reason": "The university explicitly identifies FrameNet Brasil as its research group at the Federal University of Juiz de Fora (UFJF). The archive labels use the full university name and its abbreviation for that same group.",
     "lastChecked": "2026-12-08"
+  },
+  {
+    "canonicalName": "Zulip",
+    "members": ["Zulip", "Zulip Open Source Project"],
+    "evidenceUrls": [
+      "https://zulip.com/history/",
+      "https://blog.zulip.com/2019/12/13/zulip-2-1-released/",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/4652389204754432/",
+      "https://summerofcode.withgoogle.com/archive/2016/organizations/6118671613165568/"
+    ],
+    "reason": "Zulip's history dates its GSoC mentoring to 2016, and its 2019 release announcement links to the archive record named Zulip Open Source Project. The 2016 and 2019 records share the same Zulip project ideas and repositories as adjacent years listed as Zulip.",
+    "lastChecked": "2026-12-14"
+  },
+  {
+    "canonicalName": "DBpedia",
+    "members": ["DBpedia", "dbpediaspotlight"],
+    "evidenceUrls": [
+      "https://www.dbpedia.org/blog/10-years-ago-dbpedia-decided-to-join-the-google-summer-of-code-program/",
+      "https://www.dbpedia.org/community/gsoc/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/dbpedia/",
+      "https://summerofcode.withgoogle.com/archive/2016/organizations/6313893177589760/"
+    ],
+    "reason": "DBpedia's retrospective links directly to the 2016 archive record labeled dbpediaspotlight and lists the same eight projects as that record. The older archive label covered the DBpedia GSoC program.",
+    "lastChecked": "2026-12-14"
+  },
+  {
+    "canonicalName": "City of Boston",
+    "members": [
+      "City of Boston",
+      "Mayor's Office of New Urban Mechanics",
+      "Mayor's Office of New Urban Mechanics (City of Boston)"
+    ],
+    "evidenceUrls": [
+      "https://monum.github.io/gsoc-2023/",
+      "https://cityofboston.github.io/summerofcode/",
+      "https://summerofcode.withgoogle.com/archive/2024/organizations/city-of-boston/",
+      "https://summerofcode.withgoogle.com/archive/2023/organizations/mayors-office-of-new-urban-mechanics/",
+      "https://summerofcode.withgoogle.com/archive/2021/organizations/5504645576785920/"
+    ],
+    "reason": "The 2023 mentoring materials use the qualified Mayor's Office name and identify continuity with the City of Boston's 2021 and 2022 mentors. The city's 2024 entry continues the 311 translation project from those materials.",
+    "lastChecked": "2026-12-14"
+  },
+  {
+    "canonicalName": "Canadian Centre for Computational Genomics",
+    "members": [
+      "Canadian Centre for Computational Genomics",
+      "Canadian Center for Computational Genomics",
+      "Canadian Centre for Computational Genomics (C3G) - Montreal node"
+    ],
+    "evidenceUrls": [
+      "https://computationalgenomics.ca/",
+      "https://computationalgenomics.ca/about-us/",
+      "https://summerofcode.withgoogle.com/archive/2020/organizations/5106421244362752/",
+      "https://summerofcode.withgoogle.com/archive/2019/organizations/5152322794029056/",
+      "https://summerofcode.withgoogle.com/archive/2016/organizations/5630110493310976/"
+    ],
+    "reason": "C3G identifies its Montréal team at McGill, and the 2020 archive explicitly describes the same Montréal node. The records share the C3G website and cover the team's SegAnnDB, GenPipes, and related mentoring work.",
+    "lastChecked": "2026-12-14"
+  },
+  {
+    "canonicalName": "openSUSE Project",
+    "members": ["openSUSE Project", "openSUSE"],
+    "evidenceUrls": [
+      "https://news.opensuse.org/2018/01/15/become-a-google-summer-of-code-mentor-for-opensuse/",
+      "https://news.opensuse.org/2021/03/11/opensuse-project-selected-for-gsoc-mentoring/",
+      "https://news.opensuse.org/2026/09/07/gsoc-wrap-up/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/opensuse-project/",
+      "https://summerofcode.withgoogle.com/archive/2018/organizations/5250379281334272/"
+    ],
+    "reason": "The 2018 openSUSE announcement uses the openSUSE Project name and points to the same mentoring repository used in the latest archive record. The project's later updates describe the same community's mentoring program.",
+    "lastChecked": "2026-12-14"
+  },
+  {
+    "canonicalName": "Open Roberta",
+    "members": ["Open Roberta", "Open Roberta Lab"],
+    "evidenceUrls": [
+      "https://www.open-roberta.org/making/",
+      "https://github.com/OpenRoberta/openroberta-lab",
+      "https://summerofcode.withgoogle.com/archive/2021/organizations/6381326080409600/",
+      "https://summerofcode.withgoogle.com/archive/2018/organizations/5792235979276288/"
+    ],
+    "reason": "Open Roberta's own mentoring page identifies the Lab as the platform developed through its GSoC program. The archive labels both refer to Fraunhofer IAIS's Open Roberta Lab and its NEPO programming environment.",
+    "lastChecked": "2026-12-14"
+  },
+  {
+    "canonicalName": "OpenMS Inc",
+    "members": ["OpenMS Inc", "OpenMS"],
+    "evidenceUrls": [
+      "https://openms.de/governance/",
+      "https://openms.de/news/gsoc2025/",
+      "https://www.openms.org/news/gsoc2026/",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/openms-inc/",
+      "https://summerofcode.withgoogle.com/archive/2025/organizations/openms/"
+    ],
+    "reason": "OpenMS governance identifies OpenMS Inc as the project's legal entity. The OpenMS team's 2025 and 2026 announcements cover the two archive entries for its mentoring program.",
+    "lastChecked": "2026-12-14"
+  },
+  {
+    "canonicalName": "Hydra Ecosystem",
+    "members": ["Hydra Ecosystem", "Python HYDRA"],
+    "evidenceUrls": [
+      "https://medium.com/w3c-hydra-development-community/documentation-for-hydra-graph-cd9b2bd84884",
+      "https://github.com/HTTP-APIs/hydrus",
+      "https://summerofcode.withgoogle.com/archive/2021/organizations/5753537857847296/",
+      "https://summerofcode.withgoogle.com/archive/2018/organizations/5331740188999680/"
+    ],
+    "reason": "The Hydra Ecosystem developers' publication hosts a 2018 contributor's report identifying Python Hydra as their GSoC organization. It describes work on the same Hydra tools continued in the later archive records.",
+    "lastChecked": "2026-12-14"
+  },
+  {
+    "canonicalName": "Radare",
+    "members": ["Radare", "radare2"],
+    "evidenceUrls": [
+      "https://www.radare.org/gsoc/2020/",
+      "https://github.com/radareorg/radare2",
+      "https://summerofcode.withgoogle.com/archive/2020/organizations/6102444192301056/",
+      "https://summerofcode.withgoogle.com/archive/2017/organizations/4795019735072768/"
+    ],
+    "reason": "The official 2020 Radare mentoring page identifies the program as radare2 and describes its prior GSoC participation. Both archive labels point to the same radare2 project.",
+    "lastChecked": "2026-12-14"
+  },
+  {
+    "canonicalName": "Scilab",
+    "members": ["Scilab", "Scilab Enterprises"],
+    "evidenceUrls": [
+      "https://www.scilab.org/about/company/history",
+      "https://scilab.gitlab.io/legacy_wiki/GSoC_project_proposal",
+      "https://summerofcode.withgoogle.com/archive/2018/organizations/4786317862895616/",
+      "https://summerofcode.withgoogle.com/archive/2016/organizations/5960176045654016/"
+    ],
+    "reason": "Scilab's history identifies Scilab Enterprises as the publisher and developer of the software during the earlier year. Both archive labels link to the same Scilab project ideas wiki and name the software developed by the program.",
+    "lastChecked": "2026-12-14"
+  },
+  {
+    "canonicalName": "MIT App Inventor",
+    "members": ["MIT App Inventor", "MIT Media Lab"],
+    "evidenceUrls": [
+      "https://webupdate.appinventor.mit.edu/explore/blogs/hal/2016/08",
+      "https://github.com/mit-cml/appinventor-sources",
+      "https://summerofcode.withgoogle.com/archive/2026/organizations/mit-app-inventor/",
+      "https://summerofcode.withgoogle.com/archive/2016/organizations/5954860486754304/"
+    ],
+    "reason": "The 2016 archive entry under MIT Media Lab uses the App Inventor project website and ideas list, and its projects develop App Inventor. MIT App Inventor's own blog confirms its 2016 GSoC participation.",
+    "lastChecked": "2026-12-14"
+  },
+  {
+    "canonicalName": "WorldBrain.io - Verifying the Internet",
+    "members": [
+      "WorldBrain.io - Verifying the Internet",
+      "WorldBrain - Verifying the Internet with Science"
+    ],
+    "evidenceUrls": [
+      "https://github.com/WorldBrain/Memex",
+      "https://summerofcode.withgoogle.com/archive/2018/organizations/4651790628814848/",
+      "https://summerofcode.withgoogle.com/archive/2017/organizations/6393325913374720/"
+    ],
+    "reason": "The archive records use the same WorldBrain website and describe development of its browser extension. The 2018 archive links its project ideas to WorldBrain's Memex source repository.",
+    "lastChecked": "2026-12-14"
+  },
+  {
+    "canonicalName": "Scala Center",
+    "members": ["Scala Center", "Scala"],
+    "evidenceUrls": [
+      "https://www.scala-lang.org/gsoc/2018/",
+      "https://www.scala-lang.org/2021/03/11/gsoc-2021-here-we-come.html",
+      "https://summerofcode.withgoogle.com/archive/2025/organizations/scala-center/",
+      "https://summerofcode.withgoogle.com/archive/2018/organizations/5122715136557056/"
+    ],
+    "reason": "The Scala Center's first GSoC announcement explicitly connects its 2021 program to Scala's previous GSoC participation. The 2018 Scala ideas page records the earlier mentoring history.",
+    "lastChecked": "2026-12-14"
   }
 ]

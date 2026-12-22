@@ -1,0 +1,34 @@
+---
+import ComparisonPage from '../components/ComparisonPage';
+import DirectoryHeader from '../components/DirectoryHeader.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  directoryAliases,
+  directoryDataUrl,
+} from '../lib/directory-data.server';
+---
+
+<BaseLayout
+  title="Compare GSoC Organizations Side by Side"
+  description="Compare Google Summer of Code organizations by participation year, technologies, archived projects, and source code repositories."
+  noindex
+>
+  <main class="detail-page comparison-page">
+    <DirectoryHeader />
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Organizations</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Compare organizations</span>
+    </nav>
+    <ComparisonPage
+      client:load
+      dataUrl={directoryDataUrl}
+      profileAliases={directoryAliases}
+    />
+    <noscript>
+      <p>
+        Enable JavaScript to compare organizations and open shared selections.
+      </p>
+    </noscript>
+  </main>
+</BaseLayout>

@@ -11,8 +11,110 @@ const organizations: OrganizationSummary[] = JSON.parse(
 const routes = JSON.parse(
   readFileSync('src/data/published-routes.json', 'utf8'),
 );
+const latestYear = Math.max(
+  ...organizations.map(({ latestYear }) => latestYear),
+);
+const legacyYears = Array.from({ length: 8 }, (_, index) => latestYear - index);
+const legacyUrl = `/?${legacyYears.map((year) => `year=${year}`).join('&')}`;
 
-test('exposes the current year before filters without JavaScript and sends only 48 records', async ({
+test('leaves a consistent gap between page content and the footer', async ({
+  page,
+}) => {
+  const layouts = [
+    ['/', '.explorer-layout'],
+    ['/organizations/page/2/', '.explorer-layout'],
+    ['/shortlist/', '.explorer-layout'],
+    ['/org/numfocus/', '.detail-layout'],
+    ['/year/2026/', '.hub-page > .hub-section:last-child'],
+    ['/project/', '.about-sections'],
+    ['/404.html', '.empty-page'],
+  ];
+
+  for (const [path, selector] of layouts) {
+    await test.step(path, async () => {
+      await page.goto(path);
+      const [content, footer] = await Promise.all([
+        page.locator(selector).boundingBox(),
+        page.locator('.site-footer').boundingBox(),
+      ]);
+      expect(footer!.y - (content!.y + content!.height)).toBeCloseTo(24);
+    });
+  }
+});
+
+test('links to project pages, support, and the creator’s profiles from the footer', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/');
+  const footer = page.getByRole('contentinfo');
+  const project = footer.getByRole('navigation', {
+    name: 'Project',
+    exact: true,
+  });
+  const help = footer.getByRole('navigation', { name: 'Help' });
+  const creator = footer.getByRole('navigation', { name: 'Created by' });
+  const repository = 'https://github.com/rohanmalhotracodes/GSoC-Organizations';
+
+  await expect(footer.getByRole('navigation', { name: 'Explore' })).toHaveCount(
+    0,
+  );
+  await expect(project.getByRole('link')).toHaveText([
+    'About',
+    'Getting started',
+    'Privacy policy',
+    'GitHub',
+  ]);
+  await expect(
+    project.getByRole('link', { name: 'GitHub', exact: true }),
+  ).toHaveAttribute('href', repository);
+  await expect(
+    help.getByRole('link', { name: 'Report an issue' }),
+  ).toHaveAttribute('href', `${repository}/issues`);
+  await expect(help.getByRole('link', { name: 'Contact us' })).toHaveAttribute(
+    'href',
+    '/contact/',
+  );
+  await expect(creator.getByText('Rohan Malhotra')).toBeVisible();
+  await expect(creator.getByRole('link')).toHaveCount(3);
+
+  const destinations = [
+    ['About', '/project/', 'About', 'About'],
+    [
+      'Getting started',
+      '/getting-started/',
+      'Getting started',
+      'Getting Started',
+    ],
+    ['Privacy policy', '/privacy/', 'Privacy policy', 'Privacy Policy'],
+  ];
+  for (const [label, path, heading, title] of destinations) {
+    await project.getByRole('link', { name: label, exact: true }).click();
+    await expect(page).toHaveURL(path);
+    await expect(page).toHaveTitle(`${title} | GSoC Organizations`);
+    await expect(
+      page.getByRole('heading', { name: heading, level: 1 }),
+    ).toBeVisible();
+  }
+  await help.getByRole('link', { name: 'Contact us' }).click();
+  await expect(page).toHaveURL('/contact/');
+  await expect(page).toHaveTitle('Contact Us | GSoC Organizations');
+  await expect(
+    page.getByRole('heading', { name: 'Contact us', level: 1 }),
+  ).toBeVisible();
+
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  for (const path of ['/project/', '/getting-started/']) {
+    expect(sitemap).toContain(
+      `<loc>https://gsocorganizations.xyz${path}</loc>`,
+    );
+  }
+  expect(sitemap).not.toContain(
+    '<loc>https://gsocorganizations.xyz/about/</loc>',
+  );
+});
+
+test('links to Google’s announcement without JavaScript and sends only 48 records', async ({
   browser,
   baseURL,
 }) => {
@@ -22,14 +124,16 @@ test('exposes the current year before filters without JavaScript and sends only 
   });
   try {
     const page = await context.newPage();
-    const response = await page.goto('/');
-    const html = await response!.text();
+    await page.goto('/');
     await expect(
-      page.getByRole('link', { name: 'GSoC 2026 organizations', exact: true }),
-    ).toHaveAttribute('href', '/year/2026/');
-    expect(html.indexOf('class="directory-discovery"')).toBeLessThan(
-      html.indexOf('class="desktop-filters"'),
+      page.getByRole('link', { name: 'Read Google’s announcement' }),
+    ).toHaveAttribute(
+      'href',
+      'https://opensource.googleblog.com/2026/12/collaborate-code-create-gsoc-2027-is-here.html',
     );
+    await expect(
+      page.getByRole('navigation', { name: 'Browse GSoC archives' }),
+    ).toHaveCount(0);
     await expect(page.locator('.org-card')).toHaveCount(48);
     // The initial document must not carry the complete directory in island props.
     const props = JSON.parse(
@@ -40,12 +144,40 @@ test('exposes the current year before filters without JavaScript and sends only 
     );
     expect(props.initialOrganizations[1]).toHaveLength(48);
     expect(props).not.toHaveProperty('organizations');
-    await page
-      .getByRole('link', { name: 'GSoC 2026 organizations', exact: true })
-      .click();
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('2026');
   } finally {
     await context.close();
+  }
+});
+
+test('shows legacy organizations that participated in all eight consecutive years', async ({
+  page,
+  isMobile,
+}) => {
+  const legacyOrganizations = sortOrganizations(
+    organizations.filter((organization) =>
+      legacyYears.every((year) => organization.years.includes(year)),
+    ),
+    'recent',
+  );
+  await page.goto(legacyUrl);
+  await expect(page.getByTestId('explorer')).toHaveAttribute(
+    'data-ready',
+    'true',
+  );
+  await expect(page.locator('.results-toolbar')).toContainText(
+    `${legacyOrganizations.length.toLocaleString()} organizations`,
+  );
+  await expect(page.locator('.org-card h2 a')).toHaveText(
+    legacyOrganizations.slice(0, 48).map(({ name }) => name),
+  );
+  if (isMobile) await page.getByRole('button', { name: 'Filters (8)' }).click();
+  const filters = page.locator(
+    isMobile ? '.filter-drawer' : '.desktop-filters',
+  );
+  for (const year of legacyYears) {
+    await expect(
+      filters.getByRole('checkbox', { name: `Participation year ${year}` }),
+    ).toBeChecked();
   }
 });
 
@@ -105,16 +237,27 @@ test('preserves saved profiles after a reviewed identity merge', async ({
   );
 });
 
-test('keeps verified contribution guides and historical names on consolidated profiles', async ({
+test('shows repositories and historical names on consolidated profiles', async ({
   page,
 }) => {
   await page.goto('/org/llvm-compiler-infrastructure/');
+  const repository = page.getByRole('link', {
+    name: 'Repository',
+    exact: true,
+  });
+  await expect(repository).toHaveAttribute(
+    'href',
+    'https://github.com/llvm/llvm-project',
+  );
+  await expect(repository.locator('svg')).toBeVisible();
   await expect(
-    page.getByRole('link', { name: 'Repository', exact: true }),
-  ).toHaveAttribute('href', 'https://github.com/llvm/llvm-project');
+    page
+      .getByRole('link', { name: 'Official website', exact: true })
+      .locator('svg'),
+  ).toBeVisible();
   await expect(
-    page.getByRole('link', { name: 'Read the contribution guide ↗' }),
-  ).toHaveAttribute('href', 'https://llvm.org/docs/Contributing.html');
+    page.getByRole('heading', { name: 'Start contributing' }),
+  ).toHaveCount(0);
   await page.goto('/org/52-north-spatial-information-research-gmbh/');
   await expect(page.getByRole('tab')).toHaveCount(11);
   await page.getByRole('tab', { name: '2020', exact: true }).click();
@@ -160,6 +303,7 @@ test('finds a reviewed organization by its earlier name and deduplicates its sav
     page.locator('.org-card h2 a').click(),
   ]);
   try {
+    await profile.waitForLoadState('domcontentloaded');
     await expect(
       profile.getByRole('tab', { name: '2020', exact: true }),
     ).toBeVisible();
@@ -203,7 +347,7 @@ test('taxonomy indexes link to canonical static pages and keep other labels filt
   );
   await expect(
     page
-      .locator('.hero-taxonomy')
+      .getByRole('group', { name: 'Technologies' })
       .getByRole('link', { name: 'Python', exact: true }),
   ).toHaveAttribute('href', '/technology/python/');
 

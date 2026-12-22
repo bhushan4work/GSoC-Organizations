@@ -1,0 +1,199 @@
+---
+import DirectoryHeader from '../components/DirectoryHeader.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { GITHUB_REPOSITORY_URL } from '../lib/github';
+
+const steps = [
+  {
+    heading: 'Find organizations',
+    description:
+      'Search by name, technology, or topic. Use the filters to narrow the list by participation year or category, then open a card to explore the organization.',
+    image: 'directory',
+    alt: 'Organization directory with the search bar, filters, and organization cards showing the Compare and bookmark icons.',
+    width: 1340,
+    height: 730,
+    link: { href: '/', label: 'Browse organizations' },
+  },
+  {
+    heading: 'Save and share a shortlist',
+    description:
+      'Select the bookmark icon on a card or profile, then open Saved organizations to see your list. Use Copy share link to send the full shortlist. Recipients can open it in their own browser and bookmark any organizations they want to keep.',
+    image: 'saved-organizations',
+    alt: 'Four bookmarked organizations in the saved view with the Copy share link button and a Share link copied confirmation.',
+    width: 1026,
+    height: 664,
+    link: { href: '/shortlist/', label: 'Open saved organizations' },
+  },
+  {
+    heading: 'Compare organizations side by side',
+    description:
+      'Select the Compare icon on two or more organizations, then choose Open comparison. Scan the columns for participation years, technologies, project counts, and links. Use Copy share link to send the same comparison in the same order.',
+    image: 'comparison',
+    alt: 'Side-by-side comparison of NumFOCUS, Python Software Foundation, and CERN-HSF, with project counts, website and repository links, and the Copy share link button.',
+    width: 1340,
+    height: 954,
+  },
+  {
+    heading: 'Find the repository and see projects by year',
+    description:
+      'Open a profile and use Official website or Repository to visit the project’s resources when a link is available. The Projects by year chart shows how many archived projects the organization has in each program year.',
+    image: 'organization-profile',
+    alt: 'NumFOCUS profile with Official website and Repository buttons, followed by a chart of archived projects from 2016 to 2026.',
+    width: 1340,
+    height: 544,
+    link: { href: '/org/numfocus/', label: 'Open the NumFOCUS profile' },
+  },
+  {
+    heading: 'Read past projects and browse submitted code',
+    description:
+      'In Historical projects, select a year to see project summaries and contributor names. Open GSoC project page for the official write-up, or Code submission to see the work the contributor shared when that link is available.',
+    image: 'project-history',
+    alt: 'NumFOCUS historical projects with 2025 selected and GSoC project page and Code submission links under each project.',
+    width: 1340,
+    height: 361,
+    link: {
+      href: '/org/numfocus/#history-heading',
+      label: 'See the project history',
+    },
+  },
+];
+---
+
+<BaseLayout
+  title="Getting Started | GSoC Organizations"
+  description="A visual guide to browsing, saving, sharing, and comparing Google Summer of Code organizations, and finding past projects and code submissions."
+>
+  <main class="prose-page">
+    <DirectoryHeader />
+    <div class="page-intro">
+      <h1>Getting started</h1>
+    </div>
+    <div class="walkthrough">
+      {
+        steps.map(
+          (
+            { heading, description, image, alt, width, height, link },
+            index,
+          ) => {
+            const src = `/guides/getting-started/${image}.webp`;
+            return (
+              <section
+                class="detail-card walkthrough-step"
+                aria-labelledby={image}
+              >
+                <div class="walkthrough-copy">
+                  <h2 id={image}>{heading}</h2>
+                  <p>{description}</p>
+                  {link && <a href={link.href}>{link.label}</a>}
+                </div>
+                <a
+                  class="walkthrough-image"
+                  href={src}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={`Open full-size screenshot for ${heading.toLowerCase()}`}
+                >
+                  <img
+                    src={src}
+                    alt={alt}
+                    width={width}
+                    height={height}
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                  />
+                </a>
+              </section>
+            );
+          },
+        )
+      }
+      <section
+        class="detail-card walkthrough-step"
+        aria-labelledby="contribute-to-website"
+      >
+        <div class="walkthrough-copy">
+          <h2 id="contribute-to-website">Contribute to this website</h2>
+          <p>
+            Want to improve GSoC Organizations? Visit our GitHub for the
+            contribution guide and open issues. You can help verify a repository
+            link, correct a directory entry, or improve the site itself.
+          </p>
+          <a href={GITHUB_REPOSITORY_URL}>GitHub</a>
+        </div>
+        <a
+          class="walkthrough-image"
+          href="/guides/getting-started/github-repository.webp"
+          target="_blank"
+          rel="noopener"
+          aria-label="Open full-size GitHub repository screenshot"
+        >
+          <img
+            src="/guides/getting-started/github-repository.webp"
+            alt="The GSoC Organizations repository on GitHub, with the Code and Issues tabs and the source file list."
+            width="1340"
+            height="648"
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+      </section>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .walkthrough {
+    display: grid;
+    gap: 20px;
+  }
+
+  .walkthrough-step {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(0, 2.3fr);
+    align-items: center;
+    gap: clamp(20px, 3vw, 40px);
+    padding: clamp(16px, 2vw, 28px);
+  }
+
+  .walkthrough-copy h2 {
+    margin: 0;
+    font-size: clamp(21px, 2vw, 28px);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  .walkthrough-copy p {
+    max-width: 75ch;
+    margin: 10px 0 0;
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .walkthrough-copy a {
+    display: inline-block;
+    margin-top: 12px;
+    font-weight: 700;
+    text-underline-offset: 0.16em;
+  }
+
+  .walkthrough-image {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: zoom-in;
+  }
+
+  .walkthrough-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 820px) {
+    .walkthrough-step {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

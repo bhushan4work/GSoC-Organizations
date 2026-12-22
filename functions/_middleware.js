@@ -26,7 +26,7 @@ const NOT_FOUND_HTML = `<!doctype html>
 <title>Page not found | GSoC Organizations</title>
 </head><body><main><h1>That page is not in the archive.</h1>
 <p>This address does not belong to the current directory.</p>
-<p><a href="/">Browse GSoC Organizations</a> or <a href="/about/">read about the data</a>.</p>
+<p><a href="/">Browse GSoC Organizations</a> or <a href="/project/#data-sourcing">read about the data</a>.</p>
 </main></body></html>`;
 
 // Do not consult ASSETS for withdrawn routes: it can return cached HTML from
@@ -49,12 +49,13 @@ nav a{color:#a84600;font-weight:650;line-height:1.5}
 <a class="brand" href="/"><img src="/brand/gsoc-organizations-logo.svg" alt=""><span>GSoC Organizations</span></a>
 <section aria-labelledby="withdrawal-heading"><h1 id="withdrawal-heading">Directory temporarily unavailable</h1>
 <p>The previous directory has been withdrawn while imported data and curation rules are removed. Independently sourced replacement data is being reviewed.</p>
-<nav aria-label="More information"><a href="/about/">Read the data withdrawal notice</a><a href="https://summerofcode.withgoogle.com/">Official Google Summer of Code</a></nav>
+<nav aria-label="More information"><a href="/project/#data-sourcing">Read about data sourcing</a><a href="https://summerofcode.withgoogle.com/">Official Google Summer of Code</a></nav>
 </section></main></body></html>`;
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   const profilePath = url.pathname.replace(/\/?$/, '/');
+  const formerAboutPath = /^\/about(?:\/index\.html)?\/?$/.test(url.pathname);
   const replacement = DIRECTORY_AVAILABLE
     ? PROFILE_REDIRECTS.get(profilePath)
     : undefined;
@@ -62,10 +63,19 @@ export async function onRequest(context) {
     ? TAXONOMY_REDIRECTS.get(profilePath)
     : undefined;
 
-  if (REDIRECT_HOSTS.has(url.hostname) || replacement || taxonomyDestination) {
+  if (
+    REDIRECT_HOSTS.has(url.hostname) ||
+    replacement ||
+    taxonomyDestination ||
+    formerAboutPath
+  ) {
     if (REDIRECT_HOSTS.has(url.hostname)) url.hostname = CANONICAL_HOST;
     if (url.hostname === CANONICAL_HOST) url.protocol = 'https:';
     if (replacement) url.pathname = replacement;
+    if (formerAboutPath) {
+      url.pathname = '/project/';
+      url.hash = 'data-sourcing';
+    }
     if (taxonomyDestination) {
       const destination = new URL(taxonomyDestination, url.origin);
       url.pathname = destination.pathname;

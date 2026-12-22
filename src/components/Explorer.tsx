@@ -16,23 +16,41 @@ import {
   directoryPageUrl,
   ORGANIZATIONS_PER_BATCH,
 } from '../lib/directory-pagination';
-import ContributionAnnouncement from './ContributionAnnouncement';
+import {
+  normalizeOrganizationSlugs,
+  pathWithOrganizationSlugs,
+  readOrganizationSlugs,
+} from '../lib/organization-slugs';
+import {
+  SHORTLIST_PATH,
+  useSavedOrganizations,
+} from '../lib/saved-organizations';
+import { ComparisonLink } from './ComparisonControls';
 import FilterSidebar from './FilterSidebar';
 import GitHubStarButton from './GitHubStarButton';
 import OrganizationCard from './OrganizationCard';
+import OrganizationEmptyState from './OrganizationEmptyState';
+import {
+  AllOrganizationsLink,
+  SavedOrganizationsLink,
+} from './OrganizationListLinks';
+import OrganizationViewIcon from './OrganizationViewIcon';
+import ProgramAnnouncement from './ProgramAnnouncement';
+import { ShareLinkButton, ShareLinkNotice, useShareLink } from './ShareLink';
 import SortControl from './SortControl';
 
-const BOOKMARKS_KEY = 'gsoc-explorer-bookmarks-v1';
+const noProfileAliases: Record<string, string> = {};
 
 export default function Explorer({
   initialOrganizations,
   options,
   totalCount,
   dataUrl,
-  profileAliases = {},
+  profileAliases = noProfileAliases,
   shortlistOnly = false,
   initialPage = 1,
   heading = 'GSoC Organizations',
+  showProgramAnnouncement = false,
 }: {
   initialOrganizations: OrganizationSummary[];
   options: DirectoryFilterOptions;
@@ -42,9 +60,11 @@ export default function Explorer({
   shortlistOnly?: boolean;
   initialPage?: number;
   heading?: string;
+  showProgramAnnouncement?: boolean;
 }) {
   const [state, setState] = useState<FilterState>(defaultFilters);
-  const [bookmarks, setBookmarks] = useState<string[]>([]);
+  const { bookmarks, toggleBookmark } = useSavedOrganizations(profileAliases);
+  const [sharedSlugs, setSharedSlugs] = useState<string[] | null>(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [initialized, setInitialized] = useState(false);
   const [organizations, setOrganizations] = useState<
@@ -62,32 +82,45 @@ export default function Explorer({
     filterCount > 0 ||
     state.sort !== 'recent' ||
     visibleLimit > ORGANIZATIONS_PER_BATCH;
-  const loading =
-    initialized && needsFullDirectory && !organizations && !loadError;
+  const loading = needsFullDirectory && !organizations && !loadError;
   const ready =
     initialized && (!needsFullDirectory || organizations !== null || loadError);
+  const isSharedShortlist = sharedSlugs !== null;
+  const directorySlugs = useMemo(
+    () =>
+      shortlistOnly && organizations
+        ? new Set(organizations.map(({ slug }) => slug))
+        : undefined,
+    [organizations, shortlistOnly],
+  );
+  const shortlistSlugs = useMemo(
+    () =>
+      shortlistOnly
+        ? normalizeOrganizationSlugs(
+            sharedSlugs ?? bookmarks,
+            directorySlugs,
+            profileAliases,
+          )
+        : [],
+    [shortlistOnly, sharedSlugs, bookmarks, directorySlugs, profileAliases],
+  );
+  const sharePath =
+    organizations && shortlistSlugs.length
+      ? pathWithOrganizationSlugs(SHORTLIST_PATH, shortlistSlugs)
+      : undefined;
+  const { copyShareLink, copyResult } = useShareLink(sharePath);
 
   useEffect(() => {
-    const syncStateFromUrl = () =>
-      setState(parseFilterState(window.location.search));
+    const syncStateFromUrl = () => {
+      const search = window.location.search;
+      setState(parseFilterState(search));
+      if (shortlistOnly) setSharedSlugs(readOrganizationSlugs(search));
+    };
     syncStateFromUrl();
-    try {
-      const stored = JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || '[]');
-      if (Array.isArray(stored))
-        setBookmarks([
-          ...new Set(
-            stored
-              .filter((value): value is string => typeof value === 'string')
-              .map((slug) => profileAliases[slug] ?? slug),
-          ),
-        ]);
-    } catch {
-      localStorage.removeItem(BOOKMARKS_KEY);
-    }
     window.addEventListener('popstate', syncStateFromUrl);
     setInitialized(true);
     return () => window.removeEventListener('popstate', syncStateFromUrl);
-  }, [profileAliases]);
+  }, [shortlistOnly]);
 
   useEffect(() => {
     if (!initialized || !needsFullDirectory || organizations) return;
@@ -107,28 +140,39 @@ export default function Explorer({
 
   useEffect(() => {
     if (!ready) return;
-    document.documentElement.classList.add('page-ready');
-    window.dispatchEvent(new CustomEvent('gsoc:explorer-ready'));
-  }, [ready]);
-
-  useEffect(() => {
-    if (!ready) return;
-    const nextUrl = `${window.location.pathname}${serializeFilterState(state)}`;
-    window.history.replaceState(null, '', nextUrl);
-  }, [state, ready]);
+    const { pathname, search } = window.location;
+    const filters = serializeFilterState(state);
+    const nextUrl = isSharedShortlist
+      ? pathWithOrganizationSlugs(pathname, shortlistSlugs) +
+        (filters ? `&${filters.slice(1)}` : '')
+      : pathname + filters;
+    if (nextUrl !== pathname + search) {
+      window.history.replaceState(window.history.state, '', nextUrl);
+    }
+  }, [state, ready, isSharedShortlist, shortlistSlugs]);
 
   useEffect(() => {
     setVisibleLimit(ORGANIZATIONS_PER_BATCH);
-  }, [state, shortlistOnly]);
+  }, [state, shortlistOnly, sharedSlugs]);
 
   const results = useMemo(() => {
     if (!organizations) return initialOrganizations;
     const filtered = filterOrganizations(organizations, state);
-    const available = shortlistOnly
-      ? filtered.filter((organization) => bookmarks.includes(organization.slug))
-      : filtered;
-    return sortOrganizations(available, state.sort, state.query);
-  }, [organizations, initialOrganizations, bookmarks, shortlistOnly, state]);
+    if (!shortlistOnly)
+      return sortOrganizations(filtered, state.sort, state.query);
+    const shortlist = new Set(shortlistSlugs);
+    return sortOrganizations(
+      filtered.filter(({ slug }) => shortlist.has(slug)),
+      state.sort,
+      state.query,
+    );
+  }, [
+    organizations,
+    initialOrganizations,
+    shortlistSlugs,
+    shortlistOnly,
+    state,
+  ]);
 
   useLayoutEffect(() => {
     if (loading || !sidebarFilterChangeRef.current) return;
@@ -169,16 +213,10 @@ export default function Explorer({
     setState(next);
   }
 
-  function toggleBookmark(slug: string) {
-    const next = bookmarks.includes(slug)
-      ? bookmarks.filter((value) => value !== slug)
-      : [...bookmarks, slug];
-    setBookmarks(next);
-    localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(next));
-  }
-
   const isDirectoryPage =
     !shortlistOnly && filterCount === 0 && state.sort === 'recent';
+  const moreRequested =
+    isDirectoryPage && !organizations && visibleLimit > ORGANIZATIONS_PER_BATCH;
   const pageStart = isDirectoryPage
     ? (initialPage - 1) * ORGANIZATIONS_PER_BATCH
     : 0;
@@ -187,12 +225,17 @@ export default function Explorer({
     : shortlistOnly
       ? 0
       : totalCount;
-  const visibleEnd = Math.min(pageStart + visibleLimit, resultCount);
+  const visibleEnd = Math.min(
+    pageStart + (organizations ? visibleLimit : initialOrganizations.length),
+    resultCount,
+  );
   const visibleOrganizations = organizations
     ? results.slice(pageStart, visibleEnd)
     : initialOrganizations;
   const hasMore = visibleEnd < resultCount;
   const nextPage = Math.floor(visibleEnd / ORGANIZATIONS_PER_BATCH) + 1;
+  const isEmptyShortlist = shortlistOnly && !shortlistSlugs.length;
+  const compactHeader = shortlistOnly || initialPage > 1;
 
   return (
     <div
@@ -201,7 +244,9 @@ export default function Explorer({
       data-ready={ready ? 'true' : 'false'}
     >
       <div className="directory-masthead">
-        <header className="directory-header">
+        <header
+          className={compactHeader ? 'secondary-header' : 'directory-header'}
+        >
           <div className="directory-brand">
             <a
               className="directory-brand-link"
@@ -249,10 +294,6 @@ export default function Explorer({
           <GitHubStarButton />
         </header>
       </div>
-      <nav className="directory-discovery" aria-label="Browse GSoC archives">
-        <a href="/year/2026/">GSoC 2026 organizations</a>
-        <a href="/years/">All program years</a>
-      </nav>
       <div className="explorer-layout">
         <aside className="desktop-filters" aria-label="Organization filters">
           <FilterSidebar
@@ -291,42 +332,31 @@ export default function Explorer({
         >
           <div className="results-toolbar">
             <div>
-              <strong>{resultCount.toLocaleString()}</strong>{' '}
-              {resultCount === 1
-                ? 'organization name record'
-                : 'organization name records'}
+              <strong>
+                {loading && !isDirectoryPage
+                  ? '—'
+                  : resultCount.toLocaleString()}
+              </strong>{' '}
+              {isSharedShortlist && 'shared '}
+              {resultCount === 1 ? 'organization' : 'organizations'}
             </div>
             <div className="toolbar-actions">
-              <a
-                className="button secondary-button saved-organizations-link"
-                href={shortlistOnly ? '/' : '/shortlist/'}
-                data-organization-view={shortlistOnly ? 'all' : 'saved'}
-              >
-                {shortlistOnly ? (
-                  <svg
-                    className="save-icon all-organizations-icon"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1" />
-                    <rect x="14" y="3.5" width="6.5" height="6.5" rx="1" />
-                    <rect x="3.5" y="14" width="6.5" height="6.5" rx="1" />
-                    <rect x="14" y="14" width="6.5" height="6.5" rx="1" />
-                  </svg>
-                ) : (
-                  <svg
-                    className="save-icon"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <path d="M7.25 3.5h9.5c.97 0 1.75.78 1.75 1.75v15.1L12 16.4l-6.5 3.95V5.25c0-.97.78-1.75 1.75-1.75Z" />
-                  </svg>
-                )}
-                {shortlistOnly ? 'All organizations' : 'Saved organizations'}
-                {!shortlistOnly && bookmarks.length > 0 && (
-                  <span className="saved-count">{bookmarks.length}</span>
-                )}
-              </a>
+              {sharePath && <ShareLinkButton onCopy={copyShareLink} />}
+              <ComparisonLink />
+              {shortlistOnly ? (
+                <AllOrganizationsLink />
+              ) : (
+                <SavedOrganizationsLink count={bookmarks.length} />
+              )}
+              {isSharedShortlist && (
+                <a className="button secondary-button" href={SHORTLIST_PATH}>
+                  <OrganizationViewIcon
+                    name="bookmark"
+                    className="view-action-icon"
+                  />
+                  My saved organizations
+                </a>
+              )}
               <button
                 className="button secondary-button filter-trigger"
                 type="button"
@@ -341,9 +371,10 @@ export default function Explorer({
             </div>
           </div>
 
-          <ContributionAnnouncement compact />
+          {showProgramAnnouncement && <ProgramAnnouncement />}
+          {shortlistOnly && <ShareLinkNotice result={copyResult} />}
 
-          {loadError && needsFullDirectory ? (
+          {loadError && needsFullDirectory && !moreRequested ? (
             <div className="empty-state" role="alert">
               <h2>Couldn't load organizations</h2>
               <p>Check your connection and try again.</p>
@@ -355,9 +386,11 @@ export default function Explorer({
                 Try again
               </button>
             </div>
-          ) : loading ? (
-            <p className="directory-loading" role="status">
-              Loading organizations…
+          ) : loading && !moreRequested ? (
+            <p className="directory-loading loading-indicator" role="status">
+              {shortlistOnly
+                ? 'Loading saved organizations…'
+                : 'Loading organizations…'}
             </p>
           ) : visibleOrganizations.length ? (
             <>
@@ -384,12 +417,20 @@ export default function Explorer({
                     </a>
                   )}
                   {hasMore &&
-                    (isDirectoryPage ? (
+                    (moreRequested ? (
+                      <button
+                        className={`button secondary-button${loading ? ' loading-indicator' : ''}`}
+                        type="button"
+                        disabled={loading}
+                        onClick={() => setRetry((value) => value + 1)}
+                      >
+                        {loading ? 'Loading more organizations…' : 'Try again'}
+                      </button>
+                    ) : isDirectoryPage ? (
                       <a
                         className="button secondary-button"
                         href={directoryPageUrl(nextPage)}
                         rel="next"
-                        data-load-more
                         onClick={(event) => {
                           if (
                             event.button !== 0 ||
@@ -425,24 +466,36 @@ export default function Explorer({
                     {visibleEnd.toLocaleString()} of{' '}
                     {resultCount.toLocaleString()}
                   </span>
+                  {moreRequested && loadError && (
+                    <span role="alert">Couldn't load more organizations.</span>
+                  )}
                 </div>
               )}
             </>
           ) : (
-            <div className="empty-state">
-              <div aria-hidden="true">⌕</div>
-              <h2>
-                {shortlistOnly && !bookmarks.length
-                  ? 'Your shortlist is empty'
-                  : 'No organizations match'}
-              </h2>
-              <p>
-                {shortlistOnly && !bookmarks.length
-                  ? 'Save organizations from the directory to compare them here.'
-                  : 'Try removing an exclusion or clearing the current filters.'}
-              </p>
-              {shortlistOnly && !bookmarks.length ? (
+            <OrganizationEmptyState
+              icon={isEmptyShortlist ? 'bookmark' : 'search'}
+              title={
+                !isEmptyShortlist
+                  ? 'No organizations match'
+                  : isSharedShortlist
+                    ? 'No shared organizations found'
+                    : 'Your shortlist is empty'
+              }
+              description={
+                !isEmptyShortlist
+                  ? 'Try removing an exclusion or clearing the current filters.'
+                  : isSharedShortlist
+                    ? 'The organizations in this link may have moved or been removed.'
+                    : 'Bookmark organizations to come back to them later.'
+              }
+            >
+              {isEmptyShortlist ? (
                 <a className="button primary-button" href="/">
+                  <OrganizationViewIcon
+                    name="browse"
+                    className="view-action-icon"
+                  />
                   Browse organizations
                 </a>
               ) : (
@@ -454,7 +507,7 @@ export default function Explorer({
                   Clear all filters
                 </button>
               )}
-            </div>
+            </OrganizationEmptyState>
           )}
         </main>
       </div>

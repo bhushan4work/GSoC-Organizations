@@ -33,7 +33,7 @@ describe('independent archive publication', () => {
     expect(existsSync('scripts/tag-normalization.mjs')).toBe(false);
     expect(existsSync('scripts/refresh-project-code-urls.mjs')).toBe(false);
   });
-  it.each(['/', '/org/numfocus/', '/year/2026/', '/about/'])(
+  it.each(['/', '/org/numfocus/', '/year/2026/', '/project/'])(
     'passes %s to current deployment assets',
     async (path) => {
       const original = new Response('current deployment', { status: 200 });

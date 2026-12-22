@@ -9,13 +9,15 @@ import {
 import { ORGANIZATIONS_PER_BATCH } from '../lib/directory-pagination';
 import type { Organization } from '../types';
 import { archiveModifiedDate } from '../lib/seo';
+
+const informationalPaths = ['/project/', '/getting-started/'];
 export const prerender = true;
 export const GET: APIRoute = ({ site }) => {
   const organizations = data as Organization[];
   const modifiedDate = archiveModifiedDate(publication.publishedAt);
   const paths = [
     '/',
-    '/about/',
+    ...informationalPaths,
     '/years/',
     '/technologies/',
     '/topics/',
@@ -37,10 +39,10 @@ export const GET: APIRoute = ({ site }) => {
   const escape = (value: string) =>
     value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const entries = [...new Set(paths)].map((path) => {
-    // Profile links have separate manual curation dates that the archive
-    // publication cannot describe. Do not invent lastmod values for them.
+    // Editorial pages and manually curated links can change independently of
+    // the archive publication.
     const lastmod =
-      path === '/about/' ||
+      informationalPaths.includes(path) ||
       path.startsWith('/org/') ||
       /^\/(?:technology|topic|category)\//.test(path)
         ? ''

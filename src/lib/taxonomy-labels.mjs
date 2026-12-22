@@ -16,6 +16,10 @@ const aliases = new Map([
   ['vue', 'Vue.js'],
   ['vuejs', 'Vue.js'],
   ['vue.js', 'Vue.js'],
+  ['c++', 'C++'],
+  ['cpp', 'C++'],
+  ['postgres', 'PostgreSQL'],
+  ['postgresql', 'PostgreSQL'],
 ]);
 
 export function canonicalTechnologyLabel(label) {

@@ -1,10 +1,16 @@
 ---
 import '../styles/global.css';
+import '../styles/comparison.css';
+import ComparisonControls from '../components/ComparisonControls';
+import { COMPARISON_PATH } from '../lib/comparison';
+import { GITHUB_REPOSITORY_URL } from '../lib/github';
+import { SITE_DESCRIPTION } from '../lib/site';
 import { DIRECTORY_AVAILABLE } from '../lib/site-status.js';
 
 interface Props {
   title?: string;
   description?: string;
+  showFooterDescription?: boolean;
   noindex?: boolean;
   pageType?: 'WebPage' | 'CollectionPage' | 'AboutPage';
   pageAboutId?: string;
@@ -14,6 +20,7 @@ interface Props {
 const {
   title = 'GSoC Organizations',
   description = 'A comprehensive directory of Google Summer of Code organizations across every archived program year. Explore organizations, projects, technologies, topics, and participation history.',
+  showFooterDescription = true,
   noindex = false,
   pageType = 'WebPage',
   pageAboutId,
@@ -25,9 +32,8 @@ const canonicalUrl = new URL(Astro.url.pathname, siteUrl);
 const socialImageUrl = new URL('/brand/gsoc-organizations-social.png', siteUrl);
 const socialImageAlt =
   'GSoC Organizations. Browse Google Summer of Code projects and technologies.';
+const creatorLinkedInUrl = 'https://www.linkedin.com/in/rohanmalhotracodes/';
 const isHomePage = canonicalUrl.pathname === '/';
-const isDirectoryPage =
-  isHomePage || /^\/organizations\/page\/\d+\/$/.test(canonicalUrl.pathname);
 const additionalStructuredData = Array.isArray(structuredData)
   ? structuredData
   : [structuredData];
@@ -137,50 +143,18 @@ const jsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script is:inline>
       document.documentElement.classList.add('js');
-      try {
-        const pending = JSON.parse(
-          sessionStorage.getItem('gsoc-organization-view-navigation') || 'null',
-        );
-        if (
-          pending &&
-          pending.path === location.pathname &&
-          ['all', 'saved'].includes(pending.view) &&
-          Date.now() - pending.startedAt >= 0 &&
-          Date.now() - pending.startedAt < 60000
-        ) {
-          document.documentElement.classList.add(
-            'page-navigating',
-            'organization-view-loading',
-          );
-          document.documentElement.dataset.organizationView = pending.view;
-        }
-      } catch {}
     </script>
   </head>
-  <body class:list={{ 'directory-page': isDirectoryPage }}>
+  <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <div class="site-loading" role="status" aria-live="polite">
-      <div class="site-loading-mark" aria-hidden="true">
-        <img
-          src="/brand/gsoc-organizations-logo.svg"
-          alt=""
-          width="64"
-          height="64"
-        />
-        <span class="site-loading-spinner"></span>
-      </div>
-      <span data-loading-message>Loading GSoC Organizations…</span>
-      <small data-loading-detail>Preparing the page</small>
-      <button
-        class="button secondary-button"
-        data-loading-retry
-        type="button"
-        hidden>Reload page</button
-      >
-    </div>
     <div id="main-content">
       <slot />
     </div>
+    {
+      DIRECTORY_AVAILABLE && canonicalUrl.pathname !== COMPARISON_PATH && (
+        <ComparisonControls client:load />
+      )
+    }
     <footer class="site-footer">
       <div class="footer-inner">
         <div class="footer-brand">
@@ -197,43 +171,34 @@ const jsonLd = {
             />
             <span>GSoC Organizations</span>
           </a>
-          <p>
-            {
-              DIRECTORY_AVAILABLE
-                ? 'Explore Google Summer of Code organizations and browse past projects. Follow repository links from organization profiles to find the source code.'
-                : 'The directory is temporarily unavailable while imported data and curation rules are removed.'
-            }
-          </p>
-        </div>
-        <div class="footer-link-grid">
           {
-            DIRECTORY_AVAILABLE && (
-              <nav
-                class="footer-column"
-                aria-labelledby="footer-explore-heading"
-              >
-                <h2 id="footer-explore-heading">Explore</h2>
-                <a href="/years/">Program years</a>
-                <a href="/technologies/">Technologies</a>
-                <a href="/topics/">Topics</a>
-                <a href="/categories/">Categories</a>
-              </nav>
+            showFooterDescription && (
+              <p>
+                {DIRECTORY_AVAILABLE
+                  ? SITE_DESCRIPTION
+                  : 'The directory is temporarily unavailable while imported data and curation rules are removed.'}
+              </p>
             )
           }
+        </div>
+        <div class="footer-link-grid">
           <nav class="footer-column" aria-labelledby="footer-project-heading">
             <h2 id="footer-project-heading">Project</h2>
-            <a href="/about/">About the data</a>
+            <a href="/project/">About</a>
+            <a href="/getting-started/">Getting started</a>
             <a href="/privacy/">Privacy policy</a>
-            <a
-              href="https://github.com/rohanmalhotracodes/GSoC-Organizations"
-              target="_blank"
-              rel="noreferrer">GitHub repository</a
+            <a href={GITHUB_REPOSITORY_URL} target="_blank" rel="noreferrer"
+              >GitHub</a
             >
+          </nav>
+          <nav class="footer-column" aria-labelledby="footer-help-heading">
+            <h2 id="footer-help-heading">Help</h2>
             <a
-              href="https://summerofcode.withgoogle.com/"
+              href={`${GITHUB_REPOSITORY_URL}/issues`}
               target="_blank"
-              rel="noreferrer">Official GSoC</a
+              rel="noreferrer">Report an issue</a
             >
+            <a href="/contact/">Contact us</a>
           </nav>
           <nav class="footer-column" aria-labelledby="footer-creator-heading">
             <h2 id="footer-creator-heading">Created by</h2>
@@ -241,7 +206,7 @@ const jsonLd = {
             <div class="footer-social-links" aria-label="Social profiles">
               <a
                 class="social-icon-link"
-                href="https://www.linkedin.com/in/rohanmalhotracodes/"
+                href={creatorLinkedInUrl}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn profile"
@@ -289,185 +254,6 @@ const jsonLd = {
         <span>© 2026 Rohan Malhotra.</span>
       </div>
     </footer>
-    <script is:inline>
-      (() => {
-        const root = document.documentElement;
-        const loadingMessage = document.querySelector('[data-loading-message]');
-        const loadingDetail = document.querySelector('[data-loading-detail]');
-        const loadingRetry = document.querySelector('[data-loading-retry]');
-        const mainContent = document.getElementById('main-content');
-        const navigationKey = 'gsoc-organization-view-navigation';
-        let readinessTimer;
-
-        loadingRetry?.addEventListener('click', () => location.reload());
-
-        const resetMessage = () => {
-          if (loadingMessage) {
-            loadingMessage.textContent = 'Loading GSoC Organizations…';
-          }
-          if (loadingDetail) loadingDetail.textContent = 'Preparing the page';
-        };
-
-        const markReady = () => {
-          window.clearTimeout(readinessTimer);
-          root.classList.remove('page-navigating', 'organization-view-loading');
-          delete root.dataset.organizationView;
-          root.classList.add('page-ready');
-          mainContent?.removeAttribute('aria-busy');
-          if (loadingRetry) loadingRetry.hidden = true;
-          try {
-            sessionStorage.removeItem(navigationKey);
-          } catch {}
-          resetMessage();
-        };
-
-        const showOrganizationViewLoading = (view) => {
-          root.classList.add('page-navigating', 'organization-view-loading');
-          root.dataset.organizationView = view;
-          mainContent?.setAttribute('aria-busy', 'true');
-          if (loadingMessage) {
-            loadingMessage.textContent =
-              view === 'saved'
-                ? 'Loading saved organizations…'
-                : 'Loading all organizations…';
-          }
-          if (loadingDetail) loadingDetail.textContent = 'Preparing your list';
-          window.clearTimeout(readinessTimer);
-          readinessTimer = window.setTimeout(() => {
-            if (loadingDetail) {
-              loadingDetail.textContent =
-                'Still loading. Check your connection or reload the page.';
-            }
-            if (loadingRetry) loadingRetry.hidden = false;
-          }, 8000);
-        };
-
-        const showNavigationLoading = (label) => {
-          if (loadingMessage) {
-            loadingMessage.textContent = label
-              ? `Opening ${label}…`
-              : 'Opening page…';
-          }
-          if (loadingDetail) {
-            loadingDetail.textContent =
-              'This may take a moment on a slow connection';
-          }
-          root.classList.add('page-navigating');
-        };
-
-        const scheduleNavigationLoading = (label) => {
-          showNavigationLoading(label);
-        };
-
-        const isExplorerPage = Boolean(
-          document.querySelector(
-            'astro-island[component-export="default"][component-url*="Explorer"]',
-          ),
-        );
-        if (root.dataset.organizationView) {
-          showOrganizationViewLoading(root.dataset.organizationView);
-        } else {
-          readinessTimer = window.setTimeout(markReady, 8000);
-        }
-
-        if (isExplorerPage) {
-          window.addEventListener('gsoc:explorer-ready', markReady, {
-            once: true,
-          });
-          if (
-            document.querySelector(
-              '[data-testid="explorer"][data-ready="true"]',
-            )
-          ) {
-            markReady();
-          }
-        } else if (document.readyState === 'complete') {
-          markReady();
-        } else {
-          window.addEventListener('load', markReady, { once: true });
-        }
-
-        document.addEventListener(
-          'click',
-          (event) => {
-            if (
-              event.defaultPrevented ||
-              event.button !== 0 ||
-              event.metaKey ||
-              event.ctrlKey ||
-              event.shiftKey ||
-              event.altKey ||
-              !(event.target instanceof Element)
-            ) {
-              return;
-            }
-
-            const link = event.target.closest('a[href]');
-            if (
-              !link ||
-              link.target === '_blank' ||
-              link.hasAttribute('download')
-            ) {
-              return;
-            }
-
-            if (
-              link.hasAttribute('data-load-more') &&
-              document.querySelector(
-                '[data-testid="explorer"][data-ready="true"]',
-              )
-            ) {
-              return;
-            }
-
-            const destination = new URL(link.href, window.location.href);
-            if (
-              destination.origin !== window.location.origin ||
-              destination.protocol !== window.location.protocol ||
-              (destination.pathname === window.location.pathname &&
-                destination.search === window.location.search) ||
-              destination.hash
-            ) {
-              return;
-            }
-
-            const label =
-              link.getAttribute('aria-label') || link.textContent?.trim();
-            const view = link.getAttribute('data-organization-view');
-            if (view === 'all' || view === 'saved') {
-              try {
-                sessionStorage.setItem(
-                  navigationKey,
-                  JSON.stringify({
-                    path: destination.pathname,
-                    view,
-                    startedAt: Date.now(),
-                  }),
-                );
-              } catch {}
-              showOrganizationViewLoading(view);
-              return;
-            }
-            scheduleNavigationLoading(label);
-          },
-          { capture: true },
-        );
-
-        document.addEventListener('submit', (event) => {
-          if (!(event.target instanceof HTMLFormElement)) return;
-          const destination = new URL(
-            event.target.action || window.location.href,
-            window.location.href,
-          );
-          if (destination.origin !== window.location.origin) return;
-          scheduleNavigationLoading('search results');
-        });
-
-        window.addEventListener('pageshow', (event) => {
-          if (event.persisted) markReady();
-        });
-      })();
-    </script>
     <script is:inline>
       (() => {
         const countElements = document.querySelectorAll(
