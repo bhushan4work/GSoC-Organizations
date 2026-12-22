@@ -1,0 +1,9 @@
+name = "gsoc-organizations-contact-email"
+main = "index.js"
+compatibility_date = "2026-11-06"
+workers_dev = false
+preview_urls = false
+
+[[send_email]]
+name = "EMAIL"
+allowed_sender_addresses = ["contact@mail.gsocorganizations.xyz"]

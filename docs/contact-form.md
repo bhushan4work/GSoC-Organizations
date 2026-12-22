@@ -1,20 +1,38 @@
 # Contact form setup
 
-The contact page sends name, reply email, and message to FormSubmit, which
-forwards the submission to the verified inbox.
+The contact page submits to the Cloudflare Pages Function at `/api/contact`.
+The function verifies Turnstile and forwards the validated message over a private
+service binding to the `gsoc-organizations-contact-email` Worker. The Worker uses
+Cloudflare's native Email Sending binding, with the submitter's address set as
+the reply-to address.
 
-1. Set `CONTACT_FORM_VERIFICATION_EMAIL` in the ignored `.env.local` file and
-   start the development server. Open `/contact/` and submit one test message.
-2. Click the activation link FormSubmit sends to the inbox. Copy the anonymous
-   endpoint ID from its email. See the
-   [FormSubmit activation guide](https://formsubmit.co/) and
-   [anonymous endpoint documentation](https://formsubmit.co/documentation).
-3. Add the ID (the part after `https://formsubmit.co/`) as the GitHub Actions
-   variable `CONTACT_FORM_ID` under **Settings → Secrets and variables → Actions →
-   Variables**. The production workflow reads this variable during the build.
-   After deploying, send a test message from the live contact page and check the
-   inbox.
+1. In Cloudflare Email Service, enable Email Sending on
+   `mail.gsocorganizations.xyz` and add and verify the receiving inbox under
+   [Destination addresses](https://developers.cloudflare.com/email-service/configuration/destination-addresses/).
+   Sending to verified addresses is free.
+2. Deploy the email Worker from the repository root with an authenticated
+   Wrangler session that has Workers Scripts edit access.
 
-For a local test with the activated form, set `CONTACT_FORM_ID` in `.env.local`.
-Local verification accepts an email address. Production builds only accept the
-anonymous ID, so the inbox address stays out of the published page.
+   ```sh
+   npx wrangler deploy --config workers/contact-email/wrangler.toml
+   npx wrangler secret put CONTACT_EMAIL_TO --config workers/contact-email/wrangler.toml
+   ```
+
+   Enter the verified destination address at the secret prompt. The Worker
+   configuration disables public and preview URLs and restricts the email
+   binding to `contact@mail.gsocorganizations.xyz`. Redeploy this Worker when its
+   source or configuration changes.
+
+3. Create a managed Turnstile widget for `gsocorganizations.xyz`. In the production
+   environment of the `gsoc-organizations` Pages project, add the widget secret
+   as `CONTACT_TURNSTILE_SECRET_KEY`. The Pages configuration declares a
+   `CONTACT_EMAIL` service binding to the email Worker.
+4. Add the widget's public site key to the GitHub Actions production environment
+   variable `CONTACT_TURNSTILE_SITE_KEY`. The production workflow passes it to
+   Astro as `PUBLIC_CONTACT_TURNSTILE_SITE_KEY`.
+5. Deploy the production workflow. Submit a test message on the live contact page
+   and confirm it arrives in the receiving inbox.
+
+The public key can be set in the ignored `.env.local` file as
+`PUBLIC_CONTACT_TURNSTILE_SITE_KEY` for local frontend development. The receiving
+address and Turnstile secret stay in Cloudflare's server-side secret storage.

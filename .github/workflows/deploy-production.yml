@@ -46,7 +46,7 @@ jobs:
 
       - name: Build the production site
         env:
-          CONTACT_FORM_ID: ${{ vars.CONTACT_FORM_ID }}
+          PUBLIC_CONTACT_TURNSTILE_SITE_KEY: ${{ vars.CONTACT_TURNSTILE_SITE_KEY }}
         run: npm run build
 
       - name: Record the deployed commit

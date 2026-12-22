@@ -9,7 +9,7 @@ export default defineConfig({
     // Playwright must own the server process, including in agent environments.
     env: {
       ASTRO_DEV_BACKGROUND: '0',
-      CONTACT_FORM_ID: 'playwright-contact-form',
+      PUBLIC_CONTACT_TURNSTILE_SITE_KEY: '1x00000000000000000000AA',
     },
     url: 'http://127.0.0.1:4331',
     reuseExistingServer: false,

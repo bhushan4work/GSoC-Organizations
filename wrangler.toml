@@ -4,3 +4,7 @@ compatibility_date = "2026-11-06"
 pages_build_output_dir = "./dist"
 
 [env.production]
+
+[[env.production.services]]
+binding = "CONTACT_EMAIL"
+service = "gsoc-organizations-contact-email"

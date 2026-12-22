@@ -3,17 +3,7 @@ import DirectoryHeader from '../components/DirectoryHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { GITHUB_REPOSITORY_URL } from '../lib/github';
 
-const formId = import.meta.env.CONTACT_FORM_ID?.trim();
-const verificationEmail = import.meta.env.DEV
-  ? import.meta.env.CONTACT_FORM_VERIFICATION_EMAIL?.trim()
-  : undefined;
-const recipient =
-  formId && /^[a-z0-9_-]+$/i.test(formId) ? formId : verificationEmail;
-const submitUrl = recipient
-  ? `https://formsubmit.co/${encodeURIComponent(recipient).replace('%40', '@')}`
-  : undefined;
-const contactUrl = new URL('/contact/', Astro.site ?? Astro.url).href;
-const confirmationUrl = new URL('#message-sent', contactUrl).href;
+const siteKey = import.meta.env.PUBLIC_CONTACT_TURNSTILE_SITE_KEY?.trim();
 ---
 
 <BaseLayout
@@ -34,19 +24,15 @@ const confirmationUrl = new URL('#message-sent', contactUrl).href;
       </header>
 
       {
-        submitUrl ? (
+        siteKey ? (
           <>
-            <p id="message-sent" class="contact-status">
-              Thanks, your message was submitted.
-            </p>
-            <form id="contact-form" action={submitUrl} method="post">
-              <input
-                type="hidden"
-                name="_subject"
-                value="GSoC Organizations contact form"
-              />
-              <input type="hidden" name="_url" value={contactUrl} />
-              <input type="hidden" name="_next" value={confirmationUrl} />
+            <script
+              is:inline
+              src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+              async
+              defer
+            />
+            <form id="contact-form" action="/api/contact" method="post">
               <label>
                 <span>
                   Name <small>(optional)</small>
@@ -78,6 +64,16 @@ const confirmationUrl = new URL('#message-sent', contactUrl).href;
                   required
                 />
               </label>
+              <div
+                class="cf-turnstile"
+                data-sitekey={siteKey}
+                data-action="contact"
+                data-appearance="interaction-only"
+                data-size="flexible"
+              />
+              <noscript>
+                Please enable JavaScript to send a message securely.
+              </noscript>
               <div>
                 <div class="contact-actions">
                   <button class="button primary-button" type="submit">
@@ -111,26 +107,50 @@ const confirmationUrl = new URL('#message-sent', contactUrl).href;
   const feedback = document.querySelector('#contact-feedback');
 
   if (form && button && feedback) {
-    let slowResponseTimer: number | undefined;
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (button.disabled) return;
 
-    form.addEventListener('submit', (event) => {
-      if (button.disabled) {
-        event.preventDefault();
+      const fields = Object.fromEntries(new FormData(form));
+      if (!fields['cf-turnstile-response']) {
+        feedback.textContent = 'Please complete verification and try again.';
         return;
       }
 
       button.disabled = true;
       feedback.textContent = 'Sending your message…';
-      slowResponseTimer = window.setTimeout(() => {
+      const slowResponseTimer = window.setTimeout(() => {
         feedback.textContent =
           'This is taking longer than usual. Please wait for confirmation before sending again.';
       }, 10_000);
-    });
 
-    window.addEventListener('pageshow', () => {
-      window.clearTimeout(slowResponseTimer);
-      button.disabled = false;
-      feedback.textContent = '';
+      try {
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(fields),
+          signal: AbortSignal.timeout(25_000),
+        });
+        const result = await response.json();
+        if (response.ok && result.success) {
+          form.reset();
+          feedback.textContent = 'Thanks, your message was submitted.';
+        } else {
+          feedback.textContent =
+            result.message ||
+            'We could not confirm your submission. Please try again later.';
+        }
+      } catch {
+        feedback.textContent =
+          'We could not confirm your submission. Please try again later.';
+      } finally {
+        window.clearTimeout(slowResponseTimer);
+        button.disabled = false;
+        const turnstile = (
+          window as Window & { turnstile?: { reset: (widget: string) => void } }
+        ).turnstile;
+        turnstile?.reset('.cf-turnstile');
+      }
     });
   }
 </script>
@@ -191,14 +211,6 @@ const confirmationUrl = new URL('#message-sent', contactUrl).href;
     border-radius: 8px;
     background: var(--page);
     font-size: 14px;
-  }
-
-  #message-sent {
-    margin-bottom: 16px;
-  }
-
-  #message-sent:not(:target) {
-    display: none;
   }
 
   .contact-feedback {
