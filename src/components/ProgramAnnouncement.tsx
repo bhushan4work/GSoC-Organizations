@@ -44,9 +44,7 @@ export default function ProgramAnnouncement() {
       </p>
       <div className="program-countdown">
         <a href={timelineUrl} target="_blank" rel="noreferrer">
-          {seconds > 0
-            ? 'Organizations announced in'
-            : '2027 organization announcement'}
+          {seconds > 0 ? 'Organization list in' : 'Organization list'}
         </a>
         {seconds > 0 ? (
           <strong

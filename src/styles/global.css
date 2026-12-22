@@ -278,6 +278,17 @@ img {
   white-space: nowrap;
 }
 
+.program-countdown a {
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.program-countdown a:hover,
+.program-countdown a:focus-visible {
+  text-decoration: underline;
+}
+
 .directory-brand {
   display: flex;
   min-width: 0;
