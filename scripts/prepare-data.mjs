@@ -5,7 +5,7 @@ import {
   hubSlug,
   taxonomyPagePath,
 } from '../src/lib/hubs.ts';
-import { canonicalTechnologyLabel } from '../src/lib/taxonomy-labels.mjs';
+import { canonicalTechnologyLabels } from '../src/lib/taxonomy-labels.mjs';
 
 const read = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 if (
@@ -75,14 +75,11 @@ const taxonomyRedirects = Object.fromEntries(
         'https://gsocorganizations.xyz',
       ).searchParams.getAll(kind);
       const destinations = new Set(
-        labels.map((label) =>
-          taxonomyPagePath(
-            kind,
-            hubSlug(
-              kind === 'category' ? label : canonicalTechnologyLabel(label),
-            ),
-          ),
-        ),
+        labels
+          .flatMap((label) =>
+            kind === 'category' ? [label] : canonicalTechnologyLabels(label),
+          )
+          .map((label) => taxonomyPagePath(kind, hubSlug(label))),
       );
       const [destination] = destinations;
       return [

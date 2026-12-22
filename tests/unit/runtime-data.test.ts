@@ -68,6 +68,58 @@ describe('runtime archive integration', () => {
     ]);
     expect(records[1].technologies).toEqual(['Python', 'C++', 'PostgreSQL']);
   });
+  it('expands explicit combined technologies and normalizes equivalent topic labels', () => {
+    const source = group('A', [
+      'c/c++',
+      'C++17',
+      'C#',
+      'C\\C++',
+      'c/c==',
+      'c/c+',
+      'python 3',
+      'html/css/js',
+      'HTML5',
+      'CSS3',
+      'javascipt',
+      'ReactJS',
+      'react-native',
+      'golan',
+      'r-project',
+      'ruby on rail',
+      'free/netbsd',
+    ]);
+    source.topics = [
+      'ai/ml',
+      'artificial intelligence',
+      'machine-learning',
+      'computer-vision',
+      'computer vision',
+    ];
+    const [record] = buildRuntime([source], {}, {});
+    expect(record.technologies).toEqual([
+      'C',
+      'C++',
+      'C#',
+      'Python',
+      'HTML',
+      'CSS',
+      'JavaScript',
+      'React',
+      'React Native',
+      'Go',
+      'R',
+      'Ruby on Rails',
+      'free/netbsd',
+    ]);
+    expect(record.topics).toEqual([
+      'AI',
+      'machine learning',
+      'computer vision',
+    ]);
+    expect(source.technologies).toContain('c/c++');
+    expect(source.topics).toContain('ai/ml');
+    expect(record.categories).toEqual(['Science', 'Education']);
+  });
   it('gives colliding names deterministic distinct URLs', () => {
     const groups = [group('A+B'), group('A B')];
     const slugs = runtimeSlugs(groups);

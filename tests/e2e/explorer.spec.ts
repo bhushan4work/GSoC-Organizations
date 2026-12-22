@@ -117,6 +117,36 @@ test('loads 48 cards and then 48 more without navigation', async ({ page }) => {
   ).toBeVisible();
 });
 
+test('restores a legacy C/C++ filter and searches for the normalized options', async ({
+  page,
+  isMobile,
+}) => {
+  const matchedCount = organizations.filter((organization) =>
+    organization.technologies.some((tag) => tag === 'C' || tag === 'C++'),
+  ).length;
+  await page.goto('/?technology=c%2Fc%2B%2B');
+  await ready(page);
+  await expect(page).toHaveURL('/?technology=C&technology=C%2B%2B');
+  const selected = new URL(page.url()).searchParams.getAll('technology');
+  expect(selected).toEqual(['C', 'C++']);
+  await expect(page.locator('.results-toolbar')).toContainText(
+    `${matchedCount.toLocaleString()} organizations`,
+  );
+  const panel = await filters(page, isMobile);
+  await panel
+    .getByRole('searchbox', { name: 'Search technologies' })
+    .fill('c/c++');
+  await expect(
+    panel.getByRole('checkbox', { name: 'C', exact: true }),
+  ).toBeChecked();
+  await expect(
+    panel.getByRole('checkbox', { name: 'C++', exact: true }),
+  ).toBeChecked();
+  await expect(
+    panel.getByRole('checkbox', { name: 'C#', exact: true }),
+  ).toHaveCount(0);
+});
+
 test('updates GitHub stars without changing server markup before hydration', async ({
   page,
 }) => {
