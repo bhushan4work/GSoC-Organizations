@@ -13,35 +13,6 @@ if (
   fs.readdirSync('data/raw').some((file) => file.endsWith('.json'))
 )
   throw new Error('Withdrawn snapshots cannot be used.');
-const manualRepositories = {
-  'Microkernel devroom': {
-    repositories: [
-      {
-        label: 'GNU Hurd (Savannah Git)',
-        url: 'https://git.savannah.gnu.org/git/hurd/hurd.git',
-        host: 'Self-hosted Git',
-        verified: true,
-        lastChecked: '2026-12-13',
-      },
-      {
-        label: 'MINIX 3 (Official Git)',
-        url: 'http://git.minix3.org',
-        host: 'Self-hosted Git',
-        verified: true,
-        lastChecked: '2026-12-13',
-      },
-      {
-        label: 'Redox OS (Official GitLab group)',
-        url: 'https://gitlab.redox-os.org/redox-os',
-        host: 'GitLab',
-        verified: true,
-        lastChecked: '2026-12-13',
-      },
-    ],
-    organizationProfile: 'http://gsoc.microkernel.info/',
-    source: 'manual',
-  },
-};
 const publication = read('data/official/publication.json');
 if (publication.schemaVersion !== 1 || publication.file !== 'archive.ndjson')
   throw new Error('Unsupported publication manifest.');
@@ -54,10 +25,7 @@ if (
 const groups = archive.toString().trim().split('\n').map(JSON.parse);
 if (groups.length !== publication.organizationNameGroups)
   throw new Error('Published organization count mismatch.');
-const curated = {
-  ...read('data/curated-repositories.json'),
-  ...manualRepositories,
-};
+const curated = read('data/curated-repositories.json');
 const organizations = buildRuntime(
   groups,
   curated,
