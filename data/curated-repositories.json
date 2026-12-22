@@ -7330,5 +7330,32 @@
     ],
     "organizationProfile": "https://git.ow2.org/explore/projects/active",
     "source": "manual"
+  },
+  "Microkernel devroom": {
+    "repositories": [
+      {
+        "label": "GNU Hurd (Savannah Git)",
+        "url": "https://https.git.savannah.gnu.org/git/hurd/hurd.git/",
+        "host": "Self-hosted Git",
+        "verified": true,
+        "lastChecked": "2026-12-22"
+      },
+      {
+        "label": "MINIX 3 (Official Git)",
+        "url": "http://git.minix3.org",
+        "host": "Self-hosted Git",
+        "verified": true,
+        "lastChecked": "2026-12-22"
+      },
+      {
+        "label": "Redox OS (Official GitLab group)",
+        "url": "https://gitlab.redox-os.org/redox-os",
+        "host": "GitLab",
+        "verified": true,
+        "lastChecked": "2026-12-22"
+      }
+    ],
+    "organizationProfile": "http://gsoc.microkernel.info/",
+    "source": "manual"
   }
 }
