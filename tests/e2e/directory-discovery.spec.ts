@@ -17,6 +17,31 @@ const latestYear = Math.max(
 const legacyYears = Array.from({ length: 8 }, (_, index) => latestYear - index);
 const legacyUrl = `/?${legacyYears.map((year) => `year=${year}`).join('&')}`;
 
+test('counts down to the scheduled 2027 organization announcement', async ({
+  page,
+}) => {
+  await page.clock.install({ time: new Date('2027-02-18T17:58:00Z') });
+  await page.goto('/');
+  await expect(page.locator('meta[name="viewport"]')).toHaveAttribute(
+    'content',
+    'width=device-width, initial-scale=1',
+  );
+  const countdown = page.getByRole('timer');
+  await expect(countdown).toBeVisible();
+  await page.clock.pauseAt(new Date('2027-02-18T17:59:58Z'));
+  await expect(countdown).toHaveText('0d 00h 00m 02s');
+  await page.clock.fastForward(1000);
+  await expect(countdown).toHaveText('0d 00h 00m 01s');
+  await page.clock.fastForward(1000);
+  await expect(countdown).toHaveCount(0);
+  await expect(page.locator('.program-countdown time')).toHaveAttribute(
+    'datetime',
+    '2027-02-18T18:00:00Z',
+  );
+  await page.goto('/org/numfocus/');
+  await expect(page.locator('.program-announcement')).toHaveCount(0);
+});
+
 test('leaves a consistent gap between page content and the footer', async ({
   page,
 }) => {
