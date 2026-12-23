@@ -30,6 +30,7 @@ import FilterSidebar from './FilterSidebar';
 import GitHubStarButton from './GitHubStarButton';
 import OrganizationCard from './OrganizationCard';
 import OrganizationEmptyState from './OrganizationEmptyState';
+import OrganizationPromptPicker from './OrganizationPromptPicker';
 import {
   AllOrganizationsLink,
   SavedOrganizationsLink,
@@ -342,6 +343,7 @@ export default function Explorer({
             </div>
             <div className="toolbar-actions">
               {sharePath && <ShareLinkButton onCopy={copyShareLink} />}
+              {!shortlistOnly && <OrganizationPromptPicker />}
               <ComparisonLink />
               {shortlistOnly ? (
                 <AllOrganizationsLink />
