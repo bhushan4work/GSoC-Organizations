@@ -1,0 +1,210 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "GSoC Organizations API",
+    "version": "1.0.0",
+    "description": "Read-only organization summaries from the independently collected Google Summer of Code public archive."
+  },
+  "servers": [
+    {
+      "url": "https://gsocorganizations.xyz"
+    }
+  ],
+  "externalDocs": {
+    "description": "API documentation and examples",
+    "url": "https://gsocorganizations.xyz/api/"
+  },
+  "security": [],
+  "paths": {
+    "/api/organizations.json": {
+      "get": {
+        "operationId": "listOrganizations",
+        "summary": "List organizations",
+        "description": "Returns the complete collection of organization summaries as a JSON array. Apply filters, sorting, and pagination in your client. Data is regenerated with each directory build.",
+        "responses": {
+          "200": {
+            "description": "Organization summaries",
+            "headers": {
+              "Access-Control-Allow-Origin": {
+                "description": "Cross-origin browser requests are permitted.",
+                "schema": { "type": "string", "const": "*" }
+              },
+              "Cache-Control": {
+                "description": "Revalidate cached responses before reuse.",
+                "schema": {
+                  "type": "string",
+                  "const": "public, max-age=0, must-revalidate"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Organization"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The directory is temporarily unavailable.",
+            "headers": {
+              "Retry-After": {
+                "description": "Suggested delay before retrying, in seconds.",
+                "schema": { "type": "string" }
+              }
+            },
+            "content": {
+              "text/html": {
+                "schema": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Organization": {
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "logo",
+          "description",
+          "category",
+          "technologies",
+          "topics",
+          "years",
+          "latestYear",
+          "totalProjects",
+          "participationCount",
+          "repository",
+          "website"
+        ],
+        "properties": {
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "description": "Current unique identifier. The public profile is at /org/{slug}/. Reviewed identity migrations can change the slug."
+          },
+          "name": {
+            "type": "string",
+            "description": "The organization’s current published name."
+          },
+          "historicalNames": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Source names retained by a reviewed identity consolidation, including the canonical name."
+          },
+          "logo": {
+            "type": "string",
+            "description": "Site-relative URL for the cached organization logo, or an empty string when unavailable."
+          },
+          "description": {
+            "type": "string",
+            "description": "Organization summary from the source archive."
+          },
+          "category": {
+            "type": "string",
+            "description": "Primary category, with Uncategorized as the fallback."
+          },
+          "categories": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "All recorded categories. Fall back to the primary category when this array is absent or empty."
+          },
+          "technologies": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Recorded technology labels, normalized for discovery."
+          },
+          "topics": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Recorded topic labels, normalized for discovery."
+          },
+          "years": {
+            "type": "array",
+            "items": { "type": "integer" },
+            "description": "Participation years, ordered from most recent to oldest."
+          },
+          "latestYear": {
+            "type": "integer",
+            "description": "Most recent recorded participation year."
+          },
+          "totalProjects": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Total archived project records across the organization’s recorded participation years."
+          },
+          "participationCount": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Number of recorded participation years."
+          },
+          "repository": {
+            "$ref": "#/components/schemas/RepositoryEntry",
+            "description": "Source-code destinations and their curation information."
+          },
+          "website": {
+            "type": "string",
+            "description": "Official organization website URL, or an empty string when unavailable."
+          }
+        }
+      },
+      "RepositoryEntry": {
+        "type": "object",
+        "required": ["repositories", "source"],
+        "properties": {
+          "repositories": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Repository" },
+            "description": "Repository or source-host destinations. The first entry is the primary destination. An empty array means no listed repository."
+          },
+          "organizationProfile": {
+            "type": "string",
+            "format": "uri",
+            "description": "Broader organization or group URL on a source-code host, when available."
+          },
+          "source": {
+            "type": "string",
+            "enum": ["manual", "derived", "search"],
+            "description": "Repository provenance classification. Manual indicates curated links, derived indicates links generated from source data, and search indicates the unresolved fallback."
+          }
+        }
+      },
+      "Repository": {
+        "type": "object",
+        "required": ["label", "url", "host", "verified"],
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "Human-readable destination label."
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Repository, organization, or source-collection URL."
+          },
+          "host": {
+            "type": "string",
+            "description": "Source-code host label, such as GitHub, GitLab, or Self-hosted Git."
+          },
+          "verified": {
+            "type": "boolean",
+            "description": "Whether the destination has been verified."
+          },
+          "lastChecked": {
+            "type": "string",
+            "format": "date",
+            "description": "Date of the most recent recorded verification (YYYY-MM-DD)."
+          }
+        }
+      }
+    }
+  }
+}

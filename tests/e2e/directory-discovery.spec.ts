@@ -38,6 +38,73 @@ test('publishes the current directory at a stable public JSON endpoint', async (
   );
 });
 
+test('documents the public JSON endpoint with current examples and a matching OpenAPI specification', async ({
+  page,
+  request,
+}) => {
+  const [specResponse, apiResponse, llmsResponse] = await Promise.all([
+    request.get('/api/openapi.json'),
+    request.get('/api/organizations.json'),
+    request.get('/llms.txt'),
+  ]);
+  expect(specResponse.ok()).toBe(true);
+  expect(specResponse.headers()['content-type']).toContain('application/json');
+  expect(await llmsResponse.text()).toContain(
+    'https://gsocorganizations.xyz/api/openapi.json',
+  );
+  expect(await llmsResponse.text()).toContain(
+    '[API documentation](https://gsocorganizations.xyz/api/)',
+  );
+  const spec = await specResponse.json();
+  const records = await apiResponse.json();
+  expect(spec.openapi).toBe('3.1.0');
+  expect(spec.security).toEqual([]);
+  expect(
+    spec.paths['/api/organizations.json'].get.responses['200'].content[
+      'application/json'
+    ].schema.items.$ref,
+  ).toBe('#/components/schemas/Organization');
+  await page.goto('/api/');
+  await expect(page).toHaveTitle('API Documentation | GSoC Organizations');
+  await expect(page.getByRole('link', { name: 'View JSON' })).toHaveAttribute(
+    'href',
+    '/api/organizations.json',
+  );
+  await expect(
+    page.getByRole('link', { name: 'OpenAPI specification' }),
+  ).toHaveAttribute('href', '/api/openapi.json');
+  const sample = JSON.parse(
+    await page
+      .getByRole('region', { name: 'Example JSON response' })
+      .innerText(),
+  );
+  expect(records).toContainEqual(sample[0]);
+  for (const [schemaName, tableName] of [
+    ['Organization', 'Organization fields'],
+    ['RepositoryEntry', 'Repository entry fields'],
+    ['Repository', 'Repository fields'],
+  ]) {
+    const table = page
+      .getByRole('region', { name: tableName, exact: true })
+      .getByRole('table');
+    const fields = Object.keys(spec.components.schemas[schemaName].properties);
+    await expect(table.getByRole('rowheader')).toHaveCount(fields.length);
+    for (const field of fields) {
+      await expect(
+        table.getByRole('rowheader', {
+          name: new RegExp(`^${field}( Optional)?$`),
+        }),
+      ).toHaveCount(1);
+    }
+  }
+  const overflow = await page.evaluate(
+    () =>
+      document.documentElement.scrollWidth -
+      document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});
+
 test('restores saved and compared organizations from former hashed slugs', async ({
   page,
 }) => {
@@ -121,6 +188,7 @@ test('leaves a consistent gap between page content and the footer', async ({
     ['/org/numfocus/', '.detail-layout'],
     ['/year/2026/', '.hub-page > .hub-section:last-child'],
     ['/project/', '.about-sections'],
+    ['/api/', '.api-sections'],
     ['/404.html', '.empty-page'],
   ];
 
@@ -156,6 +224,7 @@ test('links to project pages, support, and the creator’s profiles from the foo
   await expect(project.getByRole('link')).toHaveText([
     'About',
     'Getting started',
+    'API documentation',
     'Privacy policy',
     'GitHub',
   ]);
@@ -180,6 +249,7 @@ test('links to project pages, support, and the creator’s profiles from the foo
       'Getting started',
       'Getting Started',
     ],
+    ['API documentation', '/api/', 'API documentation', 'API Documentation'],
     ['Privacy policy', '/privacy/', 'Privacy policy', 'Privacy Policy'],
   ];
   for (const [label, path, heading, title] of destinations) {
@@ -198,7 +268,7 @@ test('links to project pages, support, and the creator’s profiles from the foo
   ).toBeVisible();
 
   const sitemap = await (await request.get('/sitemap.xml')).text();
-  for (const path of ['/project/', '/getting-started/']) {
+  for (const path of ['/project/', '/getting-started/', '/api/']) {
     expect(sitemap).toContain(
       `<loc>https://gsocorganizations.xyz${path}</loc>`,
     );

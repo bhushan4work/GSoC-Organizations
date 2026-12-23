@@ -1,0 +1,400 @@
+---
+import DirectoryHeader from '../../components/DirectoryHeader.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { directoryJson } from '../../lib/directory-data.server';
+import openapi from '../../../public/api/openapi.json';
+import type { ComparisonOrganization } from '../../types';
+
+const endpointPath = '/api/organizations.json';
+const endpoint = new URL(endpointPath, openapi.servers[0].url).href;
+const organizations = JSON.parse(directoryJson) as ComparisonOrganization[];
+const example =
+  organizations.find((org) => org.slug === 'joomla-cms') ?? organizations[0];
+const exampleJson = JSON.stringify(example ? [example] : [], null, 2);
+const schemaSections = [
+  {
+    title: 'Organization',
+    schema: openapi.components.schemas.Organization,
+  },
+  {
+    title: 'Repository entry',
+    schema: openapi.components.schemas.RepositoryEntry,
+  },
+  {
+    title: 'Repository',
+    schema: openapi.components.schemas.Repository,
+  },
+];
+
+type FieldSchema = {
+  type?: string;
+  $ref?: string;
+  items?: FieldSchema;
+};
+
+function fieldType(field: FieldSchema): string {
+  if (field.$ref) return field.$ref.split('/').at(-1)!;
+  if (field.items) return `${fieldType(field.items)}[]`;
+  return field.type ?? 'object';
+}
+
+const curlExample = `curl -fsS "${endpoint}" -o organizations.json`;
+const javascriptExample = `const response = await fetch(
+  "${endpoint}"
+);
+if (!response.ok) {
+  throw new Error(\`Request failed: \${response.status}\`);
+}
+const organizations = await response.json();
+const pythonOrganizations = organizations.filter(
+  org => org.technologies.includes("Python")
+);
+console.log(pythonOrganizations);`;
+const pythonExample = `import json
+from urllib.request import urlopen
+
+url = "${endpoint}"
+with urlopen(url, timeout=30) as response:
+    organizations = json.load(response)
+
+for org in organizations:
+    if "Python" in org["technologies"]:
+        print(org["name"], org["website"])`;
+---
+
+<BaseLayout
+  title="API Documentation | GSoC Organizations"
+  description="Access the public GSoC Organizations JSON API. Browse the response schema, integration examples, and OpenAPI specification."
+>
+  <main class="prose-page api-page">
+    <DirectoryHeader />
+    <div class="page-intro">
+      <h1>API documentation</h1>
+      <p>
+        Access organization data for your own applications, tools, and research.
+      </p>
+    </div>
+    <div class="api-sections">
+      <section
+        class="detail-card prose-card"
+        aria-labelledby="endpoint-heading"
+      >
+        <h2 id="endpoint-heading">List organizations</h2>
+        <p>{openapi.paths[endpointPath].get.description}</p>
+        <div class="api-endpoint">
+          <span class="api-method">GET</span>
+          <code>{endpoint}</code>
+        </div>
+        <dl class="api-facts">
+          <div><dt>Access</dt><dd>Public, unauthenticated</dd></div>
+          <div><dt>Response</dt><dd><code>application/json</code></dd></div>
+          <div>
+            <dt>Organizations</dt><dd>
+              {organizations.length.toLocaleString('en-US')}
+            </dd>
+          </div>
+        </dl>
+        <div class="api-actions">
+          <a class="button primary-button" href={endpointPath}>View JSON</a>
+          <a class="button secondary-button" href="/api/openapi.json"
+            >OpenAPI specification</a
+          >
+        </div>
+      </section>
+
+      <section
+        class="detail-card prose-card"
+        aria-labelledby="examples-heading"
+      >
+        <h2 id="examples-heading">Usage examples</h2>
+        <p>
+          Fetch the complete collection with a single request. Use the returned
+          fields to filter organizations in your application.
+        </p>
+        <div class="api-examples">
+          <div>
+            <h3>cURL</h3>
+            <pre><code>{curlExample}</code></pre>
+          </div>
+          <div>
+            <h3>JavaScript</h3>
+            <pre><code>{javascriptExample}</code></pre>
+          </div>
+          <div>
+            <h3>Python</h3>
+            <pre><code>{pythonExample}</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="detail-card prose-card"
+        aria-labelledby="response-heading"
+      >
+        <h2 id="response-heading">Example response</h2>
+        <p>
+          The response is an array of organization summaries. This example shows
+          one record from the current directory.
+        </p>
+        <pre
+          class="api-response-example"
+          tabindex="0"
+          role="region"
+          aria-label="Example JSON response"><code>{exampleJson}</code></pre>
+      </section>
+
+      <section class="detail-card prose-card" aria-labelledby="schema-heading">
+        <h2 id="schema-heading">Response fields</h2>
+        {
+          schemaSections.map(({ title, schema }) => (
+            <div class="api-schema">
+              <h3>{title}</h3>
+              <div
+                class="api-table-wrap"
+                role="region"
+                aria-label={`${title} fields`}
+                tabindex="0"
+              >
+                <table>
+                  <thead>
+                    <tr>
+                      <>
+                        <th scope="col">Field</th>
+                        <th scope="col">Type</th>
+                        <th scope="col">Description</th>
+                      </>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {Object.entries(schema.properties).map(
+                      ([name, property]) => (
+                        <tr>
+                          <th scope="row">
+                            <code>{name}</code>
+                            {!schema.required.includes(name) && (
+                              <span class="api-optional">Optional</span>
+                            )}
+                          </th>
+                          <td>
+                            <code>{fieldType(property)}</code>
+                          </td>
+                          <td>{property.description}</td>
+                        </tr>
+                      ),
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ))
+        }
+      </section>
+
+      <section
+        class="detail-card prose-card"
+        aria-labelledby="behavior-heading"
+      >
+        <h2 id="behavior-heading">Using the data</h2>
+        <ul>
+          <li>
+            Browser clients can fetch the API across origins using the
+            <code>Access-Control-Allow-Origin: *</code> response header.
+          </li>
+          <li>
+            Use <code>slug</code> to construct a profile URL at <code
+              >https://gsocorganizations.xyz/org/&#123;slug&#125;/</code
+            >. Resolve relative logo URLs against the site origin.
+          </li>
+          <li>
+            For the primary repository destination, use the first entry in <code
+              >repository.repositories</code
+            > or the optional <code>repository.organizationProfile</code> as a fallback.
+          </li>
+          <li>
+            Revalidate cached responses before reuse. The endpoint is rebuilt
+            whenever the directory is deployed.
+          </li>
+          <li>
+            A successful request returns HTTP 200 with JSON. Check the HTTP
+            status before parsing the response. During directory maintenance, a
+            request may return HTTP 503 with a Retry-After header.
+          </li>
+          <li>
+            Project counts reflect available public archive records. Visit the
+            organization profile for individual project descriptions and
+            available code submissions. Read more about the <a
+              href="/project/#data-sourcing">data sources and methodology</a
+            >.
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .api-page .page-intro p {
+    margin-top: 10px;
+    font-size: 1rem;
+  }
+
+  .api-sections {
+    display: grid;
+    gap: 18px;
+  }
+
+  .api-sections p,
+  .api-sections li {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .api-sections h3 {
+    margin: 18px 0 10px;
+    font-size: 1rem;
+  }
+
+  .api-endpoint {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--page);
+    overflow-wrap: anywhere;
+  }
+
+  .api-method {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--success);
+  }
+
+  .api-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 36px;
+    margin: 20px 0;
+  }
+
+  .api-facts dt,
+  .api-optional {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+  }
+
+  .api-facts dd {
+    margin: 3px 0 0;
+    font-weight: 600;
+  }
+
+  .api-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .api-examples {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 18px;
+  }
+
+  .api-examples > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  pre {
+    margin: 0;
+    padding: 16px;
+    line-height: 1.6;
+    font-size: 0.875rem;
+    background: var(--page);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--text);
+  }
+
+  .api-response-example {
+    max-height: 24rem;
+    overflow: auto;
+  }
+
+  .api-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .api-table-wrap:focus-visible,
+  .api-response-example:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  table {
+    width: 100%;
+    min-width: 540px;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.875rem;
+  }
+
+  th,
+  td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  thead {
+    background: var(--page);
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  tbody th,
+  td:nth-child(2) {
+    white-space: nowrap;
+  }
+
+  td:last-child {
+    width: 60%;
+    color: var(--text-secondary);
+  }
+
+  .api-optional {
+    display: block;
+    font-weight: 400;
+  }
+
+  .api-schema + .api-schema {
+    margin-top: 26px;
+  }
+
+  .api-sections ul {
+    margin-bottom: 0;
+  }
+
+  .api-sections li + li {
+    margin-top: 8px;
+  }
+
+  .api-sections li code {
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 760px) {
+    .api-examples {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

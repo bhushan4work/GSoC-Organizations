@@ -64,6 +64,16 @@ to see the work the contributor shared when that link is available.
 
 ![NumFOCUS historical projects with 2025 selected and links to project pages and code submissions](./public/guides/getting-started/project-history.webp)
 
+## Public API
+
+Fetch the complete directory of organization summaries with an unauthenticated
+GET request to [`/api/organizations.json`](https://gsocorganizations.xyz/api/organizations.json).
+The API includes participation years, project counts, technology and topic labels,
+official websites, and available repository links.
+
+[API documentation and examples](https://gsocorganizations.xyz/api/) ·
+[OpenAPI specification](./public/api/openapi.json)
+
 ## Contributing
 
 Want to improve GSoC Organizations? You can help verify a repository link, correct

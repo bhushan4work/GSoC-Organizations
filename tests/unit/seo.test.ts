@@ -189,6 +189,13 @@ describe('search metadata and sitemap', () => {
     expect(urls).not.toContain('https://gsocorganizations.xyz/privacy/');
     expect(urls).not.toContain('https://gsocorganizations.xyz/about/');
     expect(urls).toContain('https://gsocorganizations.xyz/project/');
+    expect(urls).toContain('https://gsocorganizations.xyz/api/');
+    expect(urls).not.toContain(
+      'https://gsocorganizations.xyz/api/organizations.json',
+    );
+    expect(urls).not.toContain(
+      'https://gsocorganizations.xyz/api/openapi.json',
+    );
     const year = entries.find(
       (entry) => entry[1] === 'https://gsocorganizations.xyz/year/2026/',
     );

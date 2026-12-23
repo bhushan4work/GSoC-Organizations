@@ -12,6 +12,8 @@ years, and project counts. The endpoint is regenerated with each directory
 build. Full archived project records are available on the organization profiles.
 
 - [Directory](https://gsocorganizations.xyz/)
+- [API documentation](https://gsocorganizations.xyz/api/)
+- [OpenAPI specification](https://gsocorganizations.xyz/api/openapi.json)
 - [Organization JSON API](https://gsocorganizations.xyz/api/organizations.json)
 - [Data sourcing](https://gsocorganizations.xyz/project/#data-sourcing)
 - [Program years](https://gsocorganizations.xyz/years/)
