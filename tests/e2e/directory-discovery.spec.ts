@@ -38,6 +38,54 @@ test('publishes the current directory at a stable public JSON endpoint', async (
   );
 });
 
+test('restores saved and compared organizations from former hashed slugs', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'gsoc-explorer-bookmarks-v1',
+      JSON.stringify(['joomla-7ec7137644', 'joomla-cms']),
+    );
+    localStorage.setItem(
+      'gsoc-organization-comparison-v1',
+      JSON.stringify([
+        { slug: 'joomla-7ec7137644', name: 'Joomla!' },
+        { slug: 'joomla-cms', name: 'Joomla!' },
+        { slug: 'numfocus', name: 'NumFOCUS' },
+      ]),
+    );
+  });
+  await page.goto('/shortlist/');
+  await expect(page.getByTestId('explorer')).toHaveAttribute(
+    'data-ready',
+    'true',
+  );
+  await expect(page.locator('.org-card')).toHaveCount(1);
+  await expect(page.locator('.org-card h2 a')).toHaveAttribute(
+    'href',
+    '/org/joomla-cms/',
+  );
+  const tray = page.getByRole('region', { name: 'Comparison selection' });
+  await expect(tray).toContainText('2 organizations selected');
+  await expect(
+    page
+      .getByRole('button', {
+        name: 'Remove Joomla! from comparison',
+        exact: true,
+      })
+      .first(),
+  ).toBeVisible();
+  await tray.getByRole('link', { name: 'Open comparison' }).click();
+  await expect(page).toHaveURL('/compare/?orgs=joomla-cms,numfocus');
+  const profile = page
+    .getByRole('table')
+    .getByRole('link', { name: 'Joomla!', exact: true });
+  await expect(profile).toHaveAttribute('href', '/org/joomla-cms/');
+  await page.goto('/compare/?orgs=joomla-7ec7137644,numfocus');
+  await expect(page).toHaveURL('/compare/?orgs=joomla-cms,numfocus');
+  await expect(profile).toHaveAttribute('href', '/org/joomla-cms/');
+});
+
 test('counts down to the scheduled 2027 organization announcement', async ({
   page,
 }) => {

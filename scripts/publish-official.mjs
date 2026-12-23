@@ -49,6 +49,11 @@ fs.writeFileSync(
   ) + '\n',
 );
 const slugs = runtimeSlugs(groups);
+const redirects = new Map(
+  JSON.parse(fs.readFileSync('data/profile-redirects.json', 'utf8')).map(
+    ({ from, to }) => [from, to],
+  ),
+);
 const byName = new Map(groups.map((group) => [group.name, group]));
 const rows = quality.years
   .map(
@@ -72,7 +77,9 @@ const reviews = quality.identityReview.possibleRenamesOrSharedWebsites
       `### ${index + 1}. ${review.website}\n\n${review.names
         .map((name) => {
           const g = byName.get(name);
-          return `- **${name}** (${g.years.join(', ')}): [Google record](${g.participations[0].provenance.pageUrl}) · [our profile](https://gsocorganizations.xyz/org/${slugs.get(g.identityKey)}/)`;
+          const path = `/org/${slugs.get(g.identityKey)}/`;
+          const profilePath = redirects.get(path) ?? path;
+          return `- **${name}** (${g.years.join(', ')}): [Google record](${g.participations[0].provenance.pageUrl}) · [our profile](https://gsocorganizations.xyz${profilePath})`;
         })
         .join('\n')}`,
   )

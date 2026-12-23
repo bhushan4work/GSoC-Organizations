@@ -155,7 +155,7 @@
     "retrievedAt": "2026-12-03T18:48:31.862Z",
     "path": "/organization-logos/apertium-0614500b2e9dfeeb.png"
   },
-  "apertus-association-7aa098b7b0": {
+  "apertus": {
     "source": "https://summerofcode.withgoogle.com/media/org/apertus-association/s6253gpj4vdsugib-360.png",
     "sha256": "de13812cc78631be6b82043d86f57040ae3975d01ef09828df3f24b597a236c9",
     "retrievedAt": "2026-12-03T18:48:31.822Z",
@@ -1589,7 +1589,7 @@
     "retrievedAt": "2026-12-03T18:49:11.368Z",
     "path": "/organization-logos/joomla-23d546df55-3b97c788b38a9183.png"
   },
-  "joomla-7ec7137644": {
+  "joomla-cms": {
     "source": "https://summerofcode.withgoogle.com/media/org/joomla/dwntn9vfd52jkr9z.png",
     "sha256": "d9c8d96e96d2ffd1a223eb182545ab66036a6efd1addc5e5f95138cadeec0401",
     "retrievedAt": "2026-12-03T18:49:11.263Z",
@@ -1979,17 +1979,17 @@
     "retrievedAt": "2026-12-03T18:49:22.842Z",
     "path": "/organization-logos/meshery-52f5037081fa9441.png"
   },
+  "metabrainz": {
+    "source": "https://summerofcode.withgoogle.com/media/org/metabrainz-foundation-inc/m7lax42edddowwnl-360.png",
+    "sha256": "2b4fa1ec46cd3f108f2f6db230741776062875564e02738e0aaf948c6897192c",
+    "retrievedAt": "2026-12-03T18:49:23.186Z",
+    "path": "/organization-logos/metabrainz-foundation-inc-89025f997f-2b4fa1ec46cd3f10.png"
+  },
   "metabrainz-foundation": {
     "source": "https://summerofcode.withgoogle.com/media/archive/4969202133762048.png",
     "sha256": "f624a1e5a5ee6d07b04066a45eb2db911536215f0e68ac49ce6150883d78dc43",
     "retrievedAt": "2026-12-03T18:49:23.074Z",
     "path": "/organization-logos/metabrainz-foundation-f624a1e5a5ee6d07.png"
-  },
-  "metabrainz-foundation-inc-89025f997f": {
-    "source": "https://summerofcode.withgoogle.com/media/org/metabrainz-foundation-inc/m7lax42edddowwnl-360.png",
-    "sha256": "2b4fa1ec46cd3f108f2f6db230741776062875564e02738e0aaf948c6897192c",
-    "retrievedAt": "2026-12-03T18:49:23.186Z",
-    "path": "/organization-logos/metabrainz-foundation-inc-89025f997f-2b4fa1ec46cd3f10.png"
   },
   "metabrainz-foundation-inc-ce647e4779": {
     "source": "https://summerofcode.withgoogle.com/media/archive/5387896221073408.png",
@@ -2369,6 +2369,12 @@
     "retrievedAt": "2026-12-03T18:49:34.227Z",
     "path": "/organization-logos/open-science-labs-7997129bff627194.png"
   },
+  "open-source-geospatial-foundation": {
+    "source": "https://summerofcode.withgoogle.com/media/org/osgeo-open-source-geospatial-foundation/yundulx00fbd1akm-360.png",
+    "sha256": "614c9cc5b0bf683dd54af4ff3583b673c81c81ff434c457680ebd58d1957fd7b",
+    "retrievedAt": "2026-12-03T18:49:38.917Z",
+    "path": "/organization-logos/osgeo-open-source-geospatial-foundation-cf32d44349-614c9cc5b0bf683d.png"
+  },
   "open-source-robotics-foundation": {
     "source": "https://summerofcode.withgoogle.com/media/archive/5551857973329920.png",
     "sha256": "99942740a904878f3ce579ab272390593e26d471009c4ec324af48dc0996a227",
@@ -2560,12 +2566,6 @@
     "sha256": "8d43e981060759940ff016b63c97791756db3e5a0c246ce9eb04c56a35bbca07",
     "retrievedAt": "2026-12-03T18:49:40.032Z",
     "path": "/organization-logos/osgeo-open-source-geospatial-foundation-a1bda06c15-8d43e98106075994.png"
-  },
-  "osgeo-open-source-geospatial-foundation-cf32d44349": {
-    "source": "https://summerofcode.withgoogle.com/media/org/osgeo-open-source-geospatial-foundation/yundulx00fbd1akm-360.png",
-    "sha256": "614c9cc5b0bf683dd54af4ff3583b673c81c81ff434c457680ebd58d1957fd7b",
-    "retrievedAt": "2026-12-03T18:49:38.917Z",
-    "path": "/organization-logos/osgeo-open-source-geospatial-foundation-cf32d44349-614c9cc5b0bf683d.png"
   },
   "osgeo-the-open-source-geospatial-foundation": {
     "source": "https://summerofcode.withgoogle.com/media/archive/6434461499523072.png",
@@ -3179,7 +3179,7 @@
     "retrievedAt": "2026-12-03T18:49:56.016Z",
     "path": "/organization-logos/stichting-su2-53fb23595f5250ec.png"
   },
-  "stony-brook-university-biomedical-informatics-5d4f3a45c1": {
+  "stony-brook-biomedical-informatics": {
     "source": "https://summerofcode.withgoogle.com/media/archive/6275038890164224.png",
     "sha256": "fd179edd1d502d01f022a5b82aab2d8ac58aed22f228f166e4b202be910bb72e",
     "retrievedAt": "2026-12-03T18:49:56.823Z",

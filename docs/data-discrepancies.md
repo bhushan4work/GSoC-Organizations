@@ -69,8 +69,8 @@ This is a source-level candidate list, not a list of profiles still awaiting con
 
 ### 7. apertus.org/
 
-- **Apertus Association** (2022, 2018, 2017): [Google record](https://summerofcode.withgoogle.com/archive/2022/organizations/apertus-association/) · [our profile](https://gsocorganizations.xyz/org/apertus-association-7aa098b7b0/)
-- **apertus° Association** (2021, 2020, 2019): [Google record](https://summerofcode.withgoogle.com/archive/2021/organizations/5659873647263744/) · [our profile](https://gsocorganizations.xyz/org/apertus-association-c79f45dcf1/)
+- **Apertus Association** (2022, 2018, 2017): [Google record](https://summerofcode.withgoogle.com/archive/2022/organizations/apertus-association/) · [our profile](https://gsocorganizations.xyz/org/apertus/)
+- **apertus° Association** (2021, 2020, 2019): [Google record](https://summerofcode.withgoogle.com/archive/2021/organizations/5659873647263744/) · [our profile](https://gsocorganizations.xyz/org/apertus/)
 
 ### 8. appleseedhq.net/
 
@@ -287,8 +287,8 @@ This is a source-level candidate list, not a list of profiles still awaiting con
 
 ### 49. joomla.org/
 
-- **Joomla** (2019, 2017): [Google record](https://summerofcode.withgoogle.com/archive/2019/organizations/6743345328553984/) · [our profile](https://gsocorganizations.xyz/org/joomla-23d546df55/)
-- **Joomla!** (2026, 2025, 2022, 2021, 2018, 2016): [Google record](https://summerofcode.withgoogle.com/archive/2026/organizations/joomla/) · [our profile](https://gsocorganizations.xyz/org/joomla-7ec7137644/)
+- **Joomla** (2019, 2017): [Google record](https://summerofcode.withgoogle.com/archive/2019/organizations/6743345328553984/) · [our profile](https://gsocorganizations.xyz/org/joomla-cms/)
+- **Joomla!** (2026, 2025, 2022, 2021, 2018, 2016): [Google record](https://summerofcode.withgoogle.com/archive/2026/organizations/joomla/) · [our profile](https://gsocorganizations.xyz/org/joomla-cms/)
 
 ### 50. jsk.t.u-tokyo.ac.jp/
 
@@ -344,9 +344,9 @@ This is a source-level candidate list, not a list of profiles still awaiting con
 
 ### 60. metabrainz.org/
 
-- **MetaBrainz Foundation** (2016): [Google record](https://summerofcode.withgoogle.com/archive/2016/organizations/4969202133762048/) · [our profile](https://gsocorganizations.xyz/org/metabrainz-foundation/)
-- **MetaBrainz Foundation Inc** (2026, 2025, 2024, 2023, 2022, 2021, 2019): [Google record](https://summerofcode.withgoogle.com/archive/2026/organizations/metabrainz-foundation-inc/) · [our profile](https://gsocorganizations.xyz/org/metabrainz-foundation-inc-89025f997f/)
-- **MetaBrainz Foundation Inc.** (2020, 2018, 2017): [Google record](https://summerofcode.withgoogle.com/archive/2020/organizations/5387896221073408/) · [our profile](https://gsocorganizations.xyz/org/metabrainz-foundation-inc-ce647e4779/)
+- **MetaBrainz Foundation** (2016): [Google record](https://summerofcode.withgoogle.com/archive/2016/organizations/4969202133762048/) · [our profile](https://gsocorganizations.xyz/org/metabrainz/)
+- **MetaBrainz Foundation Inc** (2026, 2025, 2024, 2023, 2022, 2021, 2019): [Google record](https://summerofcode.withgoogle.com/archive/2026/organizations/metabrainz-foundation-inc/) · [our profile](https://gsocorganizations.xyz/org/metabrainz/)
+- **MetaBrainz Foundation Inc.** (2020, 2018, 2017): [Google record](https://summerofcode.withgoogle.com/archive/2020/organizations/5387896221073408/) · [our profile](https://gsocorganizations.xyz/org/metabrainz/)
 
 ### 61. mifos.org/
 
@@ -395,10 +395,10 @@ This is a source-level candidate list, not a list of profiles still awaiting con
 
 ### 70. osgeo.org/
 
-- **OSGeo** (2020, 2019, 2018, 2017): [Google record](https://summerofcode.withgoogle.com/archive/2020/organizations/5355444958134272/) · [our profile](https://gsocorganizations.xyz/org/osgeo/)
-- **OSGeo (Open Source Geospatial Foundation)** (2026, 2025, 2024, 2023, 2022): [Google record](https://summerofcode.withgoogle.com/archive/2026/organizations/osgeo-open-source-geospatial-foundation/) · [our profile](https://gsocorganizations.xyz/org/osgeo-open-source-geospatial-foundation-cf32d44349/)
-- **OSGeo - Open Source Geospatial Foundation** (2021): [Google record](https://summerofcode.withgoogle.com/archive/2021/organizations/5115040503431168/) · [our profile](https://gsocorganizations.xyz/org/osgeo-open-source-geospatial-foundation-a1bda06c15/)
-- **OSGeo - The Open Source Geospatial Foundation** (2016): [Google record](https://summerofcode.withgoogle.com/archive/2016/organizations/6434461499523072/) · [our profile](https://gsocorganizations.xyz/org/osgeo-the-open-source-geospatial-foundation/)
+- **OSGeo** (2020, 2019, 2018, 2017): [Google record](https://summerofcode.withgoogle.com/archive/2020/organizations/5355444958134272/) · [our profile](https://gsocorganizations.xyz/org/open-source-geospatial-foundation/)
+- **OSGeo (Open Source Geospatial Foundation)** (2026, 2025, 2024, 2023, 2022): [Google record](https://summerofcode.withgoogle.com/archive/2026/organizations/osgeo-open-source-geospatial-foundation/) · [our profile](https://gsocorganizations.xyz/org/open-source-geospatial-foundation/)
+- **OSGeo - Open Source Geospatial Foundation** (2021): [Google record](https://summerofcode.withgoogle.com/archive/2021/organizations/5115040503431168/) · [our profile](https://gsocorganizations.xyz/org/open-source-geospatial-foundation/)
+- **OSGeo - The Open Source Geospatial Foundation** (2016): [Google record](https://summerofcode.withgoogle.com/archive/2016/organizations/6434461499523072/) · [our profile](https://gsocorganizations.xyz/org/open-source-geospatial-foundation/)
 
 ### 71. plone.org/
 
@@ -464,8 +464,8 @@ This is a source-level candidate list, not a list of profiles still awaiting con
 
 ### 83. bmi.stonybrookmedicine.edu/
 
-- **Stony Brook University Biomedical Informatics** (2018, 2016): [Google record](https://summerofcode.withgoogle.com/archive/2018/organizations/6275038890164224/) · [our profile](https://gsocorganizations.xyz/org/stony-brook-university-biomedical-informatics-5d4f3a45c1/)
-- **Stony Brook University, Biomedical Informatics** (2017): [Google record](https://summerofcode.withgoogle.com/archive/2017/organizations/6367868836904960/) · [our profile](https://gsocorganizations.xyz/org/stony-brook-university-biomedical-informatics-5fb397de44/)
+- **Stony Brook University Biomedical Informatics** (2018, 2016): [Google record](https://summerofcode.withgoogle.com/archive/2018/organizations/6275038890164224/) · [our profile](https://gsocorganizations.xyz/org/stony-brook-biomedical-informatics/)
+- **Stony Brook University, Biomedical Informatics** (2017): [Google record](https://summerofcode.withgoogle.com/archive/2017/organizations/6367868836904960/) · [our profile](https://gsocorganizations.xyz/org/stony-brook-biomedical-informatics/)
 
 ### 84. tardis-sn.github.io/tardis
 

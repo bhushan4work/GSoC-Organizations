@@ -99,7 +99,6 @@ export function buildRuntime(
   );
   const organizations = groups.map((group) => {
     const slug = slugs.get(group.identityKey);
-    const logo = logos[slug];
     const participations = group.participations.map((p) => ({
       year: p.year,
       projectCount: p.projects.length,
@@ -128,7 +127,6 @@ export function buildRuntime(
     return {
       slug,
       name: group.name,
-      logo: logo?.source === group.logo ? logo.path : '',
       sourceLogo: group.logo,
       sourceUrl: group.participations[0].provenance.pageUrl,
       description: group.description,
@@ -152,7 +150,13 @@ export function buildRuntime(
     };
   });
   return applyContributionGuides(
-    applyIdentityReviews(organizations, identityReviews),
+    applyIdentityReviews(organizations, identityReviews).map((organization) => {
+      const logo = logos[organization.slug];
+      return {
+        ...organization,
+        logo: logo?.source === organization.sourceLogo ? logo.path : '',
+      };
+    }),
     contributionGuides,
   );
 }

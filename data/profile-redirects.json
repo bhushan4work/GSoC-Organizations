@@ -1,7 +1,7 @@
 [
   {
     "from": "/org/apertus-association/",
-    "to": "/org/apertus-association-7aa098b7b0/",
+    "to": "/org/apertus/",
     "organizationName": "Apertus Association",
     "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2022/organizations/apertus-association/",
     "lastChecked": "2026-12-05"
@@ -15,14 +15,14 @@
   },
   {
     "from": "/org/joomla/",
-    "to": "/org/joomla-7ec7137644/",
+    "to": "/org/joomla-cms/",
     "organizationName": "Joomla!",
     "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2026/organizations/joomla/",
     "lastChecked": "2026-12-05"
   },
   {
     "from": "/org/metabrainz-foundation-inc/",
-    "to": "/org/metabrainz-foundation-inc-89025f997f/",
+    "to": "/org/metabrainz/",
     "organizationName": "MetaBrainz Foundation Inc",
     "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2026/organizations/metabrainz-foundation-inc/",
     "lastChecked": "2026-12-05"
@@ -36,14 +36,14 @@
   },
   {
     "from": "/org/osgeo-open-source-geospatial-foundation/",
-    "to": "/org/osgeo-open-source-geospatial-foundation-cf32d44349/",
+    "to": "/org/open-source-geospatial-foundation/",
     "organizationName": "OSGeo (Open Source Geospatial Foundation)",
     "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2026/organizations/osgeo-open-source-geospatial-foundation/",
     "lastChecked": "2026-12-05"
   },
   {
     "from": "/org/stony-brook-university-biomedical-informatics/",
-    "to": "/org/stony-brook-university-biomedical-informatics-5d4f3a45c1/",
+    "to": "/org/stony-brook-biomedical-informatics/",
     "organizationName": "Stony Brook University Biomedical Informatics",
     "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2018/organizations/6275038890164224/",
     "lastChecked": "2026-12-05"
@@ -127,7 +127,7 @@
   },
   {
     "from": "/org/apertus-association-c79f45dcf1/",
-    "to": "/org/apertus-association-7aa098b7b0/",
+    "to": "/org/apertus/",
     "organizationName": "Apertus Association",
     "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2021/organizations/5659873647263744/",
     "lastChecked": "2026-12-08"
@@ -456,7 +456,7 @@
   },
   {
     "from": "/org/joomla-23d546df55/",
-    "to": "/org/joomla-7ec7137644/",
+    "to": "/org/joomla-cms/",
     "organizationName": "Joomla!",
     "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2019/organizations/6743345328553984/",
     "lastChecked": "2026-12-08"
@@ -547,14 +547,14 @@
   },
   {
     "from": "/org/metabrainz-foundation/",
-    "to": "/org/metabrainz-foundation-inc-89025f997f/",
+    "to": "/org/metabrainz/",
     "organizationName": "MetaBrainz Foundation Inc",
     "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2016/organizations/4969202133762048/",
     "lastChecked": "2026-12-08"
   },
   {
     "from": "/org/metabrainz-foundation-inc-ce647e4779/",
-    "to": "/org/metabrainz-foundation-inc-89025f997f/",
+    "to": "/org/metabrainz/",
     "organizationName": "MetaBrainz Foundation Inc",
     "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2020/organizations/5387896221073408/",
     "lastChecked": "2026-12-08"
@@ -617,21 +617,21 @@
   },
   {
     "from": "/org/osgeo/",
-    "to": "/org/osgeo-open-source-geospatial-foundation-cf32d44349/",
+    "to": "/org/open-source-geospatial-foundation/",
     "organizationName": "OSGeo (Open Source Geospatial Foundation)",
     "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2020/organizations/5355444958134272/",
     "lastChecked": "2026-12-08"
   },
   {
     "from": "/org/osgeo-open-source-geospatial-foundation-a1bda06c15/",
-    "to": "/org/osgeo-open-source-geospatial-foundation-cf32d44349/",
+    "to": "/org/open-source-geospatial-foundation/",
     "organizationName": "OSGeo (Open Source Geospatial Foundation)",
     "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2021/organizations/5115040503431168/",
     "lastChecked": "2026-12-08"
   },
   {
     "from": "/org/osgeo-the-open-source-geospatial-foundation/",
-    "to": "/org/osgeo-open-source-geospatial-foundation-cf32d44349/",
+    "to": "/org/open-source-geospatial-foundation/",
     "organizationName": "OSGeo (Open Source Geospatial Foundation)",
     "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2016/organizations/6434461499523072/",
     "lastChecked": "2026-12-08"
@@ -729,7 +729,7 @@
   },
   {
     "from": "/org/stony-brook-university-biomedical-informatics-5fb397de44/",
-    "to": "/org/stony-brook-university-biomedical-informatics-5d4f3a45c1/",
+    "to": "/org/stony-brook-biomedical-informatics/",
     "organizationName": "Stony Brook University Biomedical Informatics",
     "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2017/organizations/6367868836904960/",
     "lastChecked": "2026-12-08"
@@ -950,5 +950,40 @@
     "organizationName": "Scala Center",
     "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2018/organizations/5122715136557056/",
     "lastChecked": "2026-12-14"
+  },
+  {
+    "from": "/org/osgeo-open-source-geospatial-foundation-cf32d44349/",
+    "to": "/org/open-source-geospatial-foundation/",
+    "organizationName": "OSGeo (Open Source Geospatial Foundation)",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2026/organizations/osgeo-open-source-geospatial-foundation/",
+    "lastChecked": "2026-12-05"
+  },
+  {
+    "from": "/org/metabrainz-foundation-inc-89025f997f/",
+    "to": "/org/metabrainz/",
+    "organizationName": "MetaBrainz Foundation Inc",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2026/organizations/metabrainz-foundation-inc/",
+    "lastChecked": "2026-12-05"
+  },
+  {
+    "from": "/org/joomla-7ec7137644/",
+    "to": "/org/joomla-cms/",
+    "organizationName": "Joomla!",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2026/organizations/joomla/",
+    "lastChecked": "2026-12-05"
+  },
+  {
+    "from": "/org/apertus-association-7aa098b7b0/",
+    "to": "/org/apertus/",
+    "organizationName": "Apertus Association",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2022/organizations/apertus-association/",
+    "lastChecked": "2026-12-05"
+  },
+  {
+    "from": "/org/stony-brook-university-biomedical-informatics-5d4f3a45c1/",
+    "to": "/org/stony-brook-biomedical-informatics/",
+    "organizationName": "Stony Brook University Biomedical Informatics",
+    "evidenceUrl": "https://summerofcode.withgoogle.com/archive/2018/organizations/6275038890164224/",
+    "lastChecked": "2026-12-05"
   }
 ]

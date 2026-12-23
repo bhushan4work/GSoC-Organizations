@@ -223,6 +223,42 @@ describe('runtime archive integration', () => {
     );
   });
 
+  it('uses a reviewed canonical slug and its cached logo for colliding names', () => {
+    const old = group('A+B');
+    old.participations[0].year = 2020;
+    const current = group('A B');
+    const review = {
+      canonicalName: current.name,
+      canonicalSlug: 'ab-project',
+      members: [old.name, current.name],
+      evidenceUrls: ['https://example.org/rename'],
+      reason: 'Official naming history',
+      lastChecked: '2026-12-23',
+    };
+    const logo = {
+      source: current.logo,
+      path: '/organization-logos/cached.png',
+    };
+    const [record] = buildRuntime(
+      [old, current],
+      {},
+      { 'ab-project': logo },
+      {},
+      [review],
+    );
+    expect(record.slug).toBe('ab-project');
+    expect(record.logo).toBe(logo.path);
+    expect(record.years).toEqual([2026, 2020]);
+    expect(() =>
+      buildRuntime([old, current], {}, {}, {}, [
+        { ...review, canonicalSlug: 'Invalid/slug' },
+      ]),
+    ).toThrow('Invalid identity review');
+    expect(() =>
+      buildRuntime([old, current, group('AB Project')], {}, {}, {}, [review]),
+    ).toThrow('Duplicate published organization slug');
+  });
+
   it('retains explicit historical labels when a reviewed profile is consolidated', () => {
     const old = group('Old name', ['C', 'C++']);
     old.participations[0].year = 2020;
