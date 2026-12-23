@@ -17,6 +17,27 @@ const latestYear = Math.max(
 const legacyYears = Array.from({ length: 8 }, (_, index) => latestYear - index);
 const legacyUrl = `/?${legacyYears.map((year) => `year=${year}`).join('&')}`;
 
+test('publishes the current directory at a stable public JSON endpoint', async ({
+  request,
+}) => {
+  const [api, versioned, llms] = await Promise.all([
+    request.get('/api/organizations.json', {
+      headers: { Origin: 'https://example.com' },
+    }),
+    request.get(routes.directoryDataUrl),
+    request.get('/llms.txt'),
+  ]);
+  expect(api.status()).toBe(200);
+  expect(api.headers()['content-type']).toContain('application/json');
+  expect(api.headers()['access-control-allow-origin']).toBe('*');
+  expect(api.headers()['cache-control']).toContain('must-revalidate');
+  expect(await api.text()).toBe(await versioned.text());
+  expect(await api.json()).toHaveLength(organizations.length);
+  expect(await llms.text()).toContain(
+    'https://gsocorganizations.xyz/api/organizations.json',
+  );
+});
+
 test('counts down to the scheduled 2027 organization announcement', async ({
   page,
 }) => {

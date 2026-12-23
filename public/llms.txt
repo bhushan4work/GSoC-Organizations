@@ -1,13 +1,18 @@
 # GSoC Organizations
 
 An independent directory built from Google Summer of Code public archive records.
-Coverage: 2016–2026. Organization names are grouped only by Unicode, whitespace,
-and case equality. Historical names remain separate pending identity review;
-the group total is not a verified count of unique communities. Project and
-participation counts reflect Google’s public lists, which may differ from its
-separate headline totals. Contributor names and project links are preserved.
+Coverage: 2016–2026. Organization profiles consolidate reviewed historical name
+variants; uncertain identities remain separate. Technology and topic labels are
+normalized for discovery. Project and participation counts reflect Google’s
+public lists, which may differ from its separate headline totals.
+
+The public JSON API provides organization summaries, including names, websites,
+available repository links, categories, technologies, topics, participation
+years, and project counts. The endpoint is regenerated with each directory
+build. Full archived project records are available on the organization profiles.
 
 - [Directory](https://gsocorganizations.xyz/)
+- [Organization JSON API](https://gsocorganizations.xyz/api/organizations.json)
 - [Data sourcing](https://gsocorganizations.xyz/project/#data-sourcing)
 - [Program years](https://gsocorganizations.xyz/years/)
 - [Technologies](https://gsocorganizations.xyz/technologies/)
