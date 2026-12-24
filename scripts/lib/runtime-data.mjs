@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { identityName, sourceUrl } from './official-records.mjs';
 import { applyIdentityReviews } from './identity-reviews.mjs';
 import { applyContributionGuides } from './contribution-guides.mjs';
-import { canonicalTechnologyLabel } from '../../src/lib/taxonomy-labels.mjs';
+import { canonicalTechnologyLabels } from '../../src/lib/taxonomy-labels.mjs';
 
 export const hash = (value) => createHash('sha256').update(value).digest('hex');
 const baseSlug = (name) =>
@@ -32,17 +32,18 @@ export function runtimeSlugs(groups) {
   );
 }
 
-function displayFacetLabel(field, label) {
+function displayFacetLabels(field, label) {
   return field === 'technologies' || field === 'topics'
-    ? canonicalTechnologyLabel(label)
-    : label;
+    ? canonicalTechnologyLabels(label)
+    : [label];
 }
 
 function facetLabels(groups, field) {
   const labels = new Map();
   for (const group of groups)
-    for (const rawLabel of group[field]) {
-      const label = displayFacetLabel(field, rawLabel);
+    for (const label of group[field].flatMap((rawLabel) =>
+      displayFacetLabels(field, rawLabel),
+    )) {
       const key = identityName(label);
       const variants = labels.get(key) ?? new Map();
       variants.set(label, (variants.get(label) ?? 0) + 1);
@@ -98,7 +99,6 @@ export function buildRuntime(
   );
   const organizations = groups.map((group) => {
     const slug = slugs.get(group.identityKey);
-    const logo = logos[slug];
     const participations = group.participations.map((p) => ({
       year: p.year,
       projectCount: p.projects.length,
@@ -118,16 +118,15 @@ export function buildRuntime(
     }));
     const tags = (field) => [
       ...new Set(
-        group[field].map((label) =>
-          facets[field].get(identityName(displayFacetLabel(field, label))),
-        ),
+        group[field]
+          .flatMap((label) => displayFacetLabels(field, label))
+          .map((label) => facets[field].get(identityName(label))),
       ),
     ];
     const categories = tags('categories');
     return {
       slug,
       name: group.name,
-      logo: logo?.source === group.logo ? logo.path : '',
       sourceLogo: group.logo,
       sourceUrl: group.participations[0].provenance.pageUrl,
       description: group.description,
@@ -151,7 +150,13 @@ export function buildRuntime(
     };
   });
   return applyContributionGuides(
-    applyIdentityReviews(organizations, identityReviews),
+    applyIdentityReviews(organizations, identityReviews).map((organization) => {
+      const logo = logos[organization.slug];
+      return {
+        ...organization,
+        logo: logo?.source === organization.sourceLogo ? logo.path : '',
+      };
+    }),
     contributionGuides,
   );
 }

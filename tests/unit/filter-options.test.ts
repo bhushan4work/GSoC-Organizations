@@ -41,4 +41,28 @@ describe('filter option search', () => {
       ),
     ).toEqual(['programming languages']);
   });
+
+  it('finds canonical technology options using legacy spellings and combined tags', () => {
+    const technologies = [
+      { value: 'C', count: 80 },
+      { value: 'C++', count: 100 },
+      { value: 'C#', count: 20 },
+      { value: 'Python', count: 200 },
+    ];
+    expect(
+      filterAndSortOptions(technologies, 'C/C++', 'frequency', true).map(
+        ({ value }) => value,
+      ),
+    ).toEqual(['C++', 'C']);
+    expect(
+      filterAndSortOptions(technologies, 'cpp', 'frequency', true).map(
+        ({ value }) => value,
+      ),
+    ).toEqual(['C++']);
+    expect(
+      filterAndSortOptions(technologies, 'python 3', 'frequency', true).map(
+        ({ value }) => value,
+      ),
+    ).toEqual(['Python']);
+  });
 });

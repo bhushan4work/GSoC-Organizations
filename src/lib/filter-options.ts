@@ -1,3 +1,5 @@
+import { canonicalTechnologyLabels } from './taxonomy-labels.mjs';
+
 export type FilterOption = { value: string; count: number };
 export type FilterOptionSort = 'frequency' | 'name';
 
@@ -16,20 +18,22 @@ export function filterAndSortOptions(
   options: FilterOption[],
   query: string,
   sortBy: FilterOptionSort,
+  useTechnologyAliases = false,
 ): FilterOption[] {
   const normalizedQuery = normalize(query);
+  const aliasMatches = new Set(
+    useTechnologyAliases ? canonicalTechnologyLabels(query).map(normalize) : [],
+  );
+  const rank = (option: FilterOption) => {
+    const value = normalize(option.value);
+    return aliasMatches.has(value) ? 0 : relevance(value, normalizedQuery);
+  };
 
   return [...options]
-    .filter(
-      (option) =>
-        !normalizedQuery ||
-        Number.isFinite(relevance(normalize(option.value), normalizedQuery)),
-    )
+    .filter((option) => !normalizedQuery || Number.isFinite(rank(option)))
     .sort((a, b) => {
       if (normalizedQuery) {
-        const rankDifference =
-          relevance(normalize(a.value), normalizedQuery) -
-          relevance(normalize(b.value), normalizedQuery);
+        const rankDifference = rank(a) - rank(b);
         if (rankDifference) return rankDifference;
       }
 

@@ -1,3 +1,11 @@
 /data/*
   Cache-Control: public, max-age=31536000, immutable
   X-Robots-Tag: noindex
+/api/organizations.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Robots-Tag: noindex
+/api/openapi.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Robots-Tag: noindex

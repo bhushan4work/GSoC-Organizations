@@ -28,6 +28,8 @@ A comprehensive directory of all Google Summer of Code (GSoC) organizations, hel
 
 Search by name, technology, or topic. Use the filters to narrow the list by
 participation year or category, then open a card to explore the organization.
+Use **Find with AI** to copy a beginner or intermediate prompt into your preferred
+AI assistant for a personalized shortlist and a direct comparison link.
 
 ![Organization directory with the search bar, filters, and organization cards showing the Compare and bookmark icons](./public/guides/getting-started/directory.webp)
 
@@ -63,6 +65,16 @@ names. Open **GSoC project page** for the official write-up, or **Code submissio
 to see the work the contributor shared when that link is available.
 
 ![NumFOCUS historical projects with 2025 selected and links to project pages and code submissions](./public/guides/getting-started/project-history.webp)
+
+## Public API
+
+Fetch the complete directory of organization summaries with an unauthenticated
+GET request to [`/api/organizations.json`](https://gsocorganizations.xyz/api/organizations.json).
+The API includes participation years, project counts, technology and topic labels,
+official websites, and available repository links.
+
+[API documentation and examples](https://gsocorganizations.xyz/api/) ·
+[OpenAPI specification](./public/api/openapi.json)
 
 ## Contributing
 

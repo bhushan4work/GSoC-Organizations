@@ -41,6 +41,24 @@ describe('published URL continuity', () => {
     }
   });
 
+  it.each([
+    [
+      'osgeo-open-source-geospatial-foundation-cf32d44349',
+      'open-source-geospatial-foundation',
+    ],
+    ['metabrainz-foundation-inc-89025f997f', 'metabrainz'],
+    ['joomla-7ec7137644', 'joomla-cms'],
+    ['apertus-association-7aa098b7b0', 'apertus'],
+    [
+      'stony-brook-university-biomedical-informatics-5d4f3a45c1',
+      'stony-brook-biomedical-informatics',
+    ],
+  ])('publishes a readable replacement for %s', (former, current) => {
+    expect(routes.profiles).toContain(`/org/${current}/`);
+    expect(routes.profiles).not.toContain(`/org/${former}/`);
+    expect(routes.profileAliases[former]).toBe(current);
+  });
+
   it('combines hostname and former-profile redirects without a chain', async () => {
     const next = vi.fn();
     const response = await onRequest({
@@ -51,7 +69,7 @@ describe('published URL continuity', () => {
     });
     expect(response.status).toBe(301);
     expect(response.headers.get('location')).toBe(
-      'https://gsocorganizations.xyz/org/osgeo-open-source-geospatial-foundation-cf32d44349/?year=2025',
+      'https://gsocorganizations.xyz/org/open-source-geospatial-foundation/?year=2025',
     );
     expect(next).not.toHaveBeenCalled();
   });
@@ -62,7 +80,7 @@ describe('published URL continuity', () => {
       next: vi.fn(),
     });
     expect(response.headers.get('location')).toBe(
-      'http://127.0.0.1:4332/org/joomla-7ec7137644/',
+      'http://127.0.0.1:4332/org/joomla-cms/',
     );
   });
 
@@ -171,6 +189,13 @@ describe('search metadata and sitemap', () => {
     expect(urls).not.toContain('https://gsocorganizations.xyz/privacy/');
     expect(urls).not.toContain('https://gsocorganizations.xyz/about/');
     expect(urls).toContain('https://gsocorganizations.xyz/project/');
+    expect(urls).toContain('https://gsocorganizations.xyz/api/');
+    expect(urls).not.toContain(
+      'https://gsocorganizations.xyz/api/organizations.json',
+    );
+    expect(urls).not.toContain(
+      'https://gsocorganizations.xyz/api/openapi.json',
+    );
     const year = entries.find(
       (entry) => entry[1] === 'https://gsocorganizations.xyz/year/2026/',
     );

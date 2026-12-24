@@ -32,4 +32,20 @@ describe('URL state', () => {
     expect(state.topics).toEqual(['AI,', 'PostgreSQL']);
     expect(parseFilterState(serializeFilterState(state))).toEqual(state);
   });
+
+  it('restores older composite technology filters as canonical selections', () => {
+    const state = parseFilterState(
+      '?technology=c%2Fc%2B%2B&technology=cpp&technology=python+3&technology=HTML%2FCSS%2FJS&topic=ai%2Fml',
+    );
+    expect(state.technologies).toEqual([
+      'C',
+      'C++',
+      'Python',
+      'HTML',
+      'CSS',
+      'JavaScript',
+    ]);
+    expect(state.topics).toEqual(['AI', 'machine learning']);
+    expect(parseFilterState(serializeFilterState(state))).toEqual(state);
+  });
 });

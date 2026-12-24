@@ -241,12 +241,14 @@ img {
 
 .program-announcement {
   width: 100%;
+  flex-wrap: wrap;
+  gap: 6px 16px;
   margin: -8px 0 16px;
 }
 
 .program-announcement p {
   min-width: 0;
-  flex: 1;
+  flex: 1 1 250px;
   margin: 0;
   color: var(--text-secondary);
 }
@@ -258,6 +260,33 @@ img {
 .program-announcement a {
   font-weight: 750;
   text-underline-offset: 0.15em;
+}
+
+.program-countdown {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  max-width: 100%;
+}
+
+.program-countdown strong,
+.program-countdown time {
+  color: var(--orange-deep);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.program-countdown a {
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.program-countdown a:hover,
+.program-countdown a:focus-visible {
+  text-decoration: underline;
 }
 
 .directory-brand {

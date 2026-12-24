@@ -5,6 +5,7 @@ export function isDirectoryPath(pathname) {
   return (
     pathname === '/' ||
     pathname.startsWith('/data/organizations-') ||
+    /^\/api\/organizations\.json\/?$/.test(pathname) ||
     /^\/(?:org|organization-logos|organizations|year|technology|topic|category)(?:\/|$)/.test(
       pathname,
     ) ||

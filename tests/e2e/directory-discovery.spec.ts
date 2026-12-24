@@ -17,6 +17,167 @@ const latestYear = Math.max(
 const legacyYears = Array.from({ length: 8 }, (_, index) => latestYear - index);
 const legacyUrl = `/?${legacyYears.map((year) => `year=${year}`).join('&')}`;
 
+test('publishes the current directory at a stable public JSON endpoint', async ({
+  request,
+}) => {
+  const [api, versioned, llms] = await Promise.all([
+    request.get('/api/organizations.json', {
+      headers: { Origin: 'https://example.com' },
+    }),
+    request.get(routes.directoryDataUrl),
+    request.get('/llms.txt'),
+  ]);
+  expect(api.status()).toBe(200);
+  expect(api.headers()['content-type']).toContain('application/json');
+  expect(api.headers()['access-control-allow-origin']).toBe('*');
+  expect(api.headers()['cache-control']).toContain('must-revalidate');
+  expect(await api.text()).toBe(await versioned.text());
+  expect(await api.json()).toHaveLength(organizations.length);
+  expect(await llms.text()).toContain(
+    'https://gsocorganizations.xyz/api/organizations.json',
+  );
+});
+
+test('documents the public JSON endpoint with current examples and a matching OpenAPI specification', async ({
+  page,
+  request,
+}) => {
+  const [specResponse, apiResponse, llmsResponse] = await Promise.all([
+    request.get('/api/openapi.json'),
+    request.get('/api/organizations.json'),
+    request.get('/llms.txt'),
+  ]);
+  expect(specResponse.ok()).toBe(true);
+  expect(specResponse.headers()['content-type']).toContain('application/json');
+  expect(await llmsResponse.text()).toContain(
+    'https://gsocorganizations.xyz/api/openapi.json',
+  );
+  expect(await llmsResponse.text()).toContain(
+    '[API documentation](https://gsocorganizations.xyz/api/)',
+  );
+  const spec = await specResponse.json();
+  const records = await apiResponse.json();
+  expect(spec.openapi).toBe('3.1.0');
+  expect(spec.security).toEqual([]);
+  expect(
+    spec.paths['/api/organizations.json'].get.responses['200'].content[
+      'application/json'
+    ].schema.items.$ref,
+  ).toBe('#/components/schemas/Organization');
+  await page.goto('/api/');
+  await expect(page).toHaveTitle('API Documentation | GSoC Organizations');
+  await expect(page.getByRole('link', { name: 'View JSON' })).toHaveAttribute(
+    'href',
+    '/api/organizations.json',
+  );
+  await expect(
+    page.getByRole('link', { name: 'OpenAPI specification' }),
+  ).toHaveAttribute('href', '/api/openapi.json');
+  const sample = JSON.parse(
+    await page
+      .getByRole('region', { name: 'Example JSON response' })
+      .innerText(),
+  );
+  expect(records).toContainEqual(sample[0]);
+  for (const [schemaName, tableName] of [
+    ['Organization', 'Organization fields'],
+    ['RepositoryEntry', 'Repository entry fields'],
+    ['Repository', 'Repository fields'],
+  ]) {
+    const table = page
+      .getByRole('region', { name: tableName, exact: true })
+      .getByRole('table');
+    const fields = Object.keys(spec.components.schemas[schemaName].properties);
+    await expect(table.getByRole('rowheader')).toHaveCount(fields.length);
+    for (const field of fields) {
+      await expect(
+        table.getByRole('rowheader', {
+          name: new RegExp(`^${field}( Optional)?$`),
+        }),
+      ).toHaveCount(1);
+    }
+  }
+  const overflow = await page.evaluate(
+    () =>
+      document.documentElement.scrollWidth -
+      document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});
+
+test('restores saved and compared organizations from former hashed slugs', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'gsoc-explorer-bookmarks-v1',
+      JSON.stringify(['joomla-7ec7137644', 'joomla-cms']),
+    );
+    localStorage.setItem(
+      'gsoc-organization-comparison-v1',
+      JSON.stringify([
+        { slug: 'joomla-7ec7137644', name: 'Joomla!' },
+        { slug: 'joomla-cms', name: 'Joomla!' },
+        { slug: 'numfocus', name: 'NumFOCUS' },
+      ]),
+    );
+  });
+  await page.goto('/shortlist/');
+  await expect(page.getByTestId('explorer')).toHaveAttribute(
+    'data-ready',
+    'true',
+  );
+  await expect(page.locator('.org-card')).toHaveCount(1);
+  await expect(page.locator('.org-card h2 a')).toHaveAttribute(
+    'href',
+    '/org/joomla-cms/',
+  );
+  const tray = page.getByRole('region', { name: 'Comparison selection' });
+  await expect(tray).toContainText('2 organizations selected');
+  await expect(
+    page
+      .getByRole('button', {
+        name: 'Remove Joomla! from comparison',
+        exact: true,
+      })
+      .first(),
+  ).toBeVisible();
+  await tray.getByRole('link', { name: 'Open comparison' }).click();
+  await expect(page).toHaveURL('/compare/?orgs=joomla-cms,numfocus');
+  const profile = page
+    .getByRole('table')
+    .getByRole('link', { name: 'Joomla!', exact: true });
+  await expect(profile).toHaveAttribute('href', '/org/joomla-cms/');
+  await page.goto('/compare/?orgs=joomla-7ec7137644,numfocus');
+  await expect(page).toHaveURL('/compare/?orgs=joomla-cms,numfocus');
+  await expect(profile).toHaveAttribute('href', '/org/joomla-cms/');
+});
+
+test('counts down to the scheduled 2027 organization announcement', async ({
+  page,
+}) => {
+  await page.clock.install({ time: new Date('2027-02-18T17:58:00Z') });
+  await page.goto('/');
+  await expect(page.locator('meta[name="viewport"]')).toHaveAttribute(
+    'content',
+    'width=device-width, initial-scale=1',
+  );
+  const countdown = page.getByRole('timer');
+  await expect(countdown).toBeVisible();
+  await page.clock.pauseAt(new Date('2027-02-18T17:59:58Z'));
+  await expect(countdown).toHaveText('0d 00h 00m 02s');
+  await page.clock.fastForward(1000);
+  await expect(countdown).toHaveText('0d 00h 00m 01s');
+  await page.clock.fastForward(1000);
+  await expect(countdown).toHaveCount(0);
+  await expect(page.locator('.program-countdown time')).toHaveAttribute(
+    'datetime',
+    '2027-02-18T18:00:00Z',
+  );
+  await page.goto('/org/numfocus/');
+  await expect(page.locator('.program-announcement')).toHaveCount(0);
+});
+
 test('leaves a consistent gap between page content and the footer', async ({
   page,
 }) => {
@@ -27,6 +188,7 @@ test('leaves a consistent gap between page content and the footer', async ({
     ['/org/numfocus/', '.detail-layout'],
     ['/year/2026/', '.hub-page > .hub-section:last-child'],
     ['/project/', '.about-sections'],
+    ['/api/', '.api-sections'],
     ['/404.html', '.empty-page'],
   ];
 
@@ -62,6 +224,7 @@ test('links to project pages, support, and the creator’s profiles from the foo
   await expect(project.getByRole('link')).toHaveText([
     'About',
     'Getting started',
+    'API documentation',
     'Privacy policy',
     'GitHub',
   ]);
@@ -86,6 +249,7 @@ test('links to project pages, support, and the creator’s profiles from the foo
       'Getting started',
       'Getting Started',
     ],
+    ['API documentation', '/api/', 'API documentation', 'API Documentation'],
     ['Privacy policy', '/privacy/', 'Privacy policy', 'Privacy Policy'],
   ];
   for (const [label, path, heading, title] of destinations) {
@@ -104,7 +268,7 @@ test('links to project pages, support, and the creator’s profiles from the foo
   ).toBeVisible();
 
   const sitemap = await (await request.get('/sitemap.xml')).text();
-  for (const path of ['/project/', '/getting-started/']) {
+  for (const path of ['/project/', '/getting-started/', '/api/']) {
     expect(sitemap).toContain(
       `<loc>https://gsocorganizations.xyz${path}</loc>`,
     );

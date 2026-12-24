@@ -5,7 +5,8 @@ import {
   toggleComparison,
   type ComparisonSelection,
 } from './comparison';
-import { isOrganizationSlug } from './organization-slugs';
+import { profileAliases } from '../data/published-routes.json';
+import { normalizeOrganizationSlugs } from './organization-slugs';
 
 const storageKey = 'gsoc-organization-comparison-v1';
 const initialState = {
@@ -33,14 +34,18 @@ function restoreSelection() {
         if (
           !item ||
           typeof item.slug !== 'string' ||
-          !isOrganizationSlug(item.slug) ||
           typeof item.name !== 'string' ||
-          !item.name.trim() ||
-          selected.has(item.slug)
+          !item.name.trim()
         ) {
           continue;
         }
-        selected.set(item.slug, { slug: item.slug, name: item.name });
+        const [slug] = normalizeOrganizationSlugs(
+          [item.slug],
+          undefined,
+          profileAliases,
+        );
+        if (!slug || selected.has(slug)) continue;
+        selected.set(slug, { slug, name: item.name });
         if (selected.size === COMPARISON_LIMIT) break;
       }
     }

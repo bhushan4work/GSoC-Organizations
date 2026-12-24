@@ -57,8 +57,8 @@ function FilterGroup({
   const searching = Boolean(query.trim());
 
   const matchingOptions = useMemo(
-    () => filterAndSortOptions(options, query, sortBy),
-    [options, query, sortBy],
+    () => filterAndSortOptions(options, query, sortBy, kind !== 'category'),
+    [options, query, sortBy, kind],
   );
   const previewOptions = matchingOptions.filter(
     (option, index) =>

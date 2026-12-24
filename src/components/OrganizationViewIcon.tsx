@@ -1,4 +1,16 @@
 const shapes = {
+  sparkles: (
+    <>
+      <path d="M10.5 3 12.8 9.2 19 11.5 12.8 13.8 10.5 20 8.2 13.8 2 11.5 8.2 9.2 10.5 3Z" />
+      <path d="M19 3v4M17 5h4M20 16v4M18 18h4" />
+    </>
+  ),
+  copy: (
+    <>
+      <rect x="8" y="8" width="12" height="13" rx="2" />
+      <path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2" />
+    </>
+  ),
   compare: (
     <>
       <rect x="3" y="5" width="18" height="14" rx="2" />

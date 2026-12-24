@@ -89,7 +89,8 @@
       "https://summerofcode.withgoogle.com/archive/2021/organizations/5659873647263744/"
     ],
     "reason": "The association page explicitly calls the apertus degree-symbol brand the Apertus Association and provides one registration number; these are naming variants of that association.",
-    "lastChecked": "2026-12-08"
+    "lastChecked": "2026-12-08",
+    "canonicalSlug": "apertus"
   },
   {
     "canonicalName": "appleseed",
@@ -540,7 +541,8 @@
       "https://summerofcode.withgoogle.com/archive/2026/organizations/joomla/"
     ],
     "reason": "The official Joomla site uses Joomla! for the same content-management system; the archive variation omits the exclamation mark.",
-    "lastChecked": "2026-12-08"
+    "lastChecked": "2026-12-08",
+    "canonicalSlug": "joomla-cms"
   },
   {
     "canonicalName": "JSK Robotics Laboratory / The University of Tokyo",
@@ -682,7 +684,8 @@
       "https://summerofcode.withgoogle.com/archive/2020/organizations/5387896221073408/"
     ],
     "reason": "The MetaBrainz about page identifies its foundation; the archive names vary the Inc legal suffix and its punctuation, not the underlying community.",
-    "lastChecked": "2026-12-08"
+    "lastChecked": "2026-12-08",
+    "canonicalSlug": "metabrainz"
   },
   {
     "canonicalName": "The Mifos Initiative",
@@ -793,7 +796,8 @@
       "https://summerofcode.withgoogle.com/archive/2016/organizations/6434461499523072/"
     ],
     "reason": "OSGeo explicitly expands its name as Open Source Geospatial Foundation. The four annual labels vary the acronym placement, dash, and article.",
-    "lastChecked": "2026-12-08"
+    "lastChecked": "2026-12-08",
+    "canonicalSlug": "open-source-geospatial-foundation"
   },
   {
     "canonicalName": "Plone Foundation",
@@ -923,7 +927,8 @@
       "https://summerofcode.withgoogle.com/archive/2017/organizations/6367868836904960/"
     ],
     "reason": "The official Stony Brook biomedical-informatics department page corroborates the same department; the annual labels differ only by a comma.",
-    "lastChecked": "2026-12-08"
+    "lastChecked": "2026-12-08",
+    "canonicalSlug": "stony-brook-biomedical-informatics"
   },
   {
     "canonicalName": "TARDIS RT Collaboration",

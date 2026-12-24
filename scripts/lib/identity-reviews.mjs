@@ -16,6 +16,9 @@ export function applyIdentityReviews(organizations, reviews = []) {
       new Set(members).size !== members.length ||
       !members.includes(canonicalKey) ||
       members.some((key) => !records.has(key) || reviewed.has(key)) ||
+      (review.canonicalSlug !== undefined &&
+        (typeof review.canonicalSlug !== 'string' ||
+          !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(review.canonicalSlug))) ||
       !review.reason?.trim() ||
       !Array.isArray(review.evidenceUrls) ||
       !review.evidenceUrls.length ||
@@ -71,6 +74,7 @@ export function applyIdentityReviews(organizations, reviews = []) {
     ];
     replacements.set(canonicalKey, {
       ...canonical,
+      slug: review.canonicalSlug ?? canonical.slug,
       repository: { ...repository, repositories: repositoryEntries },
       technologies: labels('technologies'),
       topics: labels('topics'),
@@ -88,7 +92,10 @@ export function applyIdentityReviews(organizations, reviews = []) {
       if (key !== canonicalKey) removed.add(key);
     }
   }
-  return organizations
+  const published = organizations
     .filter((org) => !removed.has(identityName(org.name)))
     .map((org) => replacements.get(identityName(org.name)) ?? org);
+  if (new Set(published.map((org) => org.slug)).size !== published.length)
+    throw new Error('Duplicate published organization slug');
+  return published;
 }

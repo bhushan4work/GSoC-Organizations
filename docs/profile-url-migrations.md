@@ -41,7 +41,11 @@ directly to the final canonical URL.
 
 To propose another review, supply exact `members`, `canonicalName`, primary
 `evidenceUrls`, a `reason`, and `lastChecked`. Preserve the chosen current slug;
-add redirects for retired profiles. Preparation rejects missing/duplicate members,
+add redirects for retired profiles. A reviewed identity may specify a
+`canonicalSlug` when its published route needs a new readable address. Choose
+an unused slug, update existing aliases and the former canonical URL to point
+directly to it, and move the cached logo manifest entry to the new slug.
+Preparation rejects duplicate published slugs, missing/duplicate members,
 reuse across reviews, and overlapping participation years. Review yearly source
 records individually rather than assuming a matching domain proves identity.
 

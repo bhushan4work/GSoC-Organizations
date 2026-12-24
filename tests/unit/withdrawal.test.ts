@@ -1,6 +1,9 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
-import { DIRECTORY_AVAILABLE } from '../../src/lib/site-status.js';
+import {
+  DIRECTORY_AVAILABLE,
+  isDirectoryPath,
+} from '../../src/lib/site-status.js';
 import { onRequest } from '../../functions/_middleware.js';
 import { hash } from '../../scripts/lib/runtime-data.mjs';
 
@@ -33,19 +36,26 @@ describe('independent archive publication', () => {
     expect(existsSync('scripts/tag-normalization.mjs')).toBe(false);
     expect(existsSync('scripts/refresh-project-code-urls.mjs')).toBe(false);
   });
-  it.each(['/', '/org/numfocus/', '/year/2026/', '/project/'])(
-    'passes %s to current deployment assets',
-    async (path) => {
-      const original = new Response('current deployment', { status: 200 });
-      const next = vi.fn(async () => original);
-      const response = await onRequest({
-        request: new Request('https://gsocorganizations.xyz' + path),
-        next,
-      });
-      expect(response).toBe(original);
-      expect(next).toHaveBeenCalledOnce();
-    },
-  );
+  it('recognizes the stable directory API for the archive withdrawal guard', () => {
+    expect(isDirectoryPath('/api/organizations.json')).toBe(true);
+    expect(isDirectoryPath('/api/contact')).toBe(false);
+  });
+  it.each([
+    '/',
+    '/org/numfocus/',
+    '/year/2026/',
+    '/project/',
+    '/api/organizations.json',
+  ])('passes %s to current deployment assets', async (path) => {
+    const original = new Response('current deployment', { status: 200 });
+    const next = vi.fn(async () => original);
+    const response = await onRequest({
+      request: new Request('https://gsocorganizations.xyz' + path),
+      next,
+    });
+    expect(response).toBe(original);
+    expect(next).toHaveBeenCalledOnce();
+  });
   it('preserves real 404 responses for absent profiles and withdrawn image URLs', async () => {
     const next = vi.fn(async () => new Response('stale body', { status: 200 }));
     const response = await onRequest({
