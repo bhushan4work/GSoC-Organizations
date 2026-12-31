@@ -226,6 +226,7 @@ test('links to project pages, support, and the creator’s profiles from the foo
     'Getting started',
     'API documentation',
     'Privacy policy',
+    'Cookie settings',
     'GitHub',
   ]);
   await expect(

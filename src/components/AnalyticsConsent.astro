@@ -1,0 +1,185 @@
+---
+interface Props {
+  settings?: boolean;
+}
+
+const { settings = false } = Astro.props;
+---
+
+<section
+  class:list={[
+    'analytics-consent',
+    settings ? 'detail-card prose-card' : 'analytics-banner',
+  ]}
+  id="analytics-cookies"
+  aria-labelledby="analytics-heading"
+>
+  <div class="analytics-info">
+    <h2 id="analytics-heading">Analytics cookies</h2>
+    {
+      settings ? (
+        <>
+          <p>
+            If you accept, Google Tag Manager loads Google Analytics to help us
+            understand which pages people visit. Google may receive your IP
+            address and page URLs, including organizations in shared links.
+          </p>
+          <dl>
+            <dt>
+              <code>_ga</code>
+            </dt>
+            <dd>Distinguishes visitors.</dd>
+            <dt>
+              <code>_ga_BEQX6JXJP9</code>
+            </dt>
+            <dd>Keeps track of your browsing session.</dd>
+          </dl>
+          <p>
+            Both cookies have a default lifetime of two years. Browsers may
+            shorten it. We remember your choice in this browser for 180 days.
+            You can change it anytime under <strong>Cookie settings</strong> in
+            the footer. Rejecting analytics removes both cookies.
+          </p>
+          <p>
+            <a href="https://support.google.com/analytics/answer/11397207?hl=en">
+              Google Analytics cookie details
+            </a>
+            {' · '}
+            <a href="https://policies.google.com/technologies/partner-sites">
+              How Google uses this information
+            </a>
+          </p>
+        </>
+      ) : (
+        <p>
+          Allow Google Analytics to help us understand which pages people visit.
+          <a href="/privacy/#analytics-cookies">Cookie details</a>
+        </p>
+      )
+    }
+  </div>
+  <div class="analytics-controls">
+    {
+      settings && (
+        <p role="status" data-analytics-status>
+          Analytics is off until you accept.
+        </p>
+      )
+    }
+    <div class="analytics-actions">
+      <button
+        type="button"
+        class="button secondary-button"
+        data-analytics-choice="denied"
+      >
+        Reject analytics
+      </button>
+      <button
+        type="button"
+        class="button secondary-button"
+        data-analytics-choice="granted"
+      >
+        Accept analytics
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  html:not([data-analytics-consent='pending']) .analytics-banner,
+  html:not(.js) .analytics-controls {
+    display: none;
+  }
+
+  .analytics-banner {
+    margin: 18px auto 0;
+    width: calc(100% - 2 * var(--content-gutter));
+    max-width: calc(var(--content) - 2 * var(--content-gutter));
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow: var(--shadow);
+  }
+
+  .analytics-consent {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px 24px;
+    scroll-margin-top: 18px;
+  }
+
+  .analytics-info {
+    flex: 1 1 32rem;
+    min-width: 0;
+  }
+
+  .analytics-info h2 {
+    margin: 0;
+    font-size: 18px;
+    letter-spacing: -0.015em;
+  }
+
+  .analytics-info p {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+
+  .analytics-info a {
+    font-weight: 650;
+  }
+
+  .analytics-info dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    margin: 12px 0;
+    gap: 6px 14px;
+    font-size: 14px;
+  }
+
+  .analytics-info dd {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+
+  .analytics-controls p {
+    margin: 0 0 10px;
+    color: var(--text);
+    font-weight: 650;
+  }
+
+  .analytics-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .analytics-actions button {
+    min-height: 44px;
+  }
+
+  .analytics-actions button:focus-visible {
+    outline: 2px solid var(--blue-dark);
+  }
+
+  @media (max-width: 760px) {
+    .analytics-banner {
+      padding: 14px;
+    }
+
+    .analytics-controls {
+      width: 100%;
+    }
+
+    .analytics-actions button {
+      padding-inline: 8px;
+    }
+
+    .analytics-info dl {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
