@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import '../styles/comparison.css';
 import ComparisonControls from '../components/ComparisonControls';
+import GoogleTag from '../components/GoogleTag.astro';
 import { COMPARISON_PATH } from '../lib/comparison';
 import { GITHUB_REPOSITORY_URL } from '../lib/github';
 import { SITE_DESCRIPTION } from '../lib/site';
@@ -77,6 +78,7 @@ const jsonLd = {
 <!doctype html>
 <html lang="en">
   <head>
+    {import.meta.env.PROD && <GoogleTag />}
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />

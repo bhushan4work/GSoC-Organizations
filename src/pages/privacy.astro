@@ -5,7 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Privacy Policy | GSoC Organizations"
-  description="Privacy policy for GSoC Organizations, including browser-local data and external links."
+  description="Privacy policy for GSoC Organizations, including browser-local data, Google Tag Manager, and external links."
   noindex
 >
   <main class="prose-page">
@@ -27,15 +27,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <article class="detail-card prose-card">
         <h2>Browser-local data</h2>
         <p>
-          Saved organizations are stored only in your browser’s local storage.
-          They are not transmitted to this project or synchronized between
-          devices. The public GitHub star count may be cached for up to 15
-          minutes in your current browser session. Clearing site data removes
-          locally stored information.
+          Your browser stores saved organizations locally. When you share a
+          shortlist or comparison, the link includes the selected organizations.
+          Your browser may cache the public GitHub star count for up to 15
+          minutes in the current session. Clearing site data removes locally
+          stored information.
         </p>
       </article>
       <article class="detail-card prose-card">
-        <h2>External websites</h2>
+        <h2>Third-party services</h2>
+        <p>
+          Pages load Google Tag Manager. Google receives connection details such
+          as your IP address. Depending on the tags enabled, Google may also
+          receive the page URL, including any selections in a shared link, and
+          use cookies. Learn more about <a
+            href="https://policies.google.com/technologies/partner-sites"
+            >how Google uses this information</a
+          >.
+        </p>
         <p>
           Links to organization websites, code repositories, social profiles,
           and Google’s Summer of Code website take you to sites with their own
