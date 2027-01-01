@@ -25,6 +25,26 @@
     "organizationProfile": "https://savannah.gnu.org/",
     "source": "manual"
   },
+  "Green Navigation": {
+    "repositories": [
+      {
+        "label": "Greennav GitHub organization",
+        "url": "https://github.com/Greennav",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-14"
+      },
+      {
+        "label": "Greennav frontend (nav-e reference implementation)",
+        "url": "https://github.com/nav-e/nav-e",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-14"
+      }
+    ],
+    "organizationProfile": "https://github.com/Greennav",
+    "source": "manual"
+  },
   "EROFS filesystem": {
     "repositories": [
       {
