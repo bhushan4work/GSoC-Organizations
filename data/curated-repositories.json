@@ -28,21 +28,21 @@
   "Green Navigation": {
     "repositories": [
       {
-        "label": "Greennav GitHub organization",
-        "url": "https://github.com/Greennav",
+        "label": "nav-e GitHub organization (formerly Greennav)",
+        "url": "https://github.com/nav-e",
         "host": "GitHub",
         "verified": true,
-        "lastChecked": "2026-11-14"
+        "lastChecked": "2027-01-01"
       },
       {
         "label": "Greennav frontend (nav-e reference implementation)",
         "url": "https://github.com/nav-e/nav-e",
         "host": "GitHub",
         "verified": true,
-        "lastChecked": "2026-11-14"
+        "lastChecked": "2027-01-01"
       }
     ],
-    "organizationProfile": "https://github.com/Greennav",
+    "organizationProfile": "https://github.com/nav-e",
     "source": "manual"
   },
   "EROFS filesystem": {
