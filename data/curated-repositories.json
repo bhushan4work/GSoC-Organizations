@@ -6339,11 +6339,18 @@
   "Forschungszentrum Jülich": {
     "repositories": [
       {
-        "label": "Jülich Supercomputing Centre repositories",
+        "label": "Jülich Supercomputing Centre (JSC) — official GitHub",
         "url": "https://github.com/FZJ-JSC",
         "host": "GitHub",
         "verified": true,
-        "lastChecked": "2026-12-12"
+        "lastChecked": "2026-11-14"
+      },
+      {
+        "label": "Helmholtz Analytics — Heat and related GSoC projects",
+        "url": "https://github.com/helmholtz-analytics",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2026-11-14"
       }
     ],
     "organizationProfile": "https://github.com/FZJ-JSC",
