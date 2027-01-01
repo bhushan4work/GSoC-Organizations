@@ -15,13 +15,14 @@ included in the next production build after the change merges. See the
 1. Read this guide before opening a pull request.
 2. Choose an existing issue and check that nobody else is working on it.
 3. Comment `/claim` on the issue. The bot will assign it to you immediately if
-   it is available and you have fewer than two active assignments.
+   it is available and you are below your assignment limit.
 4. Keep each pull request focused on one issue.
 5. Link the issue in the pull-request description with `Closes #ISSUE_NUMBER`.
 
-Each contributor may hold at most two open issue assignments at once. Finish an
-assigned issue or comment `/unclaim` to release it before claiming a third. Do
-not work on an issue assigned to someone else.
+The default limit is two open issue assignments. Maintainers can raise it for
+individual accounts. The bot shows your limit when you claim an issue. If you
+reach it, finish an assigned issue or comment `/unclaim` to release one before
+claiming another. Do not work on an issue assigned to someone else.
 
 The claim bot checks activity daily. After seven days without an update from
 the assignee, it posts a reminder. After fourteen days without progress, it
@@ -66,9 +67,8 @@ can be completed as focused contributions.
 
 Open the pinned initiative, expand one of its four batch trackers, and choose an
 unassigned organization. Comment `/claim` and wait for the bot's confirmation
-before starting work. The bot supports self-assignment and allows no more than
-two active issue claims per contributor. If you can no longer work on an issue,
-comment `/unclaim` so someone else can contribute.
+before starting work. If you can no longer work on an issue, comment `/unclaim`
+so someone else can contribute.
 
 Keep the issue updated while you work. If research takes longer than expected,
 post a short progress comment before the seven-day reminder. Claims are released
