@@ -1,0 +1,109 @@
+<script is:inline define:vars={{ production: import.meta.env.PROD }}>
+  (() => {
+    const key = 'gsoc-analytics-consent-v1';
+    const lifetime = 180 * 24 * 60 * 60 * 1000;
+    const measurementId = 'G-BEQX6JXJP9';
+    const disableKey = 'ga-disable-' + measurementId;
+    let loaded = false;
+
+    function readChoice() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(key));
+        if (
+          saved?.expires > Date.now() &&
+          ['granted', 'denied'].includes(saved.choice)
+        ) {
+          return saved.choice;
+        }
+      } catch {
+        // Unavailable or invalid storage defaults to analytics off.
+      }
+      return 'pending';
+    }
+
+    function clearCookies() {
+      for (const name of ['_ga', '_ga_' + measurementId.slice(2)]) {
+        const expired = name + '=; Max-Age=0; Path=/';
+        document.cookie = expired;
+        document.cookie = expired + '; Domain=' + location.hostname;
+      }
+    }
+
+    function loadTag() {
+      if (!production || loaded) return;
+      loaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+      });
+      window.gtag('consent', 'update', { analytics_storage: 'granted' });
+      window.gtag('js', new Date());
+
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-M2BZP8TK';
+      document.head.append(script);
+    }
+
+    function updateStatus() {
+      const status = document.querySelector('[data-analytics-status]');
+      if (!status) return;
+      const choice = document.documentElement.dataset.analyticsConsent;
+      status.textContent = {
+        granted: 'Analytics is on.',
+        denied: 'Analytics is off.',
+        pending: 'Analytics is off until you accept.',
+      }[choice];
+    }
+
+    function applyChoice(choice) {
+      const allowed = choice === 'granted';
+      window[disableKey] = !allowed;
+      document.documentElement.dataset.analyticsConsent = choice;
+      if (allowed) {
+        loadTag();
+      } else {
+        clearCookies();
+        // Unload the container and its listeners after withdrawing consent.
+        if (loaded) location.reload();
+      }
+
+      updateStatus();
+    }
+
+    applyChoice(readChoice());
+    document.addEventListener('DOMContentLoaded', () => {
+      const buttons = document.querySelectorAll('[data-analytics-choice]');
+      for (const button of buttons) {
+        button.addEventListener('click', () => {
+          const choice = button.dataset.analyticsChoice;
+          try {
+            localStorage.setItem(
+              key,
+              JSON.stringify({ choice, expires: Date.now() + lifetime }),
+            );
+          } catch {
+            // The choice still applies to this page when storage is blocked.
+          }
+          applyChoice(choice);
+          if (button.closest('.analytics-banner')) {
+            document.getElementById('main-content').focus();
+          }
+        });
+      }
+      updateStatus();
+    });
+    window.addEventListener('storage', (event) => {
+      if (event.key === key || event.key === null) applyChoice(readChoice());
+    });
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) applyChoice(readChoice());
+    });
+  })();
+</script>

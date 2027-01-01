@@ -7215,14 +7215,21 @@
   "Netfilter project": {
     "repositories": [
       {
+        "label": "Official Netfilter Git mirrors index",
+        "url": "https://www.netfilter.org/mirrors.html#git",
+        "host": "Self-hosted Git",
+        "verified": true,
+        "lastChecked": "2026-12-24"
+      },
+      {
         "label": "Netfilter nftables source mirror",
         "url": "https://repo.or.cz/nftables.git",
         "host": "Self-hosted Git",
         "verified": true,
-        "lastChecked": "2026-12-12"
+        "lastChecked": "2026-12-22"
       }
     ],
-    "organizationProfile": "https://repo.or.cz/nftables.git",
+    "organizationProfile": "https://www.netfilter.org/mirrors.html#git",
     "source": "manual"
   },
   "The Perl Foundation": {

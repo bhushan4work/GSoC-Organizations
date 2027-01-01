@@ -1,11 +1,12 @@
 ---
+import AnalyticsConsent from '../components/AnalyticsConsent.astro';
 import DirectoryHeader from '../components/DirectoryHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
   title="Privacy Policy | GSoC Organizations"
-  description="Privacy policy for GSoC Organizations, including browser-local data and external links."
+  description="Privacy policy for GSoC Organizations, including analytics cookies, browser-local data, and external links."
   noindex
 >
   <main class="prose-page">
@@ -13,6 +14,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="page-intro">
       <h1>Privacy policy</h1>
     </div>
+    <AnalyticsConsent settings />
     <div class="prose-grid">
       <article class="detail-card prose-card">
         <h2>Information we collect</h2>
@@ -27,15 +29,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <article class="detail-card prose-card">
         <h2>Browser-local data</h2>
         <p>
-          Saved organizations are stored only in your browser’s local storage.
-          They are not transmitted to this project or synchronized between
-          devices. The public GitHub star count may be cached for up to 15
-          minutes in your current browser session. Clearing site data removes
-          locally stored information.
+          Your browser stores saved organizations locally. When you share a
+          shortlist or comparison, the link includes the selected organizations.
+          Your browser may cache the public GitHub star count for up to 15
+          minutes in the current session. Clearing site data removes locally
+          stored information.
         </p>
       </article>
       <article class="detail-card prose-card">
-        <h2>External websites</h2>
+        <h2>Third-party services</h2>
         <p>
           Links to organization websites, code repositories, social profiles,
           and Google’s Summer of Code website take you to sites with their own
@@ -61,3 +63,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
   </main>
 </BaseLayout>
+
+<style>
+  .prose-grid {
+    margin-top: 18px;
+  }
+
+  @media (max-width: 760px) {
+    .prose-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

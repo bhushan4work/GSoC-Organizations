@@ -1,7 +1,9 @@
 ---
 import '../styles/global.css';
 import '../styles/comparison.css';
+import AnalyticsConsent from '../components/AnalyticsConsent.astro';
 import ComparisonControls from '../components/ComparisonControls';
+import GoogleTag from '../components/GoogleTag.astro';
 import { COMPARISON_PATH } from '../lib/comparison';
 import { GITHUB_REPOSITORY_URL } from '../lib/github';
 import { SITE_DESCRIPTION } from '../lib/site';
@@ -77,6 +79,7 @@ const jsonLd = {
 <!doctype html>
 <html lang="en">
   <head>
+    <GoogleTag />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
@@ -147,7 +150,8 @@ const jsonLd = {
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <div id="main-content">
+    {canonicalUrl.pathname !== '/privacy/' && <AnalyticsConsent />}
+    <div id="main-content" tabindex="-1">
       <slot />
     </div>
     {
@@ -188,6 +192,7 @@ const jsonLd = {
             <a href="/getting-started/">Getting started</a>
             <a href="/api/">API documentation</a>
             <a href="/privacy/">Privacy policy</a>
+            <a href="/privacy/#analytics-cookies">Cookie settings</a>
             <a href={GITHUB_REPOSITORY_URL} target="_blank" rel="noreferrer"
               >GitHub</a
             >
