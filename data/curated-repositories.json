@@ -5705,7 +5705,21 @@
         "url": "https://github.com/GMOD",
         "host": "GitHub",
         "verified": true,
-        "lastChecked": "2026-12-12"
+        "lastChecked": "2027-01-01"
+      },
+      {
+        "label": "Reactome project repositories",
+        "url": "https://github.com/reactome",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2027-01-01"
+      },
+      {
+        "label": "MP-BioPath repository",
+        "url": "https://github.com/OICR/mp-biopath",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2027-01-01"
       }
     ],
     "organizationProfile": "https://github.com/GMOD",
