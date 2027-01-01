@@ -10,7 +10,7 @@ You do **not** need prior GSoC participation to contribute. A good first task is
 
 1. [Find unassigned good first issues](https://github.com/rohanmalhotracodes/GSoC-Organizations/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22+no%3Aassignee), or browse the [missing repository-link initiative](https://github.com/rohanmalhotracodes/GSoC-Organizations/issues/382).
 2. Read the instructions for **one** organization. Check that it is still open and unassigned.
-3. Comment `/claim` on that issue and wait for the claim bot to confirm your assignment. The project allows up to two active claims per contributor.
+3. Comment `/claim` on that issue and wait for the claim bot to confirm your assignment. The default limit is two active claims. The bot shows your limit in its reply.
 4. If you cannot finish, comment `/unclaim` to release your assignment.
 
 Please do not start an issue assigned to someone else. The repository's automation closes pull requests that are not associated with an issue assigned to their author.

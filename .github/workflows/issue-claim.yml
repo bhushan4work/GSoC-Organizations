@@ -30,7 +30,8 @@ jobs:
             const contributor = context.actor;
             const command = context.payload.comment.body.trim().toLowerCase();
             if (command !== '/claim' && command !== '/unclaim') return;
-            const maxActiveClaims = 2;
+            // Use the account ID so the exception follows @bhushan4work across renames.
+            const maxActiveClaims = context.payload.comment.user.id === 210417517 ? 5 : 2;
 
             const reply = (body) => github.rest.issues.createComment({
               owner,
