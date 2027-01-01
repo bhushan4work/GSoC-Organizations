@@ -7514,5 +7514,18 @@
       }
     ],
     "source": "manual"
+  },
+  "Portland State University": {
+    "repositories": [
+      {
+        "label": "PSU GSoC program wiki",
+        "url": "https://wiki.cs.pdx.edu/psu-gsoc",
+        "host": "Self-hosted Git",
+        "verified": true,
+        "lastChecked": "2027-01-01"
+      }
+    ],
+    "organizationProfile": "https://wiki.cs.pdx.edu/psu-gsoc",
+    "source": "manual"
   }
 }
