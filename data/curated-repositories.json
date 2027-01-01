@@ -6339,11 +6339,25 @@
   "Forschungszentrum Jülich": {
     "repositories": [
       {
-        "label": "Jülich Supercomputing Centre repositories",
+        "label": "Heat — main GSoC 2022 project (Helmholtz Analytics)",
+        "url": "https://github.com/helmholtz-analytics/heat",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2027-01-01"
+      },
+      {
+        "label": "Jülich Supercomputing Centre (JSC) — official GitHub",
         "url": "https://github.com/FZJ-JSC",
         "host": "GitHub",
         "verified": true,
-        "lastChecked": "2026-12-12"
+        "lastChecked": "2027-01-01"
+      },
+      {
+        "label": "Helmholtz Analytics — Heat and related GSoC projects",
+        "url": "https://github.com/helmholtz-analytics",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2027-01-01"
       }
     ],
     "organizationProfile": "https://github.com/FZJ-JSC",
