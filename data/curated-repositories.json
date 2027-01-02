@@ -7528,5 +7528,18 @@
       }
     ],
     "source": "manual"
+  },
+  "Chapel": {
+    "repositories": [
+      {
+        "label": "Official repositories",
+        "url": "https://github.com/chapel-lang",
+        "host": "GitHub",
+        "verified": true,
+        "lastChecked": "2027-01-02"
+      }
+    ],
+    "organizationProfile": "https://github.com/chapel-lang",
+    "source": "manual"
   }
 }
